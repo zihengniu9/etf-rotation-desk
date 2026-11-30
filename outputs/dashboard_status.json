@@ -1,13 +1,13 @@
 {
   "version": "dashboard-status-v1",
-  "updated_at": "2026-11-30T15:12:26+08:00",
-  "reference_date": "2026-11-27",
+  "updated_at": "2026-11-30T16:09:30+08:00",
+  "reference_date": "2026-11-30",
   "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
   "summary": {
-    "current": 5,
+    "current": 4,
     "stale": 2,
     "missing": 0,
-    "error": 1
+    "error": 2
   },
   "modules": [
     {
@@ -70,8 +70,8 @@
       "title": "成长因子",
       "href": "./growth_factor.html",
       "state": "current",
-      "data_as_of": "2026-11-27",
-      "coverage": "主板 1482 只 · 有效 1457 只",
+      "data_as_of": "2026-11-30",
+      "coverage": "主板 1506 只 · 有效 1481 只",
       "source": "同花顺问财财务查询 + 同花顺问财 news-search 历史资讯",
       "note": "财务截面每日更新；历史资讯证据按已采集覆盖",
       "cadence": "每日收盘；早盘自动补更"
@@ -80,11 +80,11 @@
       "key": "dividend",
       "title": "红利因子",
       "href": "./dividend_factor.html",
-      "state": "current",
+      "state": "error",
       "data_as_of": "2026-11-27",
       "coverage": "匹配 5030 只 · 有效 836 只",
       "source": "同花顺问财 · hithink-astock-selector",
-      "note": "当前截面已更新；PandaAI 历史回测待参数确认",
+      "note": "最近一次财务更新失败，保留原日期快照，等待自动重试",
       "cadence": "每日收盘；早盘自动补更"
     },
     {
