@@ -1,37 +1,37 @@
 {
   "version": "news-signal-v1",
-  "generated_at": "2026-11-30T14:14:43+08:00",
+  "generated_at": "2026-11-30T15:12:23+08:00",
   "window": {
-    "start": "2026-11-29T14:14+08:00",
-    "end": "2026-11-30T14:14+08:00",
+    "start": "2026-11-29T15:12+08:00",
+    "end": "2026-11-30T15:12+08:00",
     "hours": 24,
     "half_life_hours": 12.0
   },
-  "status": "error",
+  "status": "ok",
   "sources": [
     {
       "key": "cls",
       "name": "财联社",
-      "status": "error",
-      "count": 0,
-      "fetched": 0,
-      "oldest_at": null,
-      "latest_at": null,
-      "window_covered": false,
-      "message": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
-      "seconds": 0.8
+      "status": "ok",
+      "count": 352,
+      "fetched": 400,
+      "oldest_at": "2026-11-28T22:54:06+08:00",
+      "latest_at": "2026-11-30T15:10:12+08:00",
+      "window_covered": true,
+      "message": "",
+      "seconds": 35.1
     },
     {
       "key": "eastmoney",
       "name": "东方财富",
-      "status": "error",
-      "count": 0,
-      "fetched": 0,
-      "oldest_at": null,
-      "latest_at": null,
-      "window_covered": false,
-      "message": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
-      "seconds": 0.6
+      "status": "ok",
+      "count": 543,
+      "fetched": 600,
+      "oldest_at": "2026-11-29T10:11:00+08:00",
+      "latest_at": "2026-11-30T15:05:08+08:00",
+      "window_covered": true,
+      "message": "",
+      "seconds": 24.2
     },
     {
       "key": "sina",
@@ -43,27 +43,1137 @@
       "latest_at": null,
       "window_covered": false,
       "message": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
-      "seconds": 3.1
+      "seconds": 56.3
     }
   ],
   "counts": {
-    "fetched": 0,
-    "unique": 0,
-    "relevant": 0,
-    "market": 0
+    "fetched": 895,
+    "unique": 769,
+    "relevant": 473,
+    "market": 119
   },
   "market": {
-    "score": 0,
-    "positive": 0,
-    "negative": 0
+    "score": 1.09,
+    "positive": 29,
+    "negative": 31
   },
   "gate": {
-    "state": "unavailable",
+    "state": "caution",
     "reasons": [
-      "所有消息源采集失败，消息面未参与判定"
+      "重要利空：商务部：对原产于日本、美国、韩国和马来西亚的进口聚苯硫醚继续征收反倾销税 实施期限为5年"
     ],
     "rule": "重大利空（权威主体及冲击词线索、非预测、权重3且18小时内）或大盘净分≤-6.0 → 阻断进攻；净分≤-3.0或有重要利空 → 提示；主题净分≤-3.0 → 该主题对应模式暂停。关键词不是权威性核验，需复核原文；利好消息不单独触发进攻。"
   },
-  "themes": [],
-  "items": []
+  "themes": [
+    {
+      "theme": "石油",
+      "aliases": [
+        "石油",
+        "油气",
+        "化工"
+      ],
+      "score": -3.67,
+      "positive": 1,
+      "negative": 3,
+      "items": [
+        "e081481ae1c1",
+        "481cf626199c",
+        "c675b7fe723e"
+      ],
+      "alert": true
+    },
+    {
+      "theme": "纳指",
+      "aliases": [
+        "纳指",
+        "纳斯达克",
+        "美股",
+        "标普"
+      ],
+      "score": -2.09,
+      "positive": 3,
+      "negative": 4,
+      "items": [
+        "7eb5749a09ce",
+        "e1dd2c64f41e",
+        "b022c3eb1668"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "煤炭",
+      "aliases": [
+        "煤炭",
+        "能源"
+      ],
+      "score": -1.09,
+      "positive": 0,
+      "negative": 1,
+      "items": [
+        "c675b7fe723e",
+        "4814145e933a"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "银行",
+      "aliases": [
+        "银行"
+      ],
+      "score": -0.6,
+      "positive": 7,
+      "negative": 7,
+      "items": [
+        "c06a873ecbdb",
+        "64b1b1376086",
+        "96595637e802"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "军工",
+      "aliases": [
+        "军工",
+        "国防",
+        "航天",
+        "航空"
+      ],
+      "score": 0.38,
+      "positive": 4,
+      "negative": 5,
+      "items": [
+        "9ca6689c6ef5",
+        "2c656cf75621",
+        "004c2792e5f5"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "地产",
+      "aliases": [
+        "房地产",
+        "地产",
+        "建筑",
+        "建材"
+      ],
+      "score": 0.44,
+      "positive": 1,
+      "negative": 0,
+      "items": [
+        "81237a9eec20",
+        "98817fe37fe4"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "农业",
+      "aliases": [
+        "农业",
+        "养殖",
+        "种植",
+        "农产品"
+      ],
+      "score": 0.75,
+      "positive": 1,
+      "negative": 0,
+      "items": [
+        "233fcf580790",
+        "4fc880a4eef3",
+        "c675b7fe723e"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "有色",
+      "aliases": [
+        "有色",
+        "工业金属",
+        "铜",
+        "铝",
+        "小金属",
+        "能源金属",
+        "稀土"
+      ],
+      "score": 0.9,
+      "positive": 1,
+      "negative": 1,
+      "items": [
+        "e270f8df1dcc",
+        "779ba3fe7010",
+        "4814145e933a"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "传媒",
+      "aliases": [
+        "传媒",
+        "游戏",
+        "影视",
+        "文化"
+      ],
+      "score": 0.98,
+      "positive": 1,
+      "negative": 0,
+      "items": [
+        "3b807883a21a",
+        "0a441ffb6f2b",
+        "a4c0b49d205e"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "黄金",
+      "aliases": [
+        "黄金",
+        "贵金属"
+      ],
+      "score": 1.28,
+      "positive": 3,
+      "negative": 2,
+      "items": [
+        "06d7e803806b",
+        "5490989d4687",
+        "a4b3fe1ddec0"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "电力",
+      "aliases": [
+        "电力",
+        "公用事业",
+        "燃气"
+      ],
+      "score": 1.45,
+      "positive": 4,
+      "negative": 1,
+      "items": [
+        "246b1e74162d",
+        "752e31ffd5fc",
+        "d1d1087137fa"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "汽车",
+      "aliases": [
+        "汽车",
+        "新能源车",
+        "智能驾驶"
+      ],
+      "score": 1.79,
+      "positive": 6,
+      "negative": 2,
+      "items": [
+        "41c807a6503f",
+        "d1ec32439807",
+        "d392670bbf67"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "新能源",
+      "aliases": [
+        "新能源",
+        "光伏",
+        "风电",
+        "电池",
+        "锂电",
+        "储能",
+        "电网"
+      ],
+      "score": 3.71,
+      "positive": 6,
+      "negative": 1,
+      "items": [
+        "e6f6e10f31cc",
+        "bddf04feeadf",
+        "cb5a5bf442ef"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "通信",
+      "aliases": [
+        "通信",
+        "5G",
+        "光模块",
+        "光电"
+      ],
+      "score": 3.82,
+      "positive": 6,
+      "negative": 2,
+      "items": [
+        "c075c27173c2",
+        "4a601e06a57b",
+        "464f2c83249b"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "医药",
+      "aliases": [
+        "医药",
+        "创新药",
+        "中药",
+        "制药",
+        "生物",
+        "医疗"
+      ],
+      "score": 5.27,
+      "positive": 7,
+      "negative": 0,
+      "items": [
+        "8e1f5a17d2f6",
+        "3d3872e676ef",
+        "c054e609144b"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "消费",
+      "aliases": [
+        "消费",
+        "白酒",
+        "食品",
+        "饮料",
+        "家电",
+        "零售",
+        "旅游"
+      ],
+      "score": 6.93,
+      "positive": 10,
+      "negative": 2,
+      "items": [
+        "8e1f5a17d2f6",
+        "d2be9740315c",
+        "a46472aa7978"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "港股",
+      "aliases": [
+        "港股",
+        "恒生",
+        "中概"
+      ],
+      "score": 7.45,
+      "positive": 6,
+      "negative": 0,
+      "items": [
+        "eafcc8f69356",
+        "c075c27173c2",
+        "96fedd2c630d"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "保险",
+      "aliases": [
+        "保险"
+      ],
+      "score": 8.75,
+      "positive": 7,
+      "negative": 1,
+      "items": [
+        "e74f559ca29d",
+        "676957db3035",
+        "1ef97ca3cd1a"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "红利",
+      "aliases": [
+        "红利",
+        "高股息",
+        "央企",
+        "防守"
+      ],
+      "score": 8.77,
+      "positive": 7,
+      "negative": 0,
+      "items": [
+        "db642587d7c4",
+        "6bd3353489e6",
+        "bdc1305d364d"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "证券",
+      "aliases": [
+        "证券",
+        "券商",
+        "非银",
+        "多元金融"
+      ],
+      "score": 11.3,
+      "positive": 7,
+      "negative": 1,
+      "items": [
+        "07621b1afa8e",
+        "e017a3779c50",
+        "d7e3e62c7c5a"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "机器人",
+      "aliases": [
+        "机器人",
+        "自动化"
+      ],
+      "score": 12.26,
+      "positive": 15,
+      "negative": 0,
+      "items": [
+        "25884b3c245b",
+        "eafcc8f69356",
+        "41c807a6503f"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "半导体",
+      "aliases": [
+        "半导体",
+        "芯片",
+        "集成电路",
+        "科创芯片"
+      ],
+      "score": 14.0,
+      "positive": 20,
+      "negative": 3,
+      "items": [
+        "c06a873ecbdb",
+        "13da1fbcb573",
+        "e80293ef9e7d"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "人工智能",
+      "aliases": [
+        "人工智能",
+        "AI",
+        "计算机",
+        "软件",
+        "IT服务",
+        "云计算",
+        "大数据"
+      ],
+      "score": 27.11,
+      "positive": 43,
+      "negative": 9,
+      "items": [
+        "30892aa7f5aa",
+        "9f627515494b",
+        "6a76d7dc3128"
+      ],
+      "alert": false
+    }
+  ],
+  "items": [
+    {
+      "id": "e017a3779c50",
+      "source": "财联社",
+      "also_in": [],
+      "published_at": "2026-11-30T12:02+08:00",
+      "age_hours": 3.2,
+      "title": "财联社11月30日午间新闻精选",
+      "url": "https://api3.cls.cn/share/article/2547887?os=web&sv=7.7.5&app=CailianpressWeb",
+      "scope": "market",
+      "themes": [
+        "证券",
+        "保险",
+        "港股"
+      ],
+      "sentiment": 1,
+      "weight": 3,
+      "impact": 2.5,
+      "evidence": {
+        "positive": [
+          "扩大",
+          "稳定",
+          "入市"
+        ],
+        "negative": [],
+        "market": [
+          "证监会",
+          "A股"
+        ],
+        "authority": [
+          "证监会"
+        ],
+        "severe": [],
+        "speculative": []
+      }
+    },
+    {
+      "id": "5518fa32127e",
+      "source": "财联社",
+      "also_in": [],
+      "published_at": "2026-11-30T10:46+08:00",
+      "age_hours": 4.4,
+      "title": "机构与中长期资金年内净买入A股近8500亿元",
+      "url": "https://api3.cls.cn/share/article/2547797?os=web&sv=7.7.5&app=CailianpressWeb",
+      "scope": "market",
+      "themes": [
+        "证券",
+        "保险"
+      ],
+      "sentiment": 1,
+      "weight": 3,
+      "impact": 2.322,
+      "evidence": {
+        "positive": [
+          "稳定",
+          "入市"
+        ],
+        "negative": [],
+        "market": [
+          "证监会",
+          "A股"
+        ],
+        "authority": [
+          "证监会"
+        ],
+        "severe": [],
+        "speculative": []
+      }
+    },
+    {
+      "id": "6bd3353489e6",
+      "source": "财联社",
+      "also_in": [],
+      "published_at": "2026-11-30T08:36+08:00",
+      "age_hours": 6.6,
+      "title": "新华时评｜稳市场才能更好稳预期强信心",
+      "url": "https://api3.cls.cn/share/article/2547646?os=web&sv=7.7.5&app=CailianpressWeb",
+      "scope": "market",
+      "themes": [
+        "红利",
+        "黄金"
+      ],
+      "sentiment": 1,
+      "weight": 3,
+      "impact": 2.049,
+      "evidence": {
+        "positive": [
+          "增持",
+          "回购",
+          "加快",
+          "稳定",
+          "加大",
+          "逆周期"
+        ],
+        "negative": [],
+        "market": [
+          "国务院",
+          "汇金",
+          "平准基金",
+          "国家队"
+        ],
+        "authority": [
+          "国务院",
+          "汇金"
+        ],
+        "severe": [],
+        "speculative": [
+          "预期"
+        ]
+      }
+    },
+    {
+      "id": "779ba3fe7010",
+      "source": "财联社",
+      "also_in": [],
+      "published_at": "2026-11-30T08:03+08:00",
+      "age_hours": 7.2,
+      "title": "财联社11月30日早间新闻精选",
+      "url": "https://api3.cls.cn/share/article/2547611?os=web&sv=7.7.5&app=CailianpressWeb",
+      "scope": "market",
+      "themes": [
+        "半导体",
+        "通信",
+        "证券",
+        "银行",
+        "保险",
+        "红利",
+        "黄金",
+        "有色",
+        "纳指"
+      ],
+      "sentiment": 1,
+      "weight": 3,
+      "impact": 1.984,
+      "evidence": {
+        "positive": [
+          "支持",
+          "回购",
+          "扩大",
+          "加快",
+          "推进",
+          "稳定",
+          "达成协议",
+          "入市",
+          "加大"
+        ],
+        "negative": [
+          "立案",
+          "加息",
+          "暂停"
+        ],
+        "market": [
+          "央行",
+          "人民银行",
+          "证监会",
+          "国务院",
+          "人民币",
+          "美联储",
+          "加息",
+          "伊朗",
+          "汇金",
+          "平准基金",
+          "国家队"
+        ],
+        "authority": [
+          "国务院",
+          "央行",
+          "人民银行",
+          "证监会",
+          "美联储",
+          "汇金"
+        ],
+        "severe": [],
+        "speculative": [
+          "预计",
+          "预测",
+          "拟"
+        ]
+      }
+    },
+    {
+      "id": "531eabf3cda0",
+      "source": "财联社",
+      "also_in": [
+        "东方财富"
+      ],
+      "published_at": "2026-11-30T15:00+08:00",
+      "age_hours": 0.2,
+      "title": "商务部：对原产于日本、美国、韩国和马来西亚的进口聚苯硫醚继续征收反倾销税 实施期限为5年",
+      "url": "https://api3.cls.cn/share/article/2548112?os=web&sv=7.7.5&app=CailianpressWeb",
+      "scope": "market",
+      "themes": [],
+      "sentiment": -1,
+      "weight": 2,
+      "impact": -1.977,
+      "evidence": {
+        "positive": [],
+        "negative": [
+          "调查",
+          "反倾销"
+        ],
+        "market": [
+          "国务院",
+          "关税"
+        ],
+        "authority": [
+          "国务院",
+          "商务部"
+        ],
+        "severe": [],
+        "speculative": [
+          "可能"
+        ]
+      }
+    },
+    {
+      "id": "4b3b18477b34",
+      "source": "财联社",
+      "also_in": [
+        "东方财富"
+      ],
+      "published_at": "2026-11-30T14:56+08:00",
+      "age_hours": 0.3,
+      "title": "沙特财政部：预计2026年实际GDP下降2.1% 2027年增速回升至10%以上",
+      "url": "https://api3.cls.cn/share/article/2548108?os=web&sv=7.7.5&app=CailianpressWeb",
+      "scope": "market",
+      "themes": [
+        "消费"
+      ],
+      "sentiment": 1,
+      "weight": 2,
+      "impact": 1.969,
+      "evidence": {
+        "positive": [
+          "增长",
+          "复苏"
+        ],
+        "negative": [],
+        "market": [
+          "财政部",
+          "GDP"
+        ],
+        "authority": [
+          "财政部"
+        ],
+        "severe": [],
+        "speculative": [
+          "预计"
+        ]
+      }
+    },
+    {
+      "id": "70634b8d3694",
+      "source": "财联社",
+      "also_in": [
+        "东方财富"
+      ],
+      "published_at": "2026-11-30T13:54+08:00",
+      "age_hours": 1.3,
+      "title": "中韩半导体ETF华泰柏瑞（513310）成交额突破346亿元 连续2日刷新历史天量",
+      "url": "https://api3.cls.cn/share/article/2548026?os=web&sv=7.7.5&app=CailianpressWeb",
+      "scope": "theme",
+      "themes": [
+        "半导体"
+      ],
+      "sentiment": 1,
+      "weight": 2,
+      "impact": 1.855,
+      "evidence": {
+        "positive": [
+          "突破"
+        ],
+        "negative": [],
+        "market": [],
+        "authority": [],
+        "severe": [],
+        "speculative": []
+      }
+    },
+    {
+      "id": "a4b3fe1ddec0",
+      "source": "财联社",
+      "also_in": [
+        "东方财富"
+      ],
+      "published_at": "2026-11-30T13:43+08:00",
+      "age_hours": 1.5,
+      "title": "黄金行业组织呼吁严打规模达900亿美元的非法黄金贸易",
+      "url": "https://api3.cls.cn/share/article/2548013?os=web&sv=7.7.5&app=CailianpressWeb",
+      "scope": "market",
+      "themes": [
+        "黄金"
+      ],
+      "sentiment": -1,
+      "weight": 2,
+      "impact": -1.835,
+      "evidence": {
+        "positive": [
+          "支持",
+          "扩大"
+        ],
+        "negative": [
+          "制裁",
+          "收紧",
+          "冲突"
+        ],
+        "market": [
+          "制裁",
+          "冲突"
+        ],
+        "authority": [],
+        "severe": [
+          "制裁"
+        ],
+        "speculative": []
+      }
+    },
+    {
+      "id": "6c85d1d70c83",
+      "source": "东方财富",
+      "also_in": [],
+      "published_at": "2026-11-30T13:41+08:00",
+      "age_hours": 1.5,
+      "title": "国常会稳市与融资保证金下调共振 金融科技ETF易方达+4.44%",
+      "url": "https://finance.eastmoney.com/a/202611303942748837.html",
+      "scope": "market",
+      "themes": [],
+      "sentiment": -1,
+      "weight": 2,
+      "impact": -1.833,
+      "evidence": {
+        "positive": [],
+        "negative": [
+          "下调"
+        ],
+        "market": [
+          "国常会"
+        ],
+        "authority": [
+          "国常会"
+        ],
+        "severe": [],
+        "speculative": []
+      }
+    },
+    {
+      "id": "e081481ae1c1",
+      "source": "财联社",
+      "also_in": [
+        "东方财富"
+      ],
+      "published_at": "2026-11-30T13:33+08:00",
+      "age_hours": 1.7,
+      "title": "欧洲汽油价格接近伊朗战争期间的低点",
+      "url": "https://api3.cls.cn/share/article/2547993?os=web&sv=7.7.5&app=CailianpressWeb",
+      "scope": "market",
+      "themes": [
+        "消费",
+        "石油"
+      ],
+      "sentiment": -1,
+      "weight": 2,
+      "impact": -1.818,
+      "evidence": {
+        "positive": [],
+        "negative": [
+          "战争",
+          "跳水"
+        ],
+        "market": [
+          "中东",
+          "伊朗"
+        ],
+        "authority": [],
+        "severe": [
+          "战争"
+        ],
+        "speculative": []
+      }
+    },
+    {
+      "id": "5c54a8fff4d2",
+      "source": "财联社",
+      "also_in": [],
+      "published_at": "2026-11-30T13:26+08:00",
+      "age_hours": 1.8,
+      "title": "全国工商联在京召开民营企业加强基础研究座谈会",
+      "url": "https://api3.cls.cn/share/article/2547981?os=web&sv=7.7.5&app=CailianpressWeb",
+      "scope": "market",
+      "themes": [
+        "人工智能",
+        "军工"
+      ],
+      "sentiment": 1,
+      "weight": 2,
+      "impact": 1.807,
+      "evidence": {
+        "positive": [
+          "支持"
+        ],
+        "negative": [],
+        "market": [
+          "国务院"
+        ],
+        "authority": [
+          "国务院"
+        ],
+        "severe": [],
+        "speculative": []
+      }
+    },
+    {
+      "id": "38e85aa239c7",
+      "source": "东方财富",
+      "also_in": [],
+      "published_at": "2026-11-30T13:22+08:00",
+      "age_hours": 1.8,
+      "title": "交通运输部：将聚焦培育10家具有国际竞争力的交通物流领军企业",
+      "url": "https://finance.eastmoney.com/a/202611303942736018.html",
+      "scope": "market",
+      "themes": [],
+      "sentiment": 1,
+      "weight": 2,
+      "impact": 1.799,
+      "evidence": {
+        "positive": [
+          "突破",
+          "推进"
+        ],
+        "negative": [],
+        "market": [
+          "国务院"
+        ],
+        "authority": [
+          "国务院"
+        ],
+        "severe": [],
+        "speculative": []
+      }
+    },
+    {
+      "id": "8fa0ad615511",
+      "source": "财联社",
+      "also_in": [],
+      "published_at": "2026-11-30T12:59+08:00",
+      "age_hours": 2.2,
+      "title": "财联社11月30日电，日本央行行长植田和男表示，当前潜在通胀及通胀预期大幅向上偏离的风险并不高；如果加息导致资金需求开始…",
+      "url": "https://api3.cls.cn/share/article/2547929?os=web&sv=7.7.5&app=CailianpressWeb",
+      "scope": "market",
+      "themes": [],
+      "sentiment": -1,
+      "weight": 2,
+      "impact": -1.759,
+      "evidence": {
+        "positive": [],
+        "negative": [
+          "收紧",
+          "加息"
+        ],
+        "market": [
+          "央行",
+          "加息"
+        ],
+        "authority": [
+          "央行"
+        ],
+        "severe": [],
+        "speculative": [
+          "预计",
+          "预期"
+        ]
+      }
+    },
+    {
+      "id": "48e23b2b06f5",
+      "source": "东方财富",
+      "also_in": [],
+      "published_at": "2026-11-30T12:59+08:00",
+      "age_hours": 2.2,
+      "title": "日本央行行长：当前潜在通胀及通胀预期大幅向上偏离的风险并不高",
+      "url": "https://finance.eastmoney.com/a/202611303942721446.html",
+      "scope": "market",
+      "themes": [],
+      "sentiment": -1,
+      "weight": 2,
+      "impact": -1.759,
+      "evidence": {
+        "positive": [],
+        "negative": [
+          "收紧",
+          "加息"
+        ],
+        "market": [
+          "央行",
+          "加息"
+        ],
+        "authority": [
+          "央行"
+        ],
+        "severe": [],
+        "speculative": [
+          "预计",
+          "预期"
+        ]
+      }
+    },
+    {
+      "id": "ebbc9092e76c",
+      "source": "财联社",
+      "also_in": [
+        "东方财富"
+      ],
+      "published_at": "2026-11-30T12:52+08:00",
+      "age_hours": 2.3,
+      "title": "日本央行行长：将在每次会议上仔细审视数据以作出政策判断",
+      "url": "https://api3.cls.cn/share/article/2547928?os=web&sv=7.7.5&app=CailianpressWeb",
+      "scope": "market",
+      "themes": [],
+      "sentiment": -1,
+      "weight": 2,
+      "impact": -1.747,
+      "evidence": {
+        "positive": [],
+        "negative": [
+          "调查",
+          "加息"
+        ],
+        "market": [
+          "央行",
+          "加息"
+        ],
+        "authority": [
+          "央行"
+        ],
+        "severe": [],
+        "speculative": [
+          "预测",
+          "尚未"
+        ]
+      }
+    },
+    {
+      "id": "899411dc823b",
+      "source": "财联社",
+      "also_in": [],
+      "published_at": "2026-11-30T12:50+08:00",
+      "age_hours": 2.4,
+      "title": "同业活期存款利率将下调约15个基点",
+      "url": "https://api3.cls.cn/share/article/2547926?os=web&sv=7.7.5&app=CailianpressWeb",
+      "scope": "theme",
+      "themes": [
+        "银行"
+      ],
+      "sentiment": -1,
+      "weight": 2,
+      "impact": -1.745,
+      "evidence": {
+        "positive": [],
+        "negative": [
+          "下调"
+        ],
+        "market": [],
+        "authority": [],
+        "severe": [],
+        "speculative": [
+          "可能"
+        ]
+      }
+    },
+    {
+      "id": "a0a89f45aca5",
+      "source": "财联社",
+      "also_in": [],
+      "published_at": "2026-11-30T12:48+08:00",
+      "age_hours": 2.4,
+      "title": "日本央行行长：今日言论并非旨在为12月会议释放任何信号",
+      "url": "https://api3.cls.cn/share/article/2547925?os=web&sv=7.7.5&app=CailianpressWeb",
+      "scope": "market",
+      "themes": [],
+      "sentiment": -1,
+      "weight": 2,
+      "impact": -1.742,
+      "evidence": {
+        "positive": [],
+        "negative": [
+          "加息"
+        ],
+        "market": [
+          "央行",
+          "加息"
+        ],
+        "authority": [
+          "央行"
+        ],
+        "severe": [],
+        "speculative": [
+          "可能"
+        ]
+      }
+    },
+    {
+      "id": "e3642ab00dfa",
+      "source": "东方财富",
+      "also_in": [],
+      "published_at": "2026-11-30T12:48+08:00",
+      "age_hours": 2.4,
+      "title": "日本央行行长：并无意传达任何特定信号",
+      "url": "https://finance.eastmoney.com/a/202611303942720823.html",
+      "scope": "market",
+      "themes": [],
+      "sentiment": -1,
+      "weight": 2,
+      "impact": -1.742,
+      "evidence": {
+        "positive": [],
+        "negative": [
+          "加息"
+        ],
+        "market": [
+          "央行",
+          "加息"
+        ],
+        "authority": [
+          "央行"
+        ],
+        "severe": [],
+        "speculative": [
+          "可能"
+        ]
+      }
+    },
+    {
+      "id": "d9cec93adb57",
+      "source": "东方财富",
+      "also_in": [],
+      "published_at": "2026-11-30T12:45+08:00",
+      "age_hours": 2.4,
+      "title": "澳大利亚央行警告：AI为澳金融体系带来的风险日益增长",
+      "url": "https://finance.eastmoney.com/a/202611303942720418.html",
+      "scope": "market",
+      "themes": [
+        "人工智能"
+      ],
+      "sentiment": 1,
+      "weight": 2,
+      "impact": 1.737,
+      "evidence": {
+        "positive": [
+          "稳定",
+          "增长",
+          "加大"
+        ],
+        "negative": [],
+        "market": [
+          "央行"
+        ],
+        "authority": [
+          "央行"
+        ],
+        "severe": [],
+        "speculative": [
+          "可能"
+        ]
+      }
+    },
+    {
+      "id": "f2890b1bd847",
+      "source": "东方财富",
+      "also_in": [],
+      "published_at": "2026-11-30T11:08+08:00",
+      "age_hours": 4.1,
+      "title": "黄金尚未触底？小摩研判：金价短期仍将承压 明年Q4上看4600美元",
+      "url": "https://finance.eastmoney.com/a/202611303942664434.html",
+      "scope": "market",
+      "themes": [
+        "黄金"
+      ],
+      "sentiment": -1,
+      "weight": 2,
+      "impact": -1.582,
+      "evidence": {
+        "positive": [],
+        "negative": [
+          "收紧"
+        ],
+        "market": [
+          "央行"
+        ],
+        "authority": [
+          "央行"
+        ],
+        "severe": [],
+        "speculative": [
+          "预计",
+          "可能",
+          "尚未"
+        ]
+      }
+    }
+  ]
 }

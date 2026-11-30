@@ -1,13 +1,13 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v1",
-  "updated_at": "2026-11-30T14:14:44+08:00",
+  "updated_at": "2026-11-30T15:12:26+08:00",
   "reference_date": "2026-11-27",
   "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
   "summary": {
-    "current": 4,
+    "current": 5,
     "stale": 2,
     "missing": 0,
-    "error": 2
+    "error": 1
   },
   "modules": [
     {
@@ -49,7 +49,7 @@ window.DASHBOARD_STATUS = {
       "href": "./index.html",
       "state": "current",
       "data_as_of": "2026-11-30",
-      "coverage": "排名 92 只 · 实时报价 225 只",
+      "coverage": "排名 13 只 · 实时报价 0 只",
       "source": "ETF策略池与行情报价",
       "note": "策略首选与热榜保持双口径",
       "cadence": "交易时段与收盘"
@@ -91,11 +91,11 @@ window.DASHBOARD_STATUS = {
       "key": "news",
       "title": "消息面",
       "href": "./market_mode.html#news-panel",
-      "state": "error",
+      "state": "current",
       "data_as_of": "2026-11-30",
-      "coverage": "相关快讯 0 条 · 源 0/3",
+      "coverage": "相关快讯 473 条 · 源 2/3",
       "source": "财联社 / 东方财富 / 新浪财经 7×24",
-      "note": "所有消息源采集失败，消息面未参与判定",
+      "note": "重要利空：商务部：对原产于日本、美国、韩国和马来西亚的进口聚苯硫醚继续征收反倾销税 实施期限为5年",
       "cadence": "早盘09:28、盘中、收盘后"
     }
   ]
