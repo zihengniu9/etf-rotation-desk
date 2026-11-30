@@ -1,13 +1,13 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v1",
-  "updated_at": "2026-11-30T13:21:51+08:00",
+  "updated_at": "2026-11-30T13:49:34+08:00",
   "reference_date": "2026-11-27",
   "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
   "summary": {
-    "current": 5,
+    "current": 6,
     "stale": 2,
     "missing": 0,
-    "error": 1
+    "error": 0
   },
   "modules": [
     {
@@ -36,11 +36,11 @@ window.DASHBOARD_STATUS = {
       "key": "industry",
       "title": "行业主线",
       "href": "./industry_mainline_dashboard.html",
-      "state": "error",
+      "state": "current",
       "data_as_of": "2026-11-30",
       "coverage": "252 个历史日 · 22680 行",
       "source": "行业成分股行情与资金承载",
-      "note": "在线接口未返回可用数据，沿用上一版行业数据",
+      "note": "行业主线数据已成功刷新",
       "cadence": "每个交易日收盘"
     },
     {
@@ -49,7 +49,7 @@ window.DASHBOARD_STATUS = {
       "href": "./index.html",
       "state": "current",
       "data_as_of": "2026-11-30",
-      "coverage": "排名 95 只 · 实时报价 225 只",
+      "coverage": "排名 79 只 · 实时报价 225 只",
       "source": "ETF策略池与行情报价",
       "note": "策略首选与热榜保持双口径",
       "cadence": "交易时段与收盘"
@@ -93,9 +93,9 @@ window.DASHBOARD_STATUS = {
       "href": "./market_mode.html#news-panel",
       "state": "current",
       "data_as_of": "2026-11-30",
-      "coverage": "相关快讯 765 条 · 源 3/3",
+      "coverage": "相关快讯 796 条 · 源 3/3",
       "source": "财联社 / 东方财富 / 新浪财经 7×24",
-      "note": "重要利空：伊朗最高安全官员警告：如果美国重启冲突，伊朗将制造“经济危机”",
+      "note": "重要利空：国常会稳市与融资保证金下调共振 金融科技ETF易方达+4.44%",
       "cadence": "早盘09:28、盘中、收盘后"
     }
   ]

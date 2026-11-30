@@ -1,9 +1,8 @@
 {
-  "attempted_at": "2026-11-30T13:14:52+08:00",
-  "status": "stale",
+  "attempted_at": "2026-11-30T13:44:17+08:00",
+  "status": "success",
   "data_as_of": "2026-11-30",
   "rows": 22680,
   "history_days": 252,
-  "message": "在线接口未返回可用数据，沿用上一版行业数据",
-  "error": "XMLSyntaxError: no text parsed from document (line 0)"
+  "message": "行业主线数据已成功刷新"
 }
