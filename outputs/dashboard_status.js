@@ -1,6 +1,6 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v1",
-  "updated_at": "2026-12-02T10:13:48+08:00",
+  "updated_at": "2026-12-02T10:47:24+08:00",
   "reference_date": "2026-12-01",
   "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
   "summary": {
@@ -49,7 +49,7 @@ window.DASHBOARD_STATUS = {
       "href": "./index.html",
       "state": "current",
       "data_as_of": "2026-12-02",
-      "coverage": "排名 19 只 · 实时报价 223 只",
+      "coverage": "排名 20 只 · 实时报价 224 只",
       "source": "ETF策略池与行情报价",
       "note": "策略首选与热榜保持双口径",
       "cadence": "交易时段与收盘"
@@ -93,7 +93,7 @@ window.DASHBOARD_STATUS = {
       "href": "./market_mode.html#news-panel",
       "state": "current",
       "data_as_of": "2026-12-02",
-      "coverage": "相关快讯 563 条 · 源 1/3",
+      "coverage": "相关快讯 1794 条 · 源 3/3",
       "source": "财联社 / 东方财富 / 新浪财经 7×24",
       "note": "重大利空：部分腿式机器人实施出口管制 小鹏集团副总裁顾捷：现有产品及其关键监管指标均符合新规要求 不影响整机出口",
       "cadence": "早盘09:28、盘中、收盘后"
