@@ -1,6 +1,6 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v1",
-  "updated_at": "2026-12-02T14:11:09+08:00",
+  "updated_at": "2026-12-02T14:39:36+08:00",
   "reference_date": "2026-12-01",
   "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
   "summary": {
@@ -93,7 +93,7 @@ window.DASHBOARD_STATUS = {
       "href": "./market_mode.html#news-panel",
       "state": "current",
       "data_as_of": "2026-12-02",
-      "coverage": "相关快讯 1777 条 · 源 3/3",
+      "coverage": "相关快讯 1778 条 · 源 3/3",
       "source": "财联社 / 东方财富 / 新浪财经 7×24",
       "note": "重大利空：国台办：民进党当局限制两岸经贸正常往来损害台湾业界利益",
       "cadence": "早盘09:28、盘中、收盘后"
