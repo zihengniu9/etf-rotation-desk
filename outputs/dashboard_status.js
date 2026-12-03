@@ -1,13 +1,13 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v1",
-  "updated_at": "2026-12-03T13:53:41+08:00",
+  "updated_at": "2026-12-03T14:49:54+08:00",
   "reference_date": "2026-12-02",
   "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
   "summary": {
-    "current": 6,
+    "current": 4,
     "stale": 1,
     "missing": 0,
-    "error": 1
+    "error": 3
   },
   "modules": [
     {
@@ -36,11 +36,11 @@ window.DASHBOARD_STATUS = {
       "key": "industry",
       "title": "行业主线",
       "href": "./industry_mainline_dashboard.html",
-      "state": "current",
+      "state": "error",
       "data_as_of": "2026-12-03",
       "coverage": "252 个历史日 · 22680 行",
       "source": "行业成分股行情与资金承载",
-      "note": "行业主线数据已成功刷新",
+      "note": "在线接口未返回可用数据，沿用上一版行业数据",
       "cadence": "每个交易日收盘"
     },
     {
@@ -49,7 +49,7 @@ window.DASHBOARD_STATUS = {
       "href": "./index.html",
       "state": "current",
       "data_as_of": "2026-12-03",
-      "coverage": "排名 19 只 · 实时报价 225 只",
+      "coverage": "排名 17 只 · 实时报价 225 只",
       "source": "ETF策略池与行情报价",
       "note": "策略首选与热榜保持双口径",
       "cadence": "交易时段与收盘"
@@ -91,11 +91,11 @@ window.DASHBOARD_STATUS = {
       "key": "news",
       "title": "消息面",
       "href": "./market_mode.html#news-panel",
-      "state": "current",
+      "state": "error",
       "data_as_of": "2026-12-03",
-      "coverage": "相关快讯 1307 条 · 源 2/3",
+      "coverage": "相关快讯 0 条 · 源 0/3",
       "source": "财联社 / 东方财富 / 新浪财经 7×24",
-      "note": "重要利空：一名俄罗斯记者在美国遭扣押",
+      "note": "所有消息源采集失败，消息面未参与判定",
       "cadence": "早盘09:28、盘中、收盘后"
     }
   ]
