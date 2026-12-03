@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import argparse
+import glob
 import os
 import shutil
 import sys
@@ -22,10 +23,30 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import pandas as pd  # noqa: E402
+
 import build_leader_dip as bld  # noqa: E402
 from low_buy_selector import leader_dip as ld  # noqa: E402
 
 FILES = ("leader_dip.json", "leader_dip.js", "leader_dip_trades.csv")
+CLOSE_READY = (15, 30)  # 北京时间 15:30 之前，当天的日线还不是收盘数据
+
+
+def drop_intraday(data_dir: Path) -> None:
+    """盘中运行时（北京时间 15:30 前）删掉当天那一行，避免把盘中价格当成收盘价。"""
+    now = pd.Timestamp.now(tz="Asia/Shanghai")
+    if (now.hour, now.minute) >= CLOSE_READY:
+        return
+    today = now.strftime("%Y-%m-%d")
+    dropped = 0
+    for path in glob.glob(str(data_dir / "*.csv")) + glob.glob(str(data_dir / "hot" / "*.csv")):
+        if os.path.basename(path).startswith("_"):
+            continue
+        df = pd.read_csv(path)
+        if "date" in df and df["date"].astype(str).str[:10].eq(today).any():
+            df[~df["date"].astype(str).str[:10].eq(today)].to_csv(path, index=False)
+            dropped += 1
+    print(f"盘中运行（北京时间 {now:%H:%M}）：已去掉 {dropped} 个文件里 {today} 的未收盘数据", flush=True)
 
 
 def set_output(**kv: str) -> None:
@@ -58,6 +79,7 @@ def main() -> int:
         print("使用缓存，增量更新日线和人气榜", flush=True)
         ld.update_data(cfg, workers=a.workers)
     ld.download(cfg, workers=a.workers)  # 只会补下之前失败、还没有文件的股票
+    drop_intraday(data_dir)
 
     tmp = ROOT / "_leader_dip_build"
     shutil.rmtree(tmp, ignore_errors=True)
