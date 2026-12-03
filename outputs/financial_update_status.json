@@ -1,12 +1,12 @@
 {
   "growth": {
-    "target_date": "2026-12-02",
+    "target_date": "2026-12-03",
     "result": "ok",
-    "updated_at": "2026-12-03T09:06:51+08:00"
+    "updated_at": "2026-12-03T16:06:56+08:00"
   },
   "dividend": {
-    "target_date": "2026-12-02",
-    "result": "ok",
-    "updated_at": "2026-12-03T09:11:55+08:00"
+    "target_date": "2026-12-03",
+    "result": "error",
+    "updated_at": "2026-12-03T16:08:43+08:00"
   }
 }
