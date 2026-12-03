@@ -60050,5 +60050,961 @@
         "食品及饲料添加剂"
       ]
     }
+  ],
+  "20261203": [
+    {
+      "name": "常山北明",
+      "code": "000158.SZ",
+      "boards": 6,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ]
+    },
+    {
+      "name": "红太阳",
+      "code": "000525.SZ",
+      "boards": 3,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "农化制品",
+        "农药"
+      ]
+    },
+    {
+      "name": "嘉环科技",
+      "code": "603206.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "通信",
+        "通信服务",
+        "通信工程及服务"
+      ]
+    },
+    {
+      "name": "华映科技",
+      "code": "000536.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "光学光电子",
+        "面板"
+      ]
+    },
+    {
+      "name": "格尔软件",
+      "code": "603232.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "横向通用软件"
+      ]
+    },
+    {
+      "name": "东华软件",
+      "code": "002065.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ]
+    },
+    {
+      "name": "荣联科技",
+      "code": "002642.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ]
+    },
+    {
+      "name": "捷昌驱动",
+      "code": "603583.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "自动化设备",
+        "工控设备"
+      ]
+    },
+    {
+      "name": "山石网科",
+      "code": "688030.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "横向通用软件"
+      ]
+    },
+    {
+      "name": "大唐电信",
+      "code": "600198.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "半导体",
+        "数字芯片设计"
+      ]
+    },
+    {
+      "name": "新亚制程",
+      "code": "002388.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "其他电子",
+        "其他电子Ⅲ"
+      ]
+    },
+    {
+      "name": "深圳华强",
+      "code": "000062.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "其他电子",
+        "其他电子Ⅲ"
+      ]
+    },
+    {
+      "name": "先锋电子",
+      "code": "002767.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "通用设备",
+        "仪器仪表"
+      ]
+    },
+    {
+      "name": "直真科技",
+      "code": "003007.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "垂直应用软件"
+      ]
+    },
+    {
+      "name": "江南化工",
+      "code": "002226.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "民爆用品"
+      ]
+    },
+    {
+      "name": "北化股份",
+      "code": "002246.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "民爆用品"
+      ]
+    },
+    {
+      "name": "保利联合",
+      "code": "002037.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "民爆用品"
+      ]
+    },
+    {
+      "name": "昊华科技",
+      "code": "600378.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "氟化工"
+      ]
+    },
+    {
+      "name": "易普力",
+      "code": "002096.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "民爆用品"
+      ]
+    },
+    {
+      "name": "中化国际",
+      "code": "600500.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "其他化学制品"
+      ]
+    },
+    {
+      "name": "罗曼股份",
+      "code": "605289.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "建筑装饰",
+        "装饰园林"
+      ]
+    },
+    {
+      "name": "联盛化学",
+      "code": "301212.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "其他化学制品"
+      ]
+    },
+    {
+      "name": "六国化工",
+      "code": "600470.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "农化制品",
+        "磷肥及磷化工"
+      ]
+    },
+    {
+      "name": "兰石重装",
+      "code": "603169.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "专用设备",
+        "能源及重型设备"
+      ]
+    },
+    {
+      "name": "金自天正",
+      "code": "600560.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "专用设备",
+        "能源及重型设备"
+      ]
+    },
+    {
+      "name": "正丹股份",
+      "code": "300641.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "其他化学制品"
+      ]
+    },
+    {
+      "name": "合众思壮",
+      "code": "002383.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "国防军工",
+        "军工电子",
+        "军工电子Ⅲ"
+      ]
+    },
+    {
+      "name": "国机精工",
+      "code": "002046.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "通用设备",
+        "磨具磨料"
+      ]
+    },
+    {
+      "name": "绿能慧充",
+      "code": "600212.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "其他电源设备",
+        "其他电源设备Ⅲ"
+      ]
+    },
+    {
+      "name": "荣丰控股",
+      "code": "000668.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "房地产",
+        "住宅开发"
+      ]
+    },
+    {
+      "name": "箭牌家居",
+      "code": "001322.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "轻工制造",
+        "家居用品",
+        "其他家居用品"
+      ]
+    },
+    {
+      "name": "凯龙股份",
+      "code": "002783.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "民爆用品"
+      ]
+    },
+    {
+      "name": "雪峰科技",
+      "code": "603227.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "民爆用品"
+      ]
+    },
+    {
+      "name": "金牛化工",
+      "code": "600722.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学原料",
+        "煤化工"
+      ]
+    },
+    {
+      "name": "长华化学",
+      "code": "301518.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "其他化学制品"
+      ]
+    },
+    {
+      "name": "滨化股份",
+      "code": "601678.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学原料",
+        "氯碱"
+      ]
+    },
+    {
+      "name": "獐子岛",
+      "code": "002069.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "农林牧渔",
+        "养殖业",
+        "水产养殖"
+      ]
+    },
+    {
+      "name": "集泰股份",
+      "code": "002909.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "有机硅"
+      ]
+    },
+    {
+      "name": "安德利",
+      "code": "605198.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "食品饮料",
+        "饮料制造",
+        "软饮料"
+      ]
+    },
+    {
+      "name": "康冠科技",
+      "code": "001308.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "光学光电子",
+        "面板"
+      ]
+    },
+    {
+      "name": "凯美特气",
+      "code": "002549.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "环保",
+        "环境治理",
+        "大气治理"
+      ]
+    },
+    {
+      "name": "和远气体",
+      "code": "002971.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "其他化学制品"
+      ]
+    },
+    {
+      "name": "中船特气",
+      "code": "688146.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "电子化学品",
+        "电子化学品Ⅲ"
+      ]
+    },
+    {
+      "name": "多氟多",
+      "code": "002407.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "氟化工"
+      ]
+    },
+    {
+      "name": "兴欣新材",
+      "code": "001358.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "其他化学制品"
+      ]
+    },
+    {
+      "name": "昆船智能",
+      "code": "301311.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "通用设备",
+        "其他通用设备"
+      ]
+    },
+    {
+      "name": "亚联发展",
+      "code": "002316.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "综合",
+        "综合Ⅲ"
+      ]
+    },
+    {
+      "name": "中亦科技",
+      "code": "301208.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ]
+    },
+    {
+      "name": "神州信息",
+      "code": "000555.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ]
+    },
+    {
+      "name": "北大医药",
+      "code": "000788.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "医药生物",
+        "化学制药",
+        "化学制剂"
+      ]
+    },
+    {
+      "name": "电科网安",
+      "code": "002268.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "计算机设备",
+        "其他计算机设备"
+      ]
+    },
+    {
+      "name": "吉大正元",
+      "code": "003029.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "横向通用软件"
+      ]
+    },
+    {
+      "name": "国脉科技",
+      "code": "002093.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "通信",
+        "通信服务",
+        "通信工程及服务"
+      ]
+    },
+    {
+      "name": "神马股份",
+      "code": "600810.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学纤维",
+        "其他纤维"
+      ]
+    },
+    {
+      "name": "中科江南",
+      "code": "301153.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "垂直应用软件"
+      ]
+    },
+    {
+      "name": "楚天龙",
+      "code": "003040.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "通信",
+        "通信设备",
+        "通信终端及配件"
+      ]
+    },
+    {
+      "name": "盛邦安全",
+      "code": "688651.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "横向通用软件"
+      ]
+    },
+    {
+      "name": "国盾量子",
+      "code": "688027.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "通信",
+        "通信设备",
+        "通信终端及配件"
+      ]
+    },
+    {
+      "name": "华昌化工",
+      "code": "002274.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学原料",
+        "煤化工"
+      ]
+    },
+    {
+      "name": "中化装备",
+      "code": "600579.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "专用设备",
+        "其他专用设备"
+      ]
+    },
+    {
+      "name": "启明信息",
+      "code": "002232.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ]
+    },
+    {
+      "name": "紫竹高科",
+      "code": "002058.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电池",
+        "电池化学品"
+      ]
+    },
+    {
+      "name": "泰晶科技",
+      "code": "603738.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "元件",
+        "被动元件"
+      ]
+    },
+    {
+      "name": "利欧股份",
+      "code": "002131.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "通用设备",
+        "其他通用设备"
+      ]
+    },
+    {
+      "name": "博菲电气",
+      "code": "001255.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "塑料制品",
+        "合成树脂"
+      ]
+    },
+    {
+      "name": "壶化股份",
+      "code": "003002.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "民爆用品"
+      ]
+    },
+    {
+      "name": "欧克科技",
+      "code": "001223.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "自动化设备",
+        "其他自动化设备"
+      ]
+    },
+    {
+      "name": "金浦钛业",
+      "code": "000545.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学原料",
+        "钛白粉"
+      ]
+    },
+    {
+      "name": "德美化工",
+      "code": "002054.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "纺织化学用品"
+      ]
+    },
+    {
+      "name": "大洋生物",
+      "code": "003017.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学原料",
+        "无机盐"
+      ]
+    },
+    {
+      "name": "恒宝股份",
+      "code": "002104.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "通信",
+        "通信设备",
+        "通信终端及配件"
+      ]
+    },
+    {
+      "name": "天鹅股份",
+      "code": "603029.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "专用设备",
+        "农用机械"
+      ]
+    },
+    {
+      "name": "科大国创",
+      "code": "300520.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "垂直应用软件"
+      ]
+    },
+    {
+      "name": "三未信安",
+      "code": "688489.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "计算机设备",
+        "安防设备"
+      ]
+    },
+    {
+      "name": "纬德信息",
+      "code": "688171.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "横向通用软件"
+      ]
+    },
+    {
+      "name": "红墙股份",
+      "code": "002809.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "其他化学制品"
+      ]
+    },
+    {
+      "name": "亚太实业",
+      "code": "000691.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学原料",
+        "其他化学原料"
+      ]
+    },
+    {
+      "name": "中农联合",
+      "code": "003042.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "农化制品",
+        "农药"
+      ]
+    },
+    {
+      "name": "建设工业",
+      "code": "002265.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "国防军工",
+        "军工装备",
+        "地面兵装"
+      ]
+    },
+    {
+      "name": "供销大集",
+      "code": "000564.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "商贸零售",
+        "零售",
+        "百货零售"
+      ]
+    },
+    {
+      "name": "广电运通",
+      "code": "002152.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "计算机设备",
+        "其他计算机设备"
+      ]
+    },
+    {
+      "name": "中欣氟材",
+      "code": "002915.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "氟化工"
+      ]
+    },
+    {
+      "name": "东信和平",
+      "code": "002017.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "通信",
+        "通信设备",
+        "通信终端及配件"
+      ]
+    },
+    {
+      "name": "星光股份",
+      "code": "002076.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "光学光电子",
+        "LED"
+      ]
+    },
+    {
+      "name": "中盐化工",
+      "code": "600328.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学原料",
+        "无机盐"
+      ]
+    },
+    {
+      "name": "百合花",
+      "code": "603823.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "涂料油墨"
+      ]
+    },
+    {
+      "name": "国泰集团",
+      "code": "603977.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "民爆用品"
+      ]
+    }
   ]
 }
