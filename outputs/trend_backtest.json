@@ -1,5 +1,5 @@
 {
-  "data_as_of": "2026-12-03",
+  "data_as_of": "2026-12-04",
   "source": "同花顺问财 · hithink-astock-selector · 36个历史时点",
   "engine_selection": {
     "selected_adapter": "wencai_cross_section",
@@ -672,11 +672,11 @@
       "eligible_ratio_min": 0.08,
       "positive_r20_ratio_min": 0.5,
       "rows": 3044,
-      "eligible_count": 62,
-      "eligible_ratio": 0.020367936925098553,
-      "positive_r20_ratio": 0.21287779237844942,
-      "median_r20": -0.06205484,
-      "full_alignment_ratio": 0.052562417871222074
+      "eligible_count": 90,
+      "eligible_ratio": 0.02956636005256242,
+      "positive_r20_ratio": 0.1885676741130092,
+      "median_r20": -0.069085795,
+      "full_alignment_ratio": 0.05026281208935611
     }
   },
   "market_gate_validation": {

@@ -61006,5 +61006,411 @@
         "民爆用品"
       ]
     }
+  ],
+  "20261204": [
+    {
+      "name": "格尔软件",
+      "code": "603232.SH",
+      "boards": 3,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "横向通用软件"
+      ]
+    },
+    {
+      "name": "华映科技",
+      "code": "000536.SZ",
+      "boards": 3,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "光学光电子",
+        "面板"
+      ]
+    },
+    {
+      "name": "大唐电信",
+      "code": "600198.SH",
+      "boards": 3,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "半导体",
+        "数字芯片设计"
+      ]
+    },
+    {
+      "name": "神州信息",
+      "code": "000555.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ]
+    },
+    {
+      "name": "江南化工",
+      "code": "002226.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "民爆用品"
+      ]
+    },
+    {
+      "name": "电科网安",
+      "code": "002268.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "计算机设备",
+        "其他计算机设备"
+      ]
+    },
+    {
+      "name": "博菲电气",
+      "code": "001255.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "塑料制品",
+        "合成树脂"
+      ]
+    },
+    {
+      "name": "金浦钛业",
+      "code": "000545.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学原料",
+        "钛白粉"
+      ]
+    },
+    {
+      "name": "三未信安",
+      "code": "688489.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "计算机设备",
+        "安防设备"
+      ]
+    },
+    {
+      "name": "兰石重装",
+      "code": "603169.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "专用设备",
+        "能源及重型设备"
+      ]
+    },
+    {
+      "name": "四通股份",
+      "code": "603838.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "轻工制造",
+        "家居用品",
+        "其他家居用品"
+      ]
+    },
+    {
+      "name": "长虹美菱",
+      "code": "000521.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "家用电器",
+        "白色家电",
+        "冰洗"
+      ]
+    },
+    {
+      "name": "中电鑫龙",
+      "code": "002298.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电网设备",
+        "输变电设备"
+      ]
+    },
+    {
+      "name": "捷荣技术",
+      "code": "002855.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "消费电子",
+        "消费电子零部件及组装"
+      ]
+    },
+    {
+      "name": "华孚时尚",
+      "code": "002042.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "纺织服饰",
+        "纺织制造",
+        "棉纺"
+      ]
+    },
+    {
+      "name": "四川长虹",
+      "code": "600839.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "家用电器",
+        "黑色家电",
+        "彩电"
+      ]
+    },
+    {
+      "name": "创意信息",
+      "code": "300366.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "垂直应用软件"
+      ]
+    },
+    {
+      "name": "中国长城",
+      "code": "000066.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "计算机设备",
+        "其他计算机设备"
+      ]
+    },
+    {
+      "name": "万向德农",
+      "code": "600371.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "农林牧渔",
+        "种植业与林业",
+        "种子生产"
+      ]
+    },
+    {
+      "name": "上海贝岭",
+      "code": "600171.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "半导体",
+        "模拟芯片设计"
+      ]
+    },
+    {
+      "name": "华立股份",
+      "code": "603038.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "建筑材料",
+        "其他建材"
+      ]
+    },
+    {
+      "name": "小熊电器",
+      "code": "002959.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "家用电器",
+        "小家电",
+        "小家电Ⅲ"
+      ]
+    },
+    {
+      "name": "浩欧博",
+      "code": "688656.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "医药生物",
+        "医疗器械",
+        "体外诊断"
+      ]
+    },
+    {
+      "name": "兴图新科",
+      "code": "688081.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "国防军工",
+        "军工电子",
+        "军工电子Ⅲ"
+      ]
+    },
+    {
+      "name": "高新发展",
+      "code": "000628.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "建筑装饰",
+        "房屋建设"
+      ]
+    },
+    {
+      "name": "合百集团",
+      "code": "000417.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "商贸零售",
+        "零售",
+        "百货零售"
+      ]
+    },
+    {
+      "name": "东方嘉盛",
+      "code": "002889.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "交通运输",
+        "物流",
+        "物流Ⅲ"
+      ]
+    },
+    {
+      "name": "山东威达",
+      "code": "002026.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "通用设备",
+        "金属制品"
+      ]
+    },
+    {
+      "name": "金徽酒",
+      "code": "603919.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "食品饮料",
+        "白酒",
+        "白酒Ⅲ"
+      ]
+    },
+    {
+      "name": "东方海洋",
+      "code": "002086.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "农林牧渔",
+        "农产品加工",
+        "其他农产品加工"
+      ]
+    },
+    {
+      "name": "华胜天成",
+      "code": "600410.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ]
+    },
+    {
+      "name": "张江高科",
+      "code": "600895.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "房地产",
+        "产业地产"
+      ]
+    },
+    {
+      "name": "华升股份",
+      "code": "600156.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "纺织服饰",
+        "纺织制造",
+        "其他纺织"
+      ]
+    },
+    {
+      "name": "成都华微",
+      "code": "688709.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "半导体",
+        "模拟芯片设计"
+      ]
+    },
+    {
+      "name": "长华集团",
+      "code": "605018.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车零部件",
+        "其他汽车零部件"
+      ]
+    },
+    {
+      "name": "信雅达",
+      "code": "600571.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "垂直应用软件"
+      ]
+    },
+    {
+      "name": "浙江东方",
+      "code": "600120.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "非银金融",
+        "多元金融",
+        "多元金融Ⅲ"
+      ]
+    }
   ]
 }
