@@ -1,13 +1,13 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v1",
-  "updated_at": "2026-12-04T16:07:04+08:00",
+  "updated_at": "2026-12-04T16:21:13+08:00",
   "reference_date": "2026-12-04",
   "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
   "summary": {
-    "current": 5,
+    "current": 6,
     "stale": 2,
     "missing": 0,
-    "error": 1
+    "error": 0
   },
   "modules": [
     {
@@ -80,11 +80,11 @@ window.DASHBOARD_STATUS = {
       "key": "dividend",
       "title": "红利因子",
       "href": "./dividend_factor.html",
-      "state": "error",
-      "data_as_of": "2026-12-03",
-      "coverage": "匹配 5033 只 · 有效 815 只",
+      "state": "current",
+      "data_as_of": "2026-12-04",
+      "coverage": "匹配 5032 只 · 有效 836 只",
       "source": "同花顺问财 · hithink-astock-selector",
-      "note": "最近一次财务更新失败，保留原日期快照，等待自动重试",
+      "note": "当前截面已更新；PandaAI 历史回测待参数确认",
       "cadence": "每日收盘；早盘自动补更"
     },
     {
