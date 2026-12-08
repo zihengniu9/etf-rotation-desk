@@ -1,13 +1,13 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v1",
-  "updated_at": "2026-12-08T16:06:07+08:00",
+  "updated_at": "2026-12-08T16:21:13+08:00",
   "reference_date": "2026-12-08",
   "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
   "summary": {
-    "current": 4,
+    "current": 5,
     "stale": 2,
     "missing": 0,
-    "error": 2
+    "error": 1
   },
   "modules": [
     {
@@ -69,11 +69,11 @@ window.DASHBOARD_STATUS = {
       "key": "growth",
       "title": "成长因子",
       "href": "./growth_factor.html",
-      "state": "error",
-      "data_as_of": "2026-12-07",
-      "coverage": "主板 1459 只 · 有效 1435 只",
+      "state": "current",
+      "data_as_of": "2026-12-08",
+      "coverage": "主板 1490 只 · 有效 1464 只",
       "source": "同花顺问财财务查询 + 同花顺问财 news-search 历史资讯",
-      "note": "最近一次财务更新失败，保留原日期快照，等待自动重试",
+      "note": "财务截面每日更新；历史资讯证据按已采集覆盖",
       "cadence": "每日收盘；早盘自动补更"
     },
     {
