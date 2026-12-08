@@ -1,6 +1,6 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v1",
-  "updated_at": "2026-12-08T11:07:52+08:00",
+  "updated_at": "2026-12-08T11:38:34+08:00",
   "reference_date": "2026-12-07",
   "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
   "summary": {
@@ -49,7 +49,7 @@ window.DASHBOARD_STATUS = {
       "href": "./index.html",
       "state": "current",
       "data_as_of": "2026-12-08",
-      "coverage": "排名 14 只 · 实时报价 222 只",
+      "coverage": "排名 16 只 · 实时报价 223 只",
       "source": "ETF策略池与行情报价",
       "note": "策略首选与热榜保持双口径",
       "cadence": "交易时段与收盘"
@@ -93,9 +93,9 @@ window.DASHBOARD_STATUS = {
       "href": "./market_mode.html#news-panel",
       "state": "current",
       "data_as_of": "2026-12-08",
-      "coverage": "相关快讯 1557 条 · 源 3/3",
+      "coverage": "相关快讯 1552 条 · 源 3/3",
       "source": "财联社 / 东方财富 / 新浪财经 7×24",
-      "note": "重大利空：美国财政部：已将已停业公司和已故人员从制裁名单中移除，已解除对部分闲置船只的制裁。",
+      "note": "重大利空：芯片管制收紧 台积电、三星近期暂停了部分中国客户的先进制程车规芯片项目",
       "cadence": "早盘09:28、盘中、收盘后"
     }
   ]
