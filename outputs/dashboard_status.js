@@ -1,6 +1,6 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v1",
-  "updated_at": "2026-12-09T14:07:24+08:00",
+  "updated_at": "2026-12-09T14:38:16+08:00",
   "reference_date": "2026-12-08",
   "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
   "summary": {
@@ -49,7 +49,7 @@ window.DASHBOARD_STATUS = {
       "href": "./index.html",
       "state": "current",
       "data_as_of": "2026-12-09",
-      "coverage": "排名 16 只 · 实时报价 225 只",
+      "coverage": "排名 15 只 · 实时报价 225 只",
       "source": "ETF策略池与行情报价",
       "note": "策略首选与热榜保持双口径",
       "cadence": "交易时段与收盘"
@@ -93,9 +93,9 @@ window.DASHBOARD_STATUS = {
       "href": "./market_mode.html#news-panel",
       "state": "current",
       "data_as_of": "2026-12-09",
-      "coverage": "相关快讯 1332 条 · 源 3/3",
+      "coverage": "相关快讯 1340 条 · 源 3/3",
       "source": "财联社 / 东方财富 / 新浪财经 7×24",
-      "note": "重大利空：国台办：和平发展是正途 “以武谋独”是绝路",
+      "note": "重大利空：美国针对伊朗实施新制裁，“确保一滴石油都卖不出去”",
       "cadence": "早盘09:28、盘中、收盘后"
     }
   ]
