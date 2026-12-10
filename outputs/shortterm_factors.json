@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-08T16:22:33+08:00",
-  "for_date": "2026-12-08",
+  "generated_at": "2026-12-10T16:22:46+08:00",
+  "for_date": "2026-12-10",
   "basis": "close_review",
   "rules": "双池盘后口径：核心池 40%S + 35%E + 25%Q；龙头池 40%60日涨幅 + 35%近30日涨停 + 25%股票热度；M仅作市场门控",
   "candidate_pools": {
-    "relay_count": 10,
-    "discovery_count": 10,
+    "relay_count": 12,
+    "discovery_count": 8,
     "core_count": 20,
     "leader_count": 20,
     "total_count": 40,
@@ -14,418 +14,318 @@
     "leader_label": "龙头观察",
     "trend_scanned": 3043,
     "leader_scanned": 3043,
-    "leader_history_covered_days": 10,
-    "leader_history_max_date": "2026-12-08",
+    "leader_history_covered_days": 11,
+    "leader_history_max_date": "2026-12-10",
     "leader_heat_covered": 0
   },
   "high_candidates": [],
   "hot_board": [
     {
-      "concept": "机械设备",
-      "count": 19,
+      "concept": "社会服务",
+      "count": 7,
       "stocks": [
         {
-          "name": "天元智能",
-          "code": "603273.SH",
+          "name": "西安饮食",
+          "code": "000721.SZ",
+          "boards": 4
+        },
+        {
+          "name": "峨眉山A",
+          "code": "000888.SZ",
           "boards": 2
         },
         {
-          "name": "夏厦精密",
-          "code": "001306.SZ",
+          "name": "西藏旅游",
+          "code": "600749.SH",
           "boards": 2
         },
         {
-          "name": "泰嘉股份",
-          "code": "002843.SZ",
+          "name": "桂林旅游",
+          "code": "000978.SZ",
           "boards": 1
         },
         {
-          "name": "银宝山新",
-          "code": "002786.SZ",
+          "name": "云南旅游",
+          "code": "002059.SZ",
           "boards": 1
         },
         {
-          "name": "利欧股份",
-          "code": "002131.SZ",
+          "name": "西域旅游",
+          "code": "300859.SZ",
           "boards": 1
         },
         {
-          "name": "兰石重装",
-          "code": "603169.SH",
-          "boards": 1
-        },
-        {
-          "name": "合锻智能",
-          "code": "603011.SH",
-          "boards": 1
-        },
-        {
-          "name": "如通股份",
-          "code": "603036.SH",
+          "name": "张家界",
+          "code": "000430.SZ",
           "boards": 1
         }
       ]
     },
     {
-      "concept": "通用设备",
-      "count": 12,
+      "concept": "旅游及酒店",
+      "count": 7,
       "stocks": [
         {
-          "name": "夏厦精密",
-          "code": "001306.SZ",
+          "name": "西安饮食",
+          "code": "000721.SZ",
+          "boards": 4
+        },
+        {
+          "name": "峨眉山A",
+          "code": "000888.SZ",
           "boards": 2
         },
         {
-          "name": "泰嘉股份",
-          "code": "002843.SZ",
+          "name": "西藏旅游",
+          "code": "600749.SH",
+          "boards": 2
+        },
+        {
+          "name": "桂林旅游",
+          "code": "000978.SZ",
           "boards": 1
         },
         {
-          "name": "利欧股份",
-          "code": "002131.SZ",
+          "name": "云南旅游",
+          "code": "002059.SZ",
           "boards": 1
         },
         {
-          "name": "龙溪股份",
-          "code": "600592.SH",
+          "name": "西域旅游",
+          "code": "300859.SZ",
           "boards": 1
         },
         {
-          "name": "威星智能",
-          "code": "002849.SZ",
+          "name": "张家界",
+          "code": "000430.SZ",
+          "boards": 1
+        }
+      ]
+    },
+    {
+      "concept": "食品饮料",
+      "count": 7,
+      "stocks": [
+        {
+          "name": "会稽山",
+          "code": "601579.SH",
+          "boards": 4
+        },
+        {
+          "name": "舍得酒业",
+          "code": "600702.SH",
           "boards": 1
         },
         {
-          "name": "华辰装备",
-          "code": "300809.SZ",
+          "name": "酒鬼酒",
+          "code": "000799.SZ",
           "boards": 1
         },
         {
-          "name": "祥明智能",
-          "code": "301226.SZ",
+          "name": "千禾味业",
+          "code": "603027.SH",
           "boards": 1
         },
         {
-          "name": "航天动力",
-          "code": "600343.SH",
+          "name": "贝因美",
+          "code": "002570.SZ",
+          "boards": 1
+        },
+        {
+          "name": "一鸣食品",
+          "code": "605179.SH",
+          "boards": 1
+        },
+        {
+          "name": "青海春天",
+          "code": "600381.SH",
+          "boards": 1
+        }
+      ]
+    },
+    {
+      "concept": "机械设备",
+      "count": 5,
+      "stocks": [
+        {
+          "name": "银宝山新",
+          "code": "002786.SZ",
+          "boards": 3
+        },
+        {
+          "name": "快克智能",
+          "code": "603203.SH",
+          "boards": 2
+        },
+        {
+          "name": "华东重机",
+          "code": "002685.SZ",
+          "boards": 1
+        },
+        {
+          "name": "华东数控",
+          "code": "002248.SZ",
+          "boards": 1
+        },
+        {
+          "name": "冰山冷热",
+          "code": "000530.SZ",
+          "boards": 1
+        }
+      ]
+    },
+    {
+      "concept": "通信",
+      "count": 5,
+      "stocks": [
+        {
+          "name": "二六三",
+          "code": "002467.SZ",
+          "boards": 3
+        },
+        {
+          "name": "东信和平",
+          "code": "002017.SZ",
+          "boards": 2
+        },
+        {
+          "name": "梦网科技",
+          "code": "002123.SZ",
+          "boards": 1
+        },
+        {
+          "name": "恒宝股份",
+          "code": "002104.SZ",
+          "boards": 1
+        },
+        {
+          "name": "北纬科技",
+          "code": "002148.SZ",
+          "boards": 1
+        }
+      ]
+    },
+    {
+      "concept": "自然景点",
+      "count": 5,
+      "stocks": [
+        {
+          "name": "峨眉山A",
+          "code": "000888.SZ",
+          "boards": 2
+        },
+        {
+          "name": "西藏旅游",
+          "code": "600749.SH",
+          "boards": 2
+        },
+        {
+          "name": "桂林旅游",
+          "code": "000978.SZ",
+          "boards": 1
+        },
+        {
+          "name": "西域旅游",
+          "code": "300859.SZ",
+          "boards": 1
+        },
+        {
+          "name": "张家界",
+          "code": "000430.SZ",
           "boards": 1
         }
       ]
     },
     {
       "concept": "电子",
-      "count": 11,
+      "count": 4,
       "stocks": [
         {
-          "name": "捷荣技术",
-          "code": "002855.SZ",
+          "name": "诚邦股份",
+          "code": "603316.SH",
           "boards": 3
         },
         {
-          "name": "诚邦股份",
-          "code": "603316.SH",
+          "name": "春秋电子",
+          "code": "603890.SH",
           "boards": 1
         },
         {
-          "name": "创益通",
-          "code": "300991.SZ",
+          "name": "中京电子",
+          "code": "002579.SZ",
           "boards": 1
         },
         {
-          "name": "欧菲光",
-          "code": "002456.SZ",
-          "boards": 1
-        },
-        {
-          "name": "博通集成",
-          "code": "603068.SH",
-          "boards": 1
-        },
-        {
-          "name": "瑞芯微",
-          "code": "603893.SH",
-          "boards": 1
-        },
-        {
-          "name": "国光电器",
-          "code": "002045.SZ",
-          "boards": 1
-        },
-        {
-          "name": "士兰微",
-          "code": "600460.SH",
+          "name": "臻宝科技",
+          "code": "688797.SH",
           "boards": 1
         }
       ]
     },
     {
-      "concept": "汽车",
-      "count": 9,
+      "concept": "计算机",
+      "count": 4,
       "stocks": [
         {
-          "name": "新坐标",
-          "code": "603040.SH",
-          "boards": 2
-        },
-        {
-          "name": "江淮汽车",
-          "code": "600418.SH",
+          "name": "声迅股份",
+          "code": "003004.SZ",
           "boards": 1
         },
         {
-          "name": "圣龙股份",
-          "code": "603178.SH",
+          "name": "浙大网新",
+          "code": "600797.SH",
           "boards": 1
         },
         {
-          "name": "北特科技",
-          "code": "603009.SH",
+          "name": "盛邦安全",
+          "code": "688651.SH",
           "boards": 1
         },
         {
-          "name": "襄阳轴承",
-          "code": "000678.SZ",
-          "boards": 1
-        },
-        {
-          "name": "三联锻造",
-          "code": "001282.SZ",
-          "boards": 1
-        },
-        {
-          "name": "光洋股份",
-          "code": "002708.SZ",
-          "boards": 1
-        },
-        {
-          "name": "兆丰股份",
-          "code": "300695.SZ",
+          "name": "荣联科技",
+          "code": "002642.SZ",
           "boards": 1
         }
       ]
     },
     {
-      "concept": "汽车零部件",
-      "count": 8,
+      "concept": "饮料制造",
+      "count": 3,
       "stocks": [
         {
-          "name": "新坐标",
-          "code": "603040.SH",
-          "boards": 2
+          "name": "会稽山",
+          "code": "601579.SH",
+          "boards": 4
         },
         {
-          "name": "圣龙股份",
-          "code": "603178.SH",
+          "name": "贝因美",
+          "code": "002570.SZ",
           "boards": 1
         },
         {
-          "name": "北特科技",
-          "code": "603009.SH",
-          "boards": 1
-        },
-        {
-          "name": "襄阳轴承",
-          "code": "000678.SZ",
-          "boards": 1
-        },
-        {
-          "name": "三联锻造",
-          "code": "001282.SZ",
-          "boards": 1
-        },
-        {
-          "name": "光洋股份",
-          "code": "002708.SZ",
-          "boards": 1
-        },
-        {
-          "name": "兆丰股份",
-          "code": "300695.SZ",
-          "boards": 1
-        },
-        {
-          "name": "瑞鹄模具",
-          "code": "002997.SZ",
+          "name": "一鸣食品",
+          "code": "605179.SH",
           "boards": 1
         }
       ]
     },
     {
-      "concept": "国防军工",
-      "count": 7,
+      "concept": "通信服务",
+      "count": 3,
       "stocks": [
         {
-          "name": "博云新材",
-          "code": "002297.SZ",
+          "name": "二六三",
+          "code": "002467.SZ",
+          "boards": 3
+        },
+        {
+          "name": "梦网科技",
+          "code": "002123.SZ",
           "boards": 1
         },
         {
-          "name": "奥普光电",
-          "code": "002338.SZ",
-          "boards": 1
-        },
-        {
-          "name": "航天发展",
-          "code": "000547.SZ",
-          "boards": 1
-        },
-        {
-          "name": "航天电子",
-          "code": "600879.SH",
-          "boards": 1
-        },
-        {
-          "name": "航发科技",
-          "code": "600391.SH",
-          "boards": 1
-        },
-        {
-          "name": "爱乐达",
-          "code": "300696.SZ",
-          "boards": 1
-        },
-        {
-          "name": "四创电子",
-          "code": "600990.SH",
-          "boards": 1
-        }
-      ]
-    },
-    {
-      "concept": "底盘与发动机系统",
-      "count": 6,
-      "stocks": [
-        {
-          "name": "新坐标",
-          "code": "603040.SH",
-          "boards": 2
-        },
-        {
-          "name": "圣龙股份",
-          "code": "603178.SH",
-          "boards": 1
-        },
-        {
-          "name": "北特科技",
-          "code": "603009.SH",
-          "boards": 1
-        },
-        {
-          "name": "襄阳轴承",
-          "code": "000678.SZ",
-          "boards": 1
-        },
-        {
-          "name": "三联锻造",
-          "code": "001282.SZ",
-          "boards": 1
-        },
-        {
-          "name": "光洋股份",
-          "code": "002708.SZ",
-          "boards": 1
-        }
-      ]
-    },
-    {
-      "concept": "有色金属",
-      "count": 6,
-      "stocks": [
-        {
-          "name": "鑫科材料",
-          "code": "600255.SH",
-          "boards": 1
-        },
-        {
-          "name": "四川黄金",
-          "code": "001337.SZ",
-          "boards": 1
-        },
-        {
-          "name": "中国铀业",
-          "code": "001280.SZ",
-          "boards": 1
-        },
-        {
-          "name": "深圳新星",
-          "code": "603978.SH",
-          "boards": 1
-        },
-        {
-          "name": "西部材料",
-          "code": "002149.SZ",
-          "boards": 1
-        },
-        {
-          "name": "招金黄金",
-          "code": "000506.SZ",
-          "boards": 1
-        }
-      ]
-    },
-    {
-      "concept": "半导体",
-      "count": 6,
-      "stocks": [
-        {
-          "name": "诚邦股份",
-          "code": "603316.SH",
-          "boards": 1
-        },
-        {
-          "name": "博通集成",
-          "code": "603068.SH",
-          "boards": 1
-        },
-        {
-          "name": "瑞芯微",
-          "code": "603893.SH",
-          "boards": 1
-        },
-        {
-          "name": "士兰微",
-          "code": "600460.SH",
-          "boards": 1
-        },
-        {
-          "name": "联芸科技",
-          "code": "688449.SH",
-          "boards": 1
-        },
-        {
-          "name": "华微电子",
-          "code": "600360.SH",
-          "boards": 1
-        }
-      ]
-    },
-    {
-      "concept": "农林牧渔",
-      "count": 5,
-      "stocks": [
-        {
-          "name": "绿康生化",
-          "code": "002868.SZ",
-          "boards": 2
-        },
-        {
-          "name": "獐子岛",
-          "code": "002069.SZ",
-          "boards": 1
-        },
-        {
-          "name": "百洋股份",
-          "code": "002696.SZ",
-          "boards": 1
-        },
-        {
-          "name": "东方海洋",
-          "code": "002086.SZ",
-          "boards": 1
-        },
-        {
-          "name": "好当家",
-          "code": "600467.SH",
+          "name": "北纬科技",
+          "code": "002148.SZ",
           "boards": 1
         }
       ]
@@ -433,184 +333,144 @@
   ],
   "watch_hot": [
     {
-      "name": "电科网安",
-      "code": "002268.SZ",
+      "name": "西安饮食",
+      "code": "000721.SZ",
       "boards": 4,
       "lane": "relay",
       "hot": true,
-      "best_concept": "计算机",
-      "concept_count": 4,
-      "pop": 85.2
-    },
-    {
-      "name": "长虹美菱",
-      "code": "000521.SZ",
-      "boards": 3,
-      "lane": "relay",
-      "hot": false,
-      "best_concept": "家用电器",
-      "concept_count": 2,
-      "pop": 79.7
-    },
-    {
-      "name": "天元智能",
-      "code": "603273.SH",
-      "boards": 2,
-      "lane": "relay",
-      "hot": true,
-      "best_concept": "机械设备",
-      "concept_count": 19,
-      "pop": 76.9
-    },
-    {
-      "name": "华立股份",
-      "code": "603038.SH",
-      "boards": 3,
-      "lane": "relay",
-      "hot": false,
-      "best_concept": "建筑材料",
-      "concept_count": 2,
-      "pop": 75.3
-    },
-    {
-      "name": "绿康生化",
-      "code": "002868.SZ",
-      "boards": 2,
-      "lane": "relay",
-      "hot": true,
-      "best_concept": "农林牧渔",
-      "concept_count": 5,
-      "pop": 68.6
-    },
-    {
-      "name": "中央商场",
-      "code": "600280.SH",
-      "boards": 2,
-      "lane": "relay",
-      "hot": true,
-      "best_concept": "商贸零售",
-      "concept_count": 4,
-      "pop": 68.0
-    },
-    {
-      "name": "新疆火炬",
-      "code": "603080.SH",
-      "boards": 2,
-      "lane": "relay",
-      "hot": true,
-      "best_concept": "公用事业",
-      "concept_count": 3,
-      "pop": 67.0
-    },
-    {
-      "name": "西安饮食",
-      "code": "000721.SZ",
-      "boards": 2,
-      "lane": "relay",
-      "hot": false,
       "best_concept": "社会服务",
-      "concept_count": 2,
-      "pop": 66.8
+      "concept_count": 7,
+      "pop": 100.0
     },
     {
       "name": "会稽山",
       "code": "601579.SH",
-      "boards": 2,
+      "boards": 4,
       "lane": "relay",
       "hot": true,
       "best_concept": "食品饮料",
-      "concept_count": 4,
-      "pop": 65.8
-    },
-    {
-      "name": "红太阳",
-      "code": "000525.SZ",
-      "boards": 1,
-      "lane": "discovery",
-      "hot": true,
-      "best_concept": "基础化工",
-      "concept_count": 5,
-      "pop": 57.7
-    },
-    {
-      "name": "兰石重装",
-      "code": "603169.SH",
-      "boards": 1,
-      "lane": "discovery",
-      "hot": true,
-      "best_concept": "机械设备",
-      "concept_count": 19,
-      "pop": 57.6
-    },
-    {
-      "name": "捷荣技术",
-      "code": "002855.SZ",
-      "boards": 3,
-      "lane": "relay",
-      "hot": true,
-      "best_concept": "电子",
-      "concept_count": 11,
-      "pop": 71.8
-    },
-    {
-      "name": "博云新材",
-      "code": "002297.SZ",
-      "boards": 1,
-      "lane": "discovery",
-      "hot": true,
-      "best_concept": "国防军工",
       "concept_count": 7,
-      "pop": 56.2
-    },
-    {
-      "name": "鑫科材料",
-      "code": "600255.SH",
-      "boards": 1,
-      "lane": "discovery",
-      "hot": true,
-      "best_concept": "有色金属",
-      "concept_count": 6,
-      "pop": 55.6
-    },
-    {
-      "name": "泰嘉股份",
-      "code": "002843.SZ",
-      "boards": 1,
-      "lane": "discovery",
-      "hot": true,
-      "best_concept": "机械设备",
-      "concept_count": 19,
-      "pop": 55.7
+      "pop": 93.2
     },
     {
       "name": "银宝山新",
       "code": "002786.SZ",
-      "boards": 1,
-      "lane": "discovery",
+      "boards": 3,
+      "lane": "relay",
       "hot": true,
       "best_concept": "机械设备",
-      "concept_count": 19,
-      "pop": 55.7
-    },
-    {
-      "name": "利欧股份",
-      "code": "002131.SZ",
-      "boards": 1,
-      "lane": "discovery",
-      "hot": true,
-      "best_concept": "机械设备",
-      "concept_count": 19,
-      "pop": 55.7
+      "concept_count": 5,
+      "pop": 86.5
     },
     {
       "name": "二六三",
       "code": "002467.SZ",
-      "boards": 1,
-      "lane": "discovery",
+      "boards": 3,
+      "lane": "relay",
       "hot": true,
       "best_concept": "通信",
       "concept_count": 5,
-      "pop": 55.0
+      "pop": 84.2
+    },
+    {
+      "name": "诚邦股份",
+      "code": "603316.SH",
+      "boards": 3,
+      "lane": "relay",
+      "hot": true,
+      "best_concept": "电子",
+      "concept_count": 4,
+      "pop": 78.1
+    },
+    {
+      "name": "峨眉山A",
+      "code": "000888.SZ",
+      "boards": 2,
+      "lane": "relay",
+      "hot": true,
+      "best_concept": "社会服务",
+      "concept_count": 7,
+      "pop": 72.4
+    },
+    {
+      "name": "华新精科",
+      "code": "603370.SH",
+      "boards": 2,
+      "lane": "relay",
+      "hot": true,
+      "best_concept": "电力设备",
+      "concept_count": 3,
+      "pop": 70.4
+    },
+    {
+      "name": "东信和平",
+      "code": "002017.SZ",
+      "boards": 2,
+      "lane": "relay",
+      "hot": true,
+      "best_concept": "通信",
+      "concept_count": 5,
+      "pop": 69.1
+    },
+    {
+      "name": "宏柏新材",
+      "code": "605366.SH",
+      "boards": 2,
+      "lane": "relay",
+      "hot": true,
+      "best_concept": "基础化工",
+      "concept_count": 3,
+      "pop": 65.9
+    },
+    {
+      "name": "西藏旅游",
+      "code": "600749.SH",
+      "boards": 2,
+      "lane": "relay",
+      "hot": true,
+      "best_concept": "社会服务",
+      "concept_count": 7,
+      "pop": 67.0
+    },
+    {
+      "name": "设计总院",
+      "code": "603357.SH",
+      "boards": 2,
+      "lane": "relay",
+      "hot": false,
+      "best_concept": "建筑装饰",
+      "concept_count": 2,
+      "pop": 63.5
+    },
+    {
+      "name": "快克智能",
+      "code": "603203.SH",
+      "boards": 2,
+      "lane": "relay",
+      "hot": true,
+      "best_concept": "机械设备",
+      "concept_count": 5,
+      "pop": 64.7
+    },
+    {
+      "name": "舍得酒业",
+      "code": "600702.SH",
+      "boards": 1,
+      "lane": "discovery",
+      "hot": true,
+      "best_concept": "食品饮料",
+      "concept_count": 7,
+      "pop": 58.8
+    },
+    {
+      "name": "声迅股份",
+      "code": "003004.SZ",
+      "boards": 1,
+      "lane": "discovery",
+      "hot": true,
+      "best_concept": "计算机",
+      "concept_count": 4,
+      "pop": 58.5
     },
     {
       "name": "荣丰控股",
@@ -619,26 +479,96 @@
       "lane": "discovery",
       "hot": true,
       "best_concept": "房地产",
-      "concept_count": 5,
-      "pop": 55.0
+      "concept_count": 3,
+      "pop": 58.2
     },
     {
-      "name": "远程股份",
-      "code": "002692.SZ",
+      "name": "大亚圣象",
+      "code": "000910.SZ",
       "boards": 1,
       "lane": "discovery",
       "hot": true,
-      "best_concept": "电力设备",
-      "concept_count": 4,
-      "pop": 54.5
+      "best_concept": "轻工制造",
+      "concept_count": 3,
+      "pop": 56.9
     },
     {
-      "name": "荣联科技",
-      "code": "002642.SZ",
+      "name": "龙版传媒",
+      "code": "605577.SH",
+      "boards": 1,
+      "lane": "discovery",
+      "hot": false,
+      "best_concept": "传媒",
+      "concept_count": 2,
+      "pop": 55.3
+    },
+    {
+      "name": "春秋电子",
+      "code": "603890.SH",
+      "boards": 1,
+      "lane": "discovery",
+      "hot": true,
+      "best_concept": "电子",
+      "concept_count": 4,
+      "pop": 54.0
+    },
+    {
+      "name": "浙大网新",
+      "code": "600797.SH",
+      "boards": 1,
+      "lane": "discovery",
+      "hot": true,
+      "best_concept": "计算机",
+      "concept_count": 4,
+      "pop": 54.0
+    },
+    {
+      "name": "梦网科技",
+      "code": "002123.SZ",
+      "boards": 1,
+      "lane": "discovery",
+      "hot": true,
+      "best_concept": "通信",
+      "concept_count": 5,
+      "pop": 53.8
+    },
+    {
+      "name": "好当家",
+      "code": "600467.SH",
       "boards": 0,
       "lane": "leader",
       "hot": false,
-      "best_concept": "['计算机', 'IT服务', 'IT服务Ⅲ']",
+      "best_concept": "['农林牧渔', '养殖业', '水产养殖']",
+      "concept_count": null,
+      "pop": 50.0
+    },
+    {
+      "name": "东方海洋",
+      "code": "002086.SZ",
+      "boards": 0,
+      "lane": "leader",
+      "hot": false,
+      "best_concept": "['农林牧渔', '农产品加工', '其他农产品加工']",
+      "concept_count": null,
+      "pop": 50.0
+    },
+    {
+      "name": "电科网安",
+      "code": "002268.SZ",
+      "boards": 0,
+      "lane": "leader",
+      "hot": false,
+      "best_concept": "['计算机', '计算机设备', '其他计算机设备']",
+      "concept_count": null,
+      "pop": 50.0
+    },
+    {
+      "name": "宁波东力",
+      "code": "002164.SZ",
+      "boards": 0,
+      "lane": "leader",
+      "hot": false,
+      "best_concept": "['机械设备', '通用设备', '金属制品']",
       "concept_count": null,
       "pop": 50.0
     },
@@ -663,6 +593,16 @@
       "pop": 50.0
     },
     {
+      "name": "北特科技",
+      "code": "603009.SH",
+      "boards": 0,
+      "lane": "leader",
+      "hot": false,
+      "best_concept": "['汽车', '汽车零部件', '底盘与发动机系统']",
+      "concept_count": null,
+      "pop": 50.0
+    },
+    {
       "name": "格尔软件",
       "code": "603232.SH",
       "boards": 0,
@@ -673,12 +613,12 @@
       "pop": 50.0
     },
     {
-      "name": "盛剑科技",
-      "code": "603324.SH",
+      "name": "鹿山新材",
+      "code": "603051.SH",
       "boards": 0,
       "lane": "leader",
       "hot": false,
-      "best_concept": "['环保', '环保设备', '环保设备Ⅲ']",
+      "best_concept": "['基础化工', '化学制品', '其他化学制品']",
       "concept_count": null,
       "pop": 50.0
     },
@@ -703,62 +643,22 @@
       "pop": 50.0
     },
     {
-      "name": "冰山冷热",
-      "code": "000530.SZ",
+      "name": "襄阳轴承",
+      "code": "000678.SZ",
       "boards": 0,
       "lane": "leader",
       "hot": false,
-      "best_concept": "['机械设备', '通用设备', '制冷空调设备']",
+      "best_concept": "['汽车', '汽车零部件', '底盘与发动机系统']",
       "concept_count": null,
       "pop": 50.0
     },
     {
-      "name": "全筑股份",
-      "code": "603030.SH",
+      "name": "光洋股份",
+      "code": "002708.SZ",
       "boards": 0,
       "lane": "leader",
       "hot": false,
-      "best_concept": "['建筑装饰', '建筑装饰', '装饰园林']",
-      "concept_count": null,
-      "pop": 50.0
-    },
-    {
-      "name": "江南化工",
-      "code": "002226.SZ",
-      "boards": 0,
-      "lane": "leader",
-      "hot": false,
-      "best_concept": "['基础化工', '化学制品', '民爆用品']",
-      "concept_count": null,
-      "pop": 50.0
-    },
-    {
-      "name": "拓维信息",
-      "code": "002261.SZ",
-      "boards": 0,
-      "lane": "leader",
-      "hot": false,
-      "best_concept": "['计算机', '软件开发', '垂直应用软件']",
-      "concept_count": null,
-      "pop": 50.0
-    },
-    {
-      "name": "飞亚达",
-      "code": "000026.SZ",
-      "boards": 0,
-      "lane": "leader",
-      "hot": false,
-      "best_concept": "['纺织服饰', '服装家纺', '饰品']",
-      "concept_count": null,
-      "pop": 50.0
-    },
-    {
-      "name": "深圳华强",
-      "code": "000062.SZ",
-      "boards": 0,
-      "lane": "leader",
-      "hot": false,
-      "best_concept": "['电子', '其他电子', '其他电子Ⅲ']",
+      "best_concept": "['汽车', '汽车零部件', '底盘与发动机系统']",
       "concept_count": null,
       "pop": 50.0
     },
@@ -773,32 +673,22 @@
       "pop": 50.0
     },
     {
-      "name": "长华集团",
-      "code": "605018.SH",
+      "name": "飞亚达",
+      "code": "000026.SZ",
       "boards": 0,
       "lane": "leader",
       "hot": false,
-      "best_concept": "['汽车', '汽车零部件', '其他汽车零部件']",
+      "best_concept": "['纺织服饰', '服装家纺', '饰品']",
       "concept_count": null,
       "pop": 50.0
     },
     {
-      "name": "华映科技",
-      "code": "000536.SZ",
+      "name": "长虹美菱",
+      "code": "000521.SZ",
       "boards": 0,
       "lane": "leader",
       "hot": false,
-      "best_concept": "['电子', '光学光电子', '面板']",
-      "concept_count": null,
-      "pop": 50.0
-    },
-    {
-      "name": "天圣制药",
-      "code": "002872.SZ",
-      "boards": 0,
-      "lane": "leader",
-      "hot": false,
-      "best_concept": "['医药生物', '化学制药', '化学制剂']",
+      "best_concept": "['家用电器', '白色家电', '冰洗']",
       "concept_count": null,
       "pop": 50.0
     },
@@ -813,116 +703,126 @@
       "pop": 50.0
     },
     {
-      "name": "中京电子",
-      "code": "002579.SZ",
+      "name": "拓维信息",
+      "code": "002261.SZ",
       "boards": 0,
       "lane": "leader",
       "hot": false,
-      "best_concept": "['电子', '元件', '印制电路板']",
+      "best_concept": "['计算机', '软件开发', '垂直应用软件']",
       "concept_count": null,
       "pop": 50.0
     },
     {
-      "name": "龙版传媒",
-      "code": "605577.SH",
+      "name": "江南化工",
+      "code": "002226.SZ",
       "boards": 0,
       "lane": "leader",
       "hot": false,
-      "best_concept": "['传媒', '文化传媒', '出版']",
+      "best_concept": "['基础化工', '化学制品', '民爆用品']",
+      "concept_count": null,
+      "pop": 50.0
+    },
+    {
+      "name": "天圣制药",
+      "code": "002872.SZ",
+      "boards": 0,
+      "lane": "leader",
+      "hot": false,
+      "best_concept": "['医药生物', '化学制药', '化学制剂']",
       "concept_count": null,
       "pop": 50.0
     }
   ],
   "popularity_top": [
     {
-      "name": "电科网安",
-      "code": "002268.SZ",
-      "boards": 4,
-      "amount_yi": null,
-      "theme": "计算机",
-      "theme_n": 4,
-      "pop": 85.2
-    },
-    {
-      "name": "长虹美菱",
-      "code": "000521.SZ",
-      "boards": 3,
-      "amount_yi": null,
-      "theme": "家用电器",
-      "theme_n": 2,
-      "pop": 79.7
-    },
-    {
-      "name": "天元智能",
-      "code": "603273.SH",
-      "boards": 2,
-      "amount_yi": null,
-      "theme": "机械设备",
-      "theme_n": 19,
-      "pop": 76.9
-    },
-    {
-      "name": "华立股份",
-      "code": "603038.SH",
-      "boards": 3,
-      "amount_yi": null,
-      "theme": "建筑材料",
-      "theme_n": 2,
-      "pop": 75.3
-    },
-    {
-      "name": "绿康生化",
-      "code": "002868.SZ",
-      "boards": 2,
-      "amount_yi": null,
-      "theme": "农林牧渔",
-      "theme_n": 5,
-      "pop": 68.6
-    },
-    {
-      "name": "中央商场",
-      "code": "600280.SH",
-      "boards": 2,
-      "amount_yi": null,
-      "theme": "商贸零售",
-      "theme_n": 4,
-      "pop": 68.0
-    },
-    {
-      "name": "新疆火炬",
-      "code": "603080.SH",
-      "boards": 2,
-      "amount_yi": null,
-      "theme": "公用事业",
-      "theme_n": 3,
-      "pop": 67.0
-    },
-    {
       "name": "西安饮食",
       "code": "000721.SZ",
-      "boards": 2,
+      "boards": 4,
       "amount_yi": null,
       "theme": "社会服务",
-      "theme_n": 2,
-      "pop": 66.8
+      "theme_n": 7,
+      "pop": 100.0
     },
     {
       "name": "会稽山",
       "code": "601579.SH",
-      "boards": 2,
+      "boards": 4,
       "amount_yi": null,
       "theme": "食品饮料",
-      "theme_n": 4,
-      "pop": 65.8
+      "theme_n": 7,
+      "pop": 93.2
     },
     {
-      "name": "红太阳",
-      "code": "000525.SZ",
-      "boards": 1,
+      "name": "银宝山新",
+      "code": "002786.SZ",
+      "boards": 3,
+      "amount_yi": null,
+      "theme": "机械设备",
+      "theme_n": 5,
+      "pop": 86.5
+    },
+    {
+      "name": "二六三",
+      "code": "002467.SZ",
+      "boards": 3,
+      "amount_yi": null,
+      "theme": "通信",
+      "theme_n": 5,
+      "pop": 84.2
+    },
+    {
+      "name": "诚邦股份",
+      "code": "603316.SH",
+      "boards": 3,
+      "amount_yi": null,
+      "theme": "电子",
+      "theme_n": 4,
+      "pop": 78.1
+    },
+    {
+      "name": "峨眉山A",
+      "code": "000888.SZ",
+      "boards": 2,
+      "amount_yi": null,
+      "theme": "社会服务",
+      "theme_n": 7,
+      "pop": 72.4
+    },
+    {
+      "name": "华新精科",
+      "code": "603370.SH",
+      "boards": 2,
+      "amount_yi": null,
+      "theme": "电力设备",
+      "theme_n": 3,
+      "pop": 70.4
+    },
+    {
+      "name": "东信和平",
+      "code": "002017.SZ",
+      "boards": 2,
+      "amount_yi": null,
+      "theme": "通信",
+      "theme_n": 5,
+      "pop": 69.1
+    },
+    {
+      "name": "宏柏新材",
+      "code": "605366.SH",
+      "boards": 2,
       "amount_yi": null,
       "theme": "基础化工",
-      "theme_n": 5,
-      "pop": 57.7
+      "theme_n": 3,
+      "pop": 65.9
+    },
+    {
+      "name": "西藏旅游",
+      "code": "600749.SH",
+      "boards": 2,
+      "amount_yi": null,
+      "theme": "社会服务",
+      "theme_n": 7,
+      "pop": 67.0
     }
   ],
   "data_source": "同花顺问财收盘复盘 + trend-standard-v1 同日主板横截面"
