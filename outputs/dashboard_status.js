@@ -1,7 +1,7 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v1",
-  "updated_at": "2026-12-10T15:09:43+08:00",
-  "reference_date": "2026-12-09",
+  "updated_at": "2026-12-10T16:06:51+08:00",
+  "reference_date": "2026-12-10",
   "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
   "summary": {
     "current": 4,
@@ -25,7 +25,7 @@ window.DASHBOARD_STATUS = {
       "key": "short",
       "title": "短线观察",
       "href": "./shortterm_dashboard.html",
-      "state": "current",
+      "state": "stale",
       "data_as_of": "2026-12-09",
       "coverage": "梯队 8 只 · 因子候选 16 只",
       "source": "短线 M/S/E/Q 本地生成器",
@@ -69,9 +69,9 @@ window.DASHBOARD_STATUS = {
       "key": "growth",
       "title": "成长因子",
       "href": "./growth_factor.html",
-      "state": "stale",
-      "data_as_of": "2026-12-08",
-      "coverage": "主板 1490 只 · 有效 1464 只",
+      "state": "current",
+      "data_as_of": "2026-12-10",
+      "coverage": "主板 1495 只 · 有效 1468 只",
       "source": "同花顺问财财务查询 + 同花顺问财 news-search 历史资讯",
       "note": "财务截面每日更新；历史资讯证据按已采集覆盖",
       "cadence": "每日收盘；早盘自动补更"
