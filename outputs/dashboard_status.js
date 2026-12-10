@@ -1,6 +1,6 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v1",
-  "updated_at": "2026-12-10T13:09:19+08:00",
+  "updated_at": "2026-12-10T13:38:39+08:00",
   "reference_date": "2026-12-09",
   "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
   "summary": {
@@ -49,7 +49,7 @@ window.DASHBOARD_STATUS = {
       "href": "./index.html",
       "state": "current",
       "data_as_of": "2026-12-10",
-      "coverage": "排名 34 只 · 实时报价 224 只",
+      "coverage": "排名 33 只 · 实时报价 224 只",
       "source": "ETF策略池与行情报价",
       "note": "策略首选与热榜保持双口径",
       "cadence": "交易时段与收盘"
@@ -93,9 +93,9 @@ window.DASHBOARD_STATUS = {
       "href": "./market_mode.html#news-panel",
       "state": "current",
       "data_as_of": "2026-12-10",
-      "coverage": "相关快讯 1664 条 · 源 3/3",
+      "coverage": "相关快讯 1669 条 · 源 3/3",
       "source": "财联社 / 东方财富 / 新浪财经 7×24",
-      "note": "重大利空：美国财政部：本次制裁针对贩毒集团头目的关系网络。；大盘消息净分 -20.33 ≤ -6.0",
+      "note": "重大利空：美国财政部：本次制裁针对贩毒集团头目的关系网络。；大盘消息净分 -19.74 ≤ -6.0",
       "cadence": "早盘09:28、盘中、收盘后"
     }
   ]
