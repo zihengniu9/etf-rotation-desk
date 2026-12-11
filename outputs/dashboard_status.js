@@ -1,6 +1,6 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v1",
-  "updated_at": "2026-12-10T16:32:49+08:00",
+  "updated_at": "2026-12-11T11:42:26+08:00",
   "reference_date": "2026-12-10",
   "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
   "summary": {
@@ -37,7 +37,7 @@ window.DASHBOARD_STATUS = {
       "title": "行业主线",
       "href": "./industry_mainline_dashboard.html",
       "state": "current",
-      "data_as_of": "2026-12-10",
+      "data_as_of": "2026-12-11",
       "coverage": "252 个历史日 · 22680 行",
       "source": "行业成分股行情与资金承载",
       "note": "行业主线数据已成功刷新",
@@ -48,8 +48,8 @@ window.DASHBOARD_STATUS = {
       "title": "ETF轮动",
       "href": "./index.html",
       "state": "current",
-      "data_as_of": "2026-12-10",
-      "coverage": "排名 33 只 · 实时报价 225 只",
+      "data_as_of": "2026-12-11",
+      "coverage": "排名 15 只 · 实时报价 225 只",
       "source": "ETF策略池与行情报价",
       "note": "策略首选与热榜保持双口径",
       "cadence": "交易时段与收盘"
@@ -92,10 +92,10 @@ window.DASHBOARD_STATUS = {
       "title": "消息面",
       "href": "./market_mode.html#news-panel",
       "state": "current",
-      "data_as_of": "2026-12-10",
-      "coverage": "相关快讯 1674 条 · 源 3/3",
+      "data_as_of": "2026-12-11",
+      "coverage": "相关快讯 1550 条 · 源 3/3",
       "source": "财联社 / 东方财富 / 新浪财经 7×24",
-      "note": "重大利空：今日特朗普要闻；大盘消息净分 -34.19 ≤ -6.0",
+      "note": "重大利空：美国商务部长卢特尼克：今年最终用途核查增加了40%。（芯片出口管制）",
       "cadence": "早盘09:28、盘中、收盘后"
     }
   ]
