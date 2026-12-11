@@ -1,9 +1,9 @@
 {
   "version": "news-signal-v1",
-  "generated_at": "2026-12-11T11:41:21+08:00",
+  "generated_at": "2026-12-11T13:10:51+08:00",
   "window": {
-    "start": "2026-12-10T11:41+08:00",
-    "end": "2026-12-11T11:41+08:00",
+    "start": "2026-12-10T13:10+08:00",
+    "end": "2026-12-11T13:10+08:00",
     "hours": 24,
     "half_life_hours": 12.0
   },
@@ -13,54 +13,54 @@
       "key": "cls",
       "name": "财联社",
       "status": "ok",
-      "count": 612,
+      "count": 617,
       "fetched": 650,
-      "oldest_at": "2026-12-10T10:18:45+08:00",
-      "latest_at": "2026-12-11T11:32:59+08:00",
+      "oldest_at": "2026-12-10T11:22:10+08:00",
+      "latest_at": "2026-12-11T13:09:29+08:00",
       "window_covered": true,
       "message": "",
-      "seconds": 4.3
+      "seconds": 4.0
     },
     {
       "key": "eastmoney",
       "name": "东方财富",
       "status": "ok",
-      "count": 864,
+      "count": 865,
       "fetched": 900,
-      "oldest_at": "2026-12-10T10:59:54+08:00",
-      "latest_at": "2026-12-11T11:38:47+08:00",
+      "oldest_at": "2026-12-10T11:57:00+08:00",
+      "latest_at": "2026-12-11T13:06:26+08:00",
       "window_covered": true,
       "message": "",
-      "seconds": 2.3
+      "seconds": 2.1
     },
     {
       "key": "sina",
       "name": "新浪财经",
       "status": "ok",
-      "count": 2343,
-      "fetched": 2350,
-      "oldest_at": "2026-12-10T11:36:51+08:00",
-      "latest_at": "2026-12-11T11:40:55+08:00",
+      "count": 2365,
+      "fetched": 2400,
+      "oldest_at": "2026-12-10T12:30:07+08:00",
+      "latest_at": "2026-12-11T13:09:22+08:00",
       "window_covered": true,
       "message": "",
-      "seconds": 22.7
+      "seconds": 36.8
     }
   ],
   "counts": {
-    "fetched": 3819,
-    "unique": 3041,
-    "relevant": 1550,
-    "market": 429
+    "fetched": 3847,
+    "unique": 3060,
+    "relevant": 1563,
+    "market": 442
   },
   "market": {
-    "score": 6.0,
-    "positive": 104,
-    "negative": 77
+    "score": 0.57,
+    "positive": 105,
+    "negative": 78
   },
   "gate": {
     "state": "block",
     "reasons": [
-      "重大利空：美国商务部长卢特尼克：今年最终用途核查增加了40%。（芯片出口管制）"
+      "重大利空：多重利空重挫纽约股市"
     ],
     "rule": "重大利空（权威主体及冲击词线索、非预测、权重3且18小时内）或大盘净分≤-6.0 → 阻断进攻；净分≤-3.0或有重要利空 → 提示；主题净分≤-3.0 → 该主题对应模式暂停。关键词不是权威性核验，需复核原文；利好消息不单独触发进攻。"
   },
@@ -73,30 +73,30 @@
         "美股",
         "标普"
       ],
-      "score": -6.41,
+      "score": -8.09,
       "positive": 7,
-      "negative": 11,
+      "negative": 12,
       "items": [
-        "c28b76600002",
-        "8523ed638771",
-        "0785e3e8c03e"
+        "99f76ca774ab",
+        "4d300b1eaad5",
+        "c28b76600002"
       ],
       "alert": true
     },
     {
-      "theme": "港股",
+      "theme": "石油",
       "aliases": [
-        "港股",
-        "恒生",
-        "中概"
+        "石油",
+        "油气",
+        "化工"
       ],
-      "score": -1.54,
-      "positive": 4,
-      "negative": 4,
+      "score": -0.92,
+      "positive": 11,
+      "negative": 10,
       "items": [
-        "28a8a6e107db",
-        "2ecd86182019",
-        "51687e174f0d"
+        "83bd51460a31",
+        "f2ea7f49d5ba",
+        "9d31cdeb8e29"
       ],
       "alert": false
     },
@@ -108,7 +108,7 @@
         "非银",
         "多元金融"
       ],
-      "score": -0.9,
+      "score": -0.83,
       "positive": 1,
       "negative": 3,
       "items": [
@@ -129,13 +129,46 @@
         "能源金属",
         "稀土"
       ],
-      "score": -0.36,
+      "score": -0.33,
       "positive": 3,
       "negative": 1,
       "items": [
+        "dc26249805f5",
         "229efa6df0c5",
-        "d9d14d038a9d",
-        "896dd24615eb"
+        "d9d14d038a9d"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "港股",
+      "aliases": [
+        "港股",
+        "恒生",
+        "中概"
+      ],
+      "score": 0.23,
+      "positive": 5,
+      "negative": 3,
+      "items": [
+        "1df02127b9cb",
+        "513ad4b7eae8",
+        "28a8a6e107db"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "黄金",
+      "aliases": [
+        "黄金",
+        "贵金属"
+      ],
+      "score": 0.24,
+      "positive": 11,
+      "negative": 7,
+      "items": [
+        "e8456cecbcb7",
+        "e12f995fe768",
+        "06e0ba3fb73d"
       ],
       "alert": false
     },
@@ -145,48 +178,13 @@
         "煤炭",
         "能源"
       ],
-      "score": 1.15,
+      "score": 1.06,
       "positive": 3,
       "negative": 0,
       "items": [
         "6428d526ad4e",
         "ebad8c6a1c74",
         "35b5d42d9ae3"
-      ],
-      "alert": false
-    },
-    {
-      "theme": "石油",
-      "aliases": [
-        "石油",
-        "油气",
-        "化工"
-      ],
-      "score": 1.23,
-      "positive": 10,
-      "negative": 8,
-      "items": [
-        "dd994da32c20",
-        "a67001a99b62",
-        "853a4883e8c5"
-      ],
-      "alert": false
-    },
-    {
-      "theme": "通信",
-      "aliases": [
-        "通信",
-        "5G",
-        "光模块",
-        "光电"
-      ],
-      "score": 1.36,
-      "positive": 7,
-      "negative": 4,
-      "items": [
-        "345931654b50",
-        "76e3673216ef",
-        "5090631de8d3"
       ],
       "alert": false
     },
@@ -198,47 +196,31 @@
         "影视",
         "文化"
       ],
-      "score": 1.66,
-      "positive": 3,
+      "score": 2.46,
+      "positive": 4,
       "negative": 1,
       "items": [
-        "60c2b95bc257",
-        "eaa6214abda2",
-        "a2aaa53e1b3f"
+        "36ffee611dba",
+        "6c85e21ae352",
+        "dfaac770fb42"
       ],
       "alert": false
     },
     {
-      "theme": "黄金",
+      "theme": "通信",
       "aliases": [
-        "黄金",
-        "贵金属"
+        "通信",
+        "5G",
+        "光模块",
+        "光电"
       ],
-      "score": 1.77,
-      "positive": 11,
-      "negative": 6,
-      "items": [
-        "0513c32bd261",
-        "0c2daae542d5",
-        "ae2dfa47dc36"
-      ],
-      "alert": false
-    },
-    {
-      "theme": "地产",
-      "aliases": [
-        "房地产",
-        "地产",
-        "建筑",
-        "建材"
-      ],
-      "score": 3.44,
+      "score": 2.64,
       "positive": 7,
-      "negative": 1,
+      "negative": 4,
       "items": [
-        "83cbfc6fa4fd",
-        "7aefe407abc6",
-        "e60c5e67106a"
+        "1bbb5791a943",
+        "6c85e21ae352",
+        "e6cd219382e1"
       ],
       "alert": false
     },
@@ -250,13 +232,81 @@
         "央企",
         "防守"
       ],
-      "score": 3.49,
-      "positive": 7,
+      "score": 2.89,
+      "positive": 6,
       "negative": 1,
       "items": [
         "798794a43055",
         "3861c01b93bd",
         "eab83269f3e5"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "电力",
+      "aliases": [
+        "电力",
+        "公用事业",
+        "燃气"
+      ],
+      "score": 2.98,
+      "positive": 14,
+      "negative": 7,
+      "items": [
+        "8ecbe816be38",
+        "e8c6aee78fdd",
+        "4b38c1a5e44e"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "地产",
+      "aliases": [
+        "房地产",
+        "地产",
+        "建筑",
+        "建材"
+      ],
+      "score": 3.16,
+      "positive": 7,
+      "negative": 1,
+      "items": [
+        "01963bee9bb8",
+        "83cbfc6fa4fd",
+        "7aefe407abc6"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "军工",
+      "aliases": [
+        "军工",
+        "国防",
+        "航天",
+        "航空"
+      ],
+      "score": 3.18,
+      "positive": 15,
+      "negative": 11,
+      "items": [
+        "82bf8781f9d0",
+        "2c5e6c7677c0",
+        "93148fe6c4ee"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "保险",
+      "aliases": [
+        "保险"
+      ],
+      "score": 3.54,
+      "positive": 11,
+      "negative": 4,
+      "items": [
+        "e1871f12219a",
+        "febc5d72aa1b",
+        "e86e7eaccd90"
       ],
       "alert": false
     },
@@ -268,30 +318,13 @@
         "种植",
         "农产品"
       ],
-      "score": 3.6,
-      "positive": 9,
+      "score": 4.24,
+      "positive": 10,
       "negative": 4,
       "items": [
+        "1df02127b9cb",
         "c5ea8313d156",
-        "eb632df522a8",
-        "ef6a8b008f01"
-      ],
-      "alert": false
-    },
-    {
-      "theme": "电力",
-      "aliases": [
-        "电力",
-        "公用事业",
-        "燃气"
-      ],
-      "score": 3.77,
-      "positive": 16,
-      "negative": 7,
-      "items": [
-        "e8c6aee78fdd",
-        "4b38c1a5e44e",
-        "5bc6b2153d1f"
+        "eb632df522a8"
       ],
       "alert": false
     },
@@ -305,46 +338,13 @@
         "生物",
         "医疗"
       ],
-      "score": 3.93,
+      "score": 4.31,
       "positive": 12,
-      "negative": 1,
+      "negative": 0,
       "items": [
-        "6795635117ec",
-        "9f17cb106389",
-        "7b5fb8e90218"
-      ],
-      "alert": false
-    },
-    {
-      "theme": "军工",
-      "aliases": [
-        "军工",
-        "国防",
-        "航天",
-        "航空"
-      ],
-      "score": 5.54,
-      "positive": 16,
-      "negative": 10,
-      "items": [
-        "9189cdb03526",
-        "8c98c02bdbd1",
-        "a014bb4a2118"
-      ],
-      "alert": false
-    },
-    {
-      "theme": "保险",
-      "aliases": [
-        "保险"
-      ],
-      "score": 6.51,
-      "positive": 13,
-      "negative": 3,
-      "items": [
-        "e86e7eaccd90",
-        "040f9519aaaf",
-        "02cac0469915"
+        "2a07ced5d953",
+        "eef3a1e34827",
+        "4cbcf19b5b12"
       ],
       "alert": false
     },
@@ -354,13 +354,13 @@
         "机器人",
         "自动化"
       ],
-      "score": 7.26,
-      "positive": 15,
+      "score": 6.35,
+      "positive": 14,
       "negative": 0,
       "items": [
-        "040f9519aaaf",
-        "20b060bd130c",
-        "170d0f1f497a"
+        "f6bebddeacd6",
+        "4cbcf19b5b12",
+        "040f9519aaaf"
       ],
       "alert": false
     },
@@ -369,30 +369,13 @@
       "aliases": [
         "银行"
       ],
-      "score": 17.56,
-      "positive": 44,
-      "negative": 18,
+      "score": 15.5,
+      "positive": 45,
+      "negative": 19,
       "items": [
-        "6e26e06f7931",
-        "435af66bbb41",
-        "ba9102b92d1f"
-      ],
-      "alert": false
-    },
-    {
-      "theme": "汽车",
-      "aliases": [
-        "汽车",
-        "新能源车",
-        "智能驾驶"
-      ],
-      "score": 20.29,
-      "positive": 33,
-      "negative": 2,
-      "items": [
-        "912516098a06",
-        "b9afa7555040",
-        "f598a0ceabf9"
+        "05fa088542c8",
+        "40c21f184c16",
+        "8d1f8c8c3555"
       ],
       "alert": false
     },
@@ -407,13 +390,30 @@
         "零售",
         "旅游"
       ],
-      "score": 20.65,
-      "positive": 40,
+      "score": 18.7,
+      "positive": 39,
       "negative": 10,
       "items": [
-        "6e26e06f7931",
-        "01f3b5f83403",
-        "915bff97e1d7"
+        "d93babb9fe54",
+        "521501d4eb3e",
+        "147e5dccb160"
+      ],
+      "alert": false
+    },
+    {
+      "theme": "汽车",
+      "aliases": [
+        "汽车",
+        "新能源车",
+        "智能驾驶"
+      ],
+      "score": 20.04,
+      "positive": 34,
+      "negative": 1,
+      "items": [
+        "5fd4dbaaa580",
+        "febc5d72aa1b",
+        "0dd5db630df2"
       ],
       "alert": false
     },
@@ -425,13 +425,13 @@
         "集成电路",
         "科创芯片"
       ],
-      "score": 22.64,
-      "positive": 65,
-      "negative": 17,
+      "score": 21.83,
+      "positive": 68,
+      "negative": 16,
       "items": [
-        "d605c12a5dba",
-        "162988efc52e",
-        "912516098a06"
+        "4d300b1eaad5",
+        "1bbb5791a943",
+        "fa69e8002540"
       ],
       "alert": false
     },
@@ -446,13 +446,13 @@
         "储能",
         "电网"
       ],
-      "score": 27.49,
-      "positive": 51,
+      "score": 23.82,
+      "positive": 45,
       "negative": 4,
       "items": [
-        "2538d5dec33a",
-        "2bf9c78b2117",
-        "b9afa7555040"
+        "febc5d72aa1b",
+        "8ecbe816be38",
+        "4cbcf19b5b12"
       ],
       "alert": false
     },
@@ -467,24 +467,62 @@
         "云计算",
         "大数据"
       ],
-      "score": 37.16,
-      "positive": 110,
-      "negative": 30,
+      "score": 32.26,
+      "positive": 112,
+      "negative": 34,
       "items": [
-        "bb74ddb4761b",
-        "28a8a6e107db",
-        "791cf2134dd8"
+        "99f76ca774ab",
+        "d68b63dcbd98",
+        "4d300b1eaad5"
       ],
       "alert": false
     }
   ],
   "items": [
     {
+      "id": "4d300b1eaad5",
+      "source": "新浪财经",
+      "also_in": [],
+      "published_at": "2026-12-11T13:02+08:00",
+      "age_hours": 0.1,
+      "title": "多重利空重挫纽约股市",
+      "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctvii3339437.d.html",
+      "scope": "market",
+      "themes": [
+        "半导体",
+        "人工智能",
+        "纳指"
+      ],
+      "sentiment": -1,
+      "weight": 3,
+      "impact": -2.975,
+      "evidence": {
+        "positive": [],
+        "negative": [
+          "利空",
+          "暴跌",
+          "收紧",
+          "加息"
+        ],
+        "market": [
+          "美联储",
+          "加息"
+        ],
+        "authority": [
+          "美联储"
+        ],
+        "severe": [
+          "暴跌"
+        ],
+        "speculative": []
+      }
+    },
+    {
       "id": "453665391f4a",
       "source": "财联社",
       "also_in": [],
       "published_at": "2026-12-11T08:06+08:00",
-      "age_hours": 3.6,
+      "age_hours": 5.1,
       "title": "财联社12月11日早间新闻精选",
       "url": "https://api3.cls.cn/share/article/2559233?os=web&sv=7.7.5&app=CailianpressWeb",
       "scope": "market",
@@ -499,7 +537,7 @@
       ],
       "sentiment": 1,
       "weight": 3,
-      "impact": 2.44,
+      "impact": 2.239,
       "evidence": {
         "positive": [
           "降准",
@@ -545,7 +583,7 @@
       "source": "新浪财经",
       "also_in": [],
       "published_at": "2026-12-11T06:31+08:00",
-      "age_hours": 5.2,
+      "age_hours": 6.7,
       "title": "12月11日隔夜要闻一览",
       "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctemu6024651.d.html",
       "scope": "market",
@@ -559,7 +597,7 @@
       ],
       "sentiment": -1,
       "weight": 3,
-      "impact": -2.225,
+      "impact": -2.042,
       "evidence": {
         "positive": [],
         "negative": [
@@ -585,13 +623,49 @@
       }
     },
     {
+      "id": "83bd51460a31",
+      "source": "新浪财经",
+      "also_in": [],
+      "published_at": "2026-12-11T13:08+08:00",
+      "age_hours": 0.0,
+      "title": "高盛：油轮运费至2027年仍高于历史常态",
+      "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctvit6300079.d.html",
+      "scope": "market",
+      "themes": [
+        "石油"
+      ],
+      "sentiment": -1,
+      "weight": 2,
+      "impact": -1.996,
+      "evidence": {
+        "positive": [],
+        "negative": [
+          "限制"
+        ],
+        "market": [
+          "政治局",
+          "地缘",
+          "中东",
+          "伊朗"
+        ],
+        "authority": [
+          "政治局"
+        ],
+        "severe": [],
+        "speculative": [
+          "预计",
+          "可能"
+        ]
+      }
+    },
+    {
       "id": "7c9027966a32",
       "source": "财联社",
       "also_in": [
         "东方财富"
       ],
       "published_at": "2026-12-11T06:05+08:00",
-      "age_hours": 5.6,
+      "age_hours": 7.1,
       "title": "周五你需要知道的隔夜全球要闻：美股大跌约3%，英伟达逼近年内低点，特朗普将美股下跌归咎于美联储，以色列政坛迎重大变局",
       "url": "https://api3.cls.cn/share/article/2559190?os=web&sv=7.7.5&app=CailianpressWeb",
       "scope": "market",
@@ -606,7 +680,7 @@
       ],
       "sentiment": 1,
       "weight": 3,
-      "impact": 2.17,
+      "impact": 1.991,
       "evidence": {
         "positive": [
           "降息",
@@ -641,11 +715,113 @@
       }
     },
     {
+      "id": "05fa088542c8",
+      "source": "新浪财经",
+      "also_in": [
+        "财联社",
+        "东方财富"
+      ],
+      "published_at": "2026-12-11T12:58+08:00",
+      "age_hours": 0.2,
+      "title": "渣打银行预计英国央行将在2026年12月加息25个基点，此前预测为2027年2月加息。",
+      "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctvin5921768.d.html",
+      "scope": "market",
+      "themes": [
+        "银行"
+      ],
+      "sentiment": -1,
+      "weight": 2,
+      "impact": -1.976,
+      "evidence": {
+        "positive": [],
+        "negative": [
+          "加息"
+        ],
+        "market": [
+          "央行",
+          "加息"
+        ],
+        "authority": [
+          "央行"
+        ],
+        "severe": [],
+        "speculative": [
+          "预计",
+          "预测"
+        ]
+      }
+    },
+    {
+      "id": "e1871f12219a",
+      "source": "新浪财经",
+      "also_in": [],
+      "published_at": "2026-12-11T12:37+08:00",
+      "age_hours": 0.6,
+      "title": "日本国债全线上涨 AI交易担忧推升避险需求",
+      "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctqzt5053020.d.html",
+      "scope": "market",
+      "themes": [
+        "人工智能",
+        "保险"
+      ],
+      "sentiment": -1,
+      "weight": 2,
+      "impact": -1.937,
+      "evidence": {
+        "positive": [],
+        "negative": [
+          "收紧"
+        ],
+        "market": [
+          "美联储"
+        ],
+        "authority": [
+          "美联储"
+        ],
+        "severe": [],
+        "speculative": [
+          "可能"
+        ]
+      }
+    },
+    {
+      "id": "2d43ca046f5a",
+      "source": "新浪财经",
+      "also_in": [],
+      "published_at": "2026-12-11T12:07+08:00",
+      "age_hours": 1.1,
+      "title": "澳洲国民银行外汇策略主管Ray Attrill表示，日本央行干预可能达到的成效会远低于7月底那一次；如果没有美国的支持，…",
+      "url": "",
+      "scope": "market",
+      "themes": [
+        "银行"
+      ],
+      "sentiment": 1,
+      "weight": 2,
+      "impact": 1.881,
+      "evidence": {
+        "positive": [
+          "支持"
+        ],
+        "negative": [],
+        "market": [
+          "央行"
+        ],
+        "authority": [
+          "央行"
+        ],
+        "severe": [],
+        "speculative": [
+          "可能"
+        ]
+      }
+    },
+    {
       "id": "0db678a5582b",
       "source": "新浪财经",
       "also_in": [],
       "published_at": "2026-12-11T04:49+08:00",
-      "age_hours": 6.9,
+      "age_hours": 8.4,
       "title": "美国商务部长卢特尼克：今年最终用途核查增加了40%。（芯片出口管制）",
       "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkcsycz5124591.d.html",
       "scope": "market",
@@ -654,7 +830,7 @@
       ],
       "sentiment": -1,
       "weight": 3,
-      "impact": -2.017,
+      "impact": -1.851,
       "evidence": {
         "positive": [],
         "negative": [
@@ -677,7 +853,7 @@
       "source": "新浪财经",
       "also_in": [],
       "published_at": "2026-12-11T11:20+08:00",
-      "age_hours": 0.4,
+      "age_hours": 1.8,
       "title": "高盛：日本央行料于下周加息，并在3月和6月进一步加息",
       "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctqzt4989891.d.html",
       "scope": "market",
@@ -686,7 +862,7 @@
       ],
       "sentiment": -1,
       "weight": 2,
-      "impact": -1.96,
+      "impact": -1.798,
       "evidence": {
         "positive": [],
         "negative": [
@@ -713,14 +889,14 @@
       "source": "新浪财经",
       "also_in": [],
       "published_at": "2026-12-11T11:02+08:00",
-      "age_hours": 0.7,
+      "age_hours": 2.1,
       "title": "《“双百企业”和“科改示范企业”超额利润分享机制操作指引》印发",
       "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctqzt4976648.d.html",
       "scope": "market",
       "themes": [],
       "sentiment": 1,
       "weight": 2,
-      "impact": 1.926,
+      "impact": 1.767,
       "evidence": {
         "positive": [
           "鼓励"
@@ -743,7 +919,7 @@
         "新浪财经"
       ],
       "published_at": "2026-12-11T11:01+08:00",
-      "age_hours": 0.7,
+      "age_hours": 2.2,
       "title": "万联证券郦彬：统筹近中远期战略 制度红利托举经济与市场向新跃升",
       "url": "https://finance.eastmoney.com/a/202612113953305431.html",
       "scope": "market",
@@ -752,7 +928,7 @@
       ],
       "sentiment": 1,
       "weight": 2,
-      "impact": 1.924,
+      "impact": 1.765,
       "evidence": {
         "positive": [
           "稳定"
@@ -773,7 +949,7 @@
       "source": "新浪财经",
       "also_in": [],
       "published_at": "2026-12-11T10:30+08:00",
-      "age_hours": 1.2,
+      "age_hours": 2.7,
       "title": "欧盟能源部长会议聚焦能源价格 呼吁采取紧急措施",
       "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctqzv6293293.d.html",
       "scope": "theme",
@@ -783,7 +959,7 @@
       ],
       "sentiment": 1,
       "weight": 2,
-      "impact": 1.869,
+      "impact": 1.714,
       "evidence": {
         "positive": [
           "加快",
@@ -805,14 +981,14 @@
         "东方财富"
       ],
       "published_at": "2026-12-11T03:13+08:00",
-      "age_hours": 8.5,
+      "age_hours": 10.0,
       "title": "特朗普将美国股市下跌归咎于美联储 重申美联储应该降息",
       "url": "https://api3.cls.cn/share/article/2559160?os=web&sv=7.7.5&app=CailianpressWeb",
       "scope": "market",
       "themes": [],
       "sentiment": 1,
       "weight": 3,
-      "impact": 1.84,
+      "impact": 1.688,
       "evidence": {
         "positive": [
           "降息"
@@ -834,7 +1010,7 @@
       "source": "财联社",
       "also_in": [],
       "published_at": "2026-12-11T10:13+08:00",
-      "age_hours": 1.5,
+      "age_hours": 3.0,
       "title": "伦铜跌破12000美元/吨",
       "url": "https://api3.cls.cn/share/article/2559363?os=web&sv=7.7.5&app=CailianpressWeb",
       "scope": "market",
@@ -843,7 +1019,7 @@
       ],
       "sentiment": -1,
       "weight": 2,
-      "impact": -1.838,
+      "impact": -1.686,
       "evidence": {
         "positive": [],
         "negative": [
@@ -864,14 +1040,14 @@
       "source": "东方财富",
       "also_in": [],
       "published_at": "2026-12-11T10:13+08:00",
-      "age_hours": 1.5,
+      "age_hours": 3.0,
       "title": "美联储明年1月加息25个基点的概率为76.9%",
       "url": "https://finance.eastmoney.com/a/202612113953283720.html",
       "scope": "market",
       "themes": [],
       "sentiment": -1,
       "weight": 2,
-      "impact": -1.838,
+      "impact": -1.686,
       "evidence": {
         "positive": [],
         "negative": [
@@ -893,7 +1069,7 @@
       "source": "新浪财经",
       "also_in": [],
       "published_at": "2026-12-11T10:11+08:00",
-      "age_hours": 1.5,
+      "age_hours": 3.0,
       "title": "国际铜价回落至每吨12000美元下方，受人工智能相关担忧和美联储收紧政策影响。",
       "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctktp3449139.d.html",
       "scope": "market",
@@ -903,7 +1079,7 @@
       ],
       "sentiment": -1,
       "weight": 2,
-      "impact": -1.834,
+      "impact": -1.682,
       "evidence": {
         "positive": [],
         "negative": [
@@ -924,14 +1100,14 @@
       "source": "新浪财经",
       "also_in": [],
       "published_at": "2026-12-11T10:03+08:00",
-      "age_hours": 1.6,
+      "age_hours": 3.1,
       "title": "日本央行表示，其在10月至11月进行的调查显示，地区的许多中小企业预计将在2027财年提高工资，涨幅与2026年水平大致…",
       "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctktp3440093.d.html",
       "scope": "market",
       "themes": [],
       "sentiment": -1,
       "weight": 2,
-      "impact": -1.82,
+      "impact": -1.67,
       "evidence": {
         "positive": [],
         "negative": [
@@ -956,7 +1132,7 @@
         "新浪财经"
       ],
       "published_at": "2026-12-11T09:51+08:00",
-      "age_hours": 1.8,
+      "age_hours": 3.3,
       "title": "特朗普称对黄仁勋“支持有限度” 希望其回到公司推出两款新芯片",
       "url": "https://finance.eastmoney.com/a/202612113953267939.html",
       "scope": "theme",
@@ -965,7 +1141,7 @@
       ],
       "sentiment": 1,
       "weight": 2,
-      "impact": 1.799,
+      "impact": 1.651,
       "evidence": {
         "positive": [
           "支持"
@@ -984,7 +1160,7 @@
       "source": "新浪财经",
       "also_in": [],
       "published_at": "2026-12-11T09:31+08:00",
-      "age_hours": 2.2,
+      "age_hours": 3.7,
       "title": "2026年全国粮食实现增产丰收",
       "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctkts6008045.d.html",
       "scope": "theme",
@@ -993,7 +1169,7 @@
       ],
       "sentiment": 1,
       "weight": 2,
-      "impact": 1.765,
+      "impact": 1.619,
       "evidence": {
         "positive": [
           "稳定",
@@ -1004,174 +1180,6 @@
         "authority": [],
         "severe": [],
         "speculative": []
-      }
-    },
-    {
-      "id": "5f0855653051",
-      "source": "新浪财经",
-      "also_in": [],
-      "published_at": "2026-12-11T09:21+08:00",
-      "age_hours": 2.3,
-      "title": "央行：今日开展2560亿元隔夜逆回购操作，投标量2560亿元，中标量2560亿元，操作利率为1.25%，与此前持平。",
-      "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctktp3395382.d.html",
-      "scope": "market",
-      "themes": [],
-      "sentiment": 1,
-      "weight": 2,
-      "impact": 1.748,
-      "evidence": {
-        "positive": [
-          "回购",
-          "中标"
-        ],
-        "negative": [],
-        "market": [
-          "央行",
-          "逆回购"
-        ],
-        "authority": [
-          "央行"
-        ],
-        "severe": [],
-        "speculative": []
-      }
-    },
-    {
-      "id": "52c28c3a16d8",
-      "source": "财联社",
-      "also_in": [
-        "东方财富"
-      ],
-      "published_at": "2026-12-11T09:21+08:00",
-      "age_hours": 2.3,
-      "title": "财联社12月11日电，央行今日进行2560亿元人民币隔夜逆回购操作，操作利率为1.25%。",
-      "url": "https://api3.cls.cn/share/article/2559304?os=web&sv=7.7.5&app=CailianpressWeb",
-      "scope": "market",
-      "themes": [],
-      "sentiment": 1,
-      "weight": 2,
-      "impact": 1.748,
-      "evidence": {
-        "positive": [
-          "回购"
-        ],
-        "negative": [],
-        "market": [
-          "央行",
-          "逆回购",
-          "人民币"
-        ],
-        "authority": [
-          "央行"
-        ],
-        "severe": [],
-        "speculative": []
-      }
-    },
-    {
-      "id": "02cac0469915",
-      "source": "新浪财经",
-      "also_in": [],
-      "published_at": "2026-12-11T09:10+08:00",
-      "age_hours": 2.5,
-      "title": "美元势创特朗普2024年胜选以来的最长连周上涨纪录",
-      "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctktv5005484.d.html",
-      "scope": "market",
-      "themes": [
-        "保险"
-      ],
-      "sentiment": 1,
-      "weight": 2,
-      "impact": 1.729,
-      "evidence": {
-        "positive": [
-          "提振",
-          "加大"
-        ],
-        "negative": [
-          "加息"
-        ],
-        "market": [
-          "美联储",
-          "加息"
-        ],
-        "authority": [
-          "美联储"
-        ],
-        "severe": [],
-        "speculative": [
-          "预期"
-        ]
-      }
-    },
-    {
-      "id": "5051fc67702b",
-      "source": "东方财富",
-      "also_in": [
-        "新浪财经"
-      ],
-      "published_at": "2026-12-11T08:50+08:00",
-      "age_hours": 2.8,
-      "title": "中信证券：预计2027年政策利率降息1次",
-      "url": "https://finance.eastmoney.com/a/202612113953040727.html",
-      "scope": "market",
-      "themes": [],
-      "sentiment": 1,
-      "weight": 2,
-      "impact": 1.697,
-      "evidence": {
-        "positive": [
-          "降准",
-          "降息"
-        ],
-        "negative": [
-          "下调"
-        ],
-        "market": [
-          "央行",
-          "降准",
-          "降息",
-          "LPR"
-        ],
-        "authority": [
-          "央行"
-        ],
-        "severe": [],
-        "speculative": [
-          "预计",
-          "可能"
-        ]
-      }
-    },
-    {
-      "id": "d6cba6755e66",
-      "source": "新浪财经",
-      "also_in": [],
-      "published_at": "2026-12-11T08:49+08:00",
-      "age_hours": 2.9,
-      "title": "黄仁勋：将对经营方式作出重大调整",
-      "url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctktv4988791.d.html",
-      "scope": "theme",
-      "themes": [
-        "半导体",
-        "人工智能"
-      ],
-      "sentiment": -1,
-      "weight": 2,
-      "impact": -1.695,
-      "evidence": {
-        "positive": [],
-        "negative": [
-          "问询"
-        ],
-        "market": [],
-        "authority": [
-          "美国政府"
-        ],
-        "severe": [],
-        "speculative": [
-          "可能"
-        ]
       }
     }
   ]
