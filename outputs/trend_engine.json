@@ -1,5 +1,5 @@
 {
-  "data_as_of": "2026-12-10",
+  "data_as_of": "2026-12-14",
   "source": "同花顺问财 · hithink-astock-selector · 36个历史时点",
   "history_available": true,
   "stocks_with_history": 3032,
@@ -165,11 +165,11 @@
       "eligible_ratio_min": 0.08,
       "positive_r20_ratio_min": 0.5,
       "rows": 3043,
-      "eligible_count": 130,
-      "eligible_ratio": 0.04272099901413079,
-      "positive_r20_ratio": 0.18074268813670719,
-      "median_r20": -0.09195402,
-      "full_alignment_ratio": 0.06671048307591193
+      "eligible_count": 166,
+      "eligible_ratio": 0.05455142951035163,
+      "positive_r20_ratio": 0.2803154781465659,
+      "median_r20": -0.04341428,
+      "full_alignment_ratio": 0.07854091357213276
     }
   },
   "gated_strategies": {
@@ -335,14 +335,14 @@
   },
   "trend_breadth": {
     "state": "局部趋势",
-    "eligible_count": 130,
-    "eligible_ratio": 0.04272099901413079,
-    "historical_percentile": 0.3333333333333333,
+    "eligible_count": 166,
+    "eligible_ratio": 0.05455142951035163,
+    "historical_percentile": 0.4722222222222222,
     "setup_counts": {
-      "continuation": 49,
-      "watch": 32,
+      "watch": 62,
+      "continuation": 47,
       "pullback": 31,
-      "breakout": 18
+      "breakout": 26
     }
   },
   "universe": {
@@ -400,304 +400,76 @@
   },
   "candidates": [
     {
-      "code": "002262.SZ",
-      "name": "恩华药业",
-      "theme": "医药生物 / 化学制药",
-      "trend_score": 89.2,
-      "r20": 0.0408,
-      "r60": 0.0441,
-      "r120": 0.191,
-      "volume_ratio": 1.439,
-      "breakout_distance": 0.0,
+      "code": "000999.SZ",
+      "name": "华润三九",
+      "theme": "医药生物 / 中药",
+      "trend_score": 89.1,
+      "r20": 0.0609,
+      "r60": 0.1255,
+      "r120": 0.1548,
+      "volume_ratio": 1.341,
+      "breakout_distance": 0.0114,
       "setup": "breakout",
       "first_break": true,
       "pullback": false,
       "note": "放量接近或突破前60日高点",
       "profit_effect": {
-        "signals": 4,
-        "evaluated": 4,
+        "signals": 2,
+        "evaluated": 2,
         "horizons": {
           "5": {
-            "count": 4,
-            "win_rate": 0.25,
-            "avg_return": -0.03167278064180045,
-            "median_return": -0.042330836771365246,
-            "profit_factor": 0.24894276405052287,
-            "max_adverse": -0.1232782369146004,
-            "avg_adverse": -0.06817212164640149
+            "count": 2,
+            "win_rate": 1.0,
+            "avg_return": 0.0744782674322699,
+            "median_return": 0.0744782674322699,
+            "profit_factor": null,
+            "max_adverse": -0.0291805664113886,
+            "avg_adverse": -0.020031281305160797
           },
           "10": {
-            "count": 4,
-            "win_rate": 0.25,
-            "avg_return": -0.02579916637505358,
-            "median_return": -0.05748209836009765,
-            "profit_factor": 0.47958673276284697,
-            "max_adverse": -0.1480716253443527,
-            "avg_adverse": -0.0744655257880601
+            "count": 2,
+            "win_rate": 1.0,
+            "avg_return": 0.05187080642630755,
+            "median_return": 0.05187080642630755,
+            "profit_factor": null,
+            "max_adverse": -0.0291805664113886,
+            "avg_adverse": -0.020031281305160797
           },
           "20": {
-            "count": 4,
-            "win_rate": 0.25,
-            "avg_return": -0.04379911621311618,
-            "median_return": -0.09331301260094896,
-            "profit_factor": 0.41749240440276386,
-            "max_adverse": -0.128099173553719,
-            "avg_adverse": -0.09515536270730052
+            "count": 2,
+            "win_rate": 1.0,
+            "avg_return": 0.02191962172223245,
+            "median_return": 0.02191962172223245,
+            "profit_factor": null,
+            "max_adverse": -0.0291805664113886,
+            "avg_adverse": -0.020031281305160797
           }
         },
         "label": "样本不足"
       },
       "factors": {
         "structure": 100.0,
-        "relative_strength": 90.7,
-        "breakout": 90.9,
-        "volume": 97.2,
-        "quality": 90.6,
-        "pullback": 46.6
-      }
-    },
-    {
-      "code": "002223.SZ",
-      "name": "鱼跃医疗",
-      "theme": "医药生物 / 医疗器械",
-      "trend_score": 88.7,
-      "r20": 0.0591,
-      "r60": 0.1244,
-      "r120": 0.12,
-      "volume_ratio": 1.465,
-      "breakout_distance": -0.0054,
-      "setup": "continuation",
-      "first_break": false,
-      "pullback": false,
-      "note": "多头结构内健康延续",
-      "profit_effect": {
-        "signals": 5,
-        "evaluated": 5,
-        "horizons": {
-          "5": {
-            "count": 5,
-            "win_rate": 0.4,
-            "avg_return": -0.0064782795280879215,
-            "median_return": -0.0218248750986063,
-            "profit_factor": 0.5437503302251246,
-            "max_adverse": -0.0336576387062845,
-            "avg_adverse": -0.02475958011949154
-          },
-          "10": {
-            "count": 5,
-            "win_rate": 0.4,
-            "avg_return": -0.02356001053743684,
-            "median_return": -0.0249924721469436,
-            "profit_factor": 0.14686643344784928,
-            "max_adverse": -0.0636339731790691,
-            "avg_adverse": -0.03879154855199004
-          },
-          "20": {
-            "count": 5,
-            "win_rate": 0.2,
-            "avg_return": -0.04518648549828352,
-            "median_return": -0.0520927431496537,
-            "profit_factor": 0.09087275750014422,
-            "max_adverse": -0.1059689718643176,
-            "avg_adverse": -0.06672654538412572
-          }
-        },
-        "label": "样本不足"
-      },
-      "factors": {
-        "structure": 100.0,
-        "relative_strength": 92.9,
-        "breakout": 86.0,
-        "volume": 95.4,
-        "quality": 92.2,
-        "pullback": 47.2
-      }
-    },
-    {
-      "code": "000423.SZ",
-      "name": "东阿阿胶",
-      "theme": "医药生物 / 中药",
-      "trend_score": 88.6,
-      "r20": 0.0999,
-      "r60": 0.1393,
-      "r120": 0.1193,
-      "volume_ratio": 1.071,
-      "breakout_distance": -0.0037,
-      "setup": "continuation",
-      "first_break": false,
-      "pullback": false,
-      "note": "多头结构内健康延续",
-      "profit_effect": {
-        "signals": 9,
-        "evaluated": 9,
-        "horizons": {
-          "5": {
-            "count": 9,
-            "win_rate": 0.4444444444444444,
-            "avg_return": 0.027433165250716547,
-            "median_return": -0.0003303009649356,
-            "profit_factor": 4.108840230674959,
-            "max_adverse": -0.0539885042277947,
-            "avg_adverse": -0.02344573737333671
-          },
-          "10": {
-            "count": 9,
-            "win_rate": 0.5555555555555556,
-            "avg_return": 0.019141176766035432,
-            "median_return": 0.0178367424559331,
-            "profit_factor": 2.1087810472837814,
-            "max_adverse": -0.0731875109149363,
-            "avg_adverse": -0.03381951603142027
-          },
-          "20": {
-            "count": 9,
-            "win_rate": 0.5555555555555556,
-            "avg_return": 0.027119510418773547,
-            "median_return": 0.0259274949658201,
-            "profit_factor": 2.457237785275781,
-            "max_adverse": -0.109300447061006,
-            "avg_adverse": -0.03900617483611022
-          }
-        },
-        "label": "样本不足"
-      },
-      "factors": {
-        "structure": 100.0,
-        "relative_strength": 94.7,
-        "breakout": 87.6,
-        "volume": 76.5,
-        "quality": 99.1,
-        "pullback": 60.3
-      }
-    },
-    {
-      "code": "600009.SH",
-      "name": "上海机场",
-      "theme": "交通运输 / 机场航运",
-      "trend_score": 88.3,
-      "r20": 0.0249,
-      "r60": 0.0466,
-      "r120": 0.0427,
-      "volume_ratio": 1.205,
-      "breakout_distance": 0.0016,
-      "setup": "continuation",
-      "first_break": false,
-      "pullback": false,
-      "note": "多头结构内健康延续",
-      "profit_effect": {
-        "signals": 1,
-        "evaluated": 1,
-        "horizons": {
-          "5": {
-            "count": 1,
-            "win_rate": 0.0,
-            "avg_return": -0.0233225157258639,
-            "median_return": -0.0233225157258639,
-            "profit_factor": 0.0,
-            "max_adverse": -0.0282151273234749,
-            "avg_adverse": -0.0282151273234749
-          },
-          "10": {
-            "count": 1,
-            "win_rate": 0.0,
-            "avg_return": -0.0396004737970996,
-            "median_return": -0.0396004737970996,
-            "profit_factor": 0.0,
-            "max_adverse": -0.0849166812716122,
-            "avg_adverse": -0.0849166812716122
-          },
-          "20": {
-            "count": 1,
-            "win_rate": 0.0,
-            "avg_return": -0.0840935591918102,
-            "median_return": -0.0840935591918102,
-            "profit_factor": 0.0,
-            "max_adverse": -0.0135649650593629,
-            "avg_adverse": -0.0135649650593629
-          }
-        },
-        "label": "样本不足"
-      },
-      "factors": {
-        "structure": 100.0,
-        "relative_strength": 87.9,
-        "breakout": 92.4,
-        "volume": 86.1,
-        "quality": 84.2,
-        "pullback": 65.4
-      }
-    },
-    {
-      "code": "603816.SH",
-      "name": "顾家家居",
-      "theme": "轻工制造 / 家居用品",
-      "trend_score": 88.0,
-      "r20": 0.0895,
-      "r60": 0.1666,
-      "r120": 0.0795,
-      "volume_ratio": 1.387,
-      "breakout_distance": -0.0087,
-      "setup": "continuation",
-      "first_break": false,
-      "pullback": false,
-      "note": "多头结构内健康延续",
-      "profit_effect": {
-        "signals": 5,
-        "evaluated": 5,
-        "horizons": {
-          "5": {
-            "count": 5,
-            "win_rate": 0.4,
-            "avg_return": -0.011832286250439458,
-            "median_return": -0.0159214092140921,
-            "profit_factor": 0.24085052138260848,
-            "max_adverse": -0.091124962897002,
-            "avg_adverse": -0.0497100649684583
-          },
-          "10": {
-            "count": 5,
-            "win_rate": 0.4,
-            "avg_return": -0.009675110220899837,
-            "median_return": -0.0008904719501335,
-            "profit_factor": 0.40569905920104427,
-            "max_adverse": -0.091124962897002,
-            "avg_adverse": -0.055787887557707805
-          },
-          "20": {
-            "count": 5,
-            "win_rate": 0.4,
-            "avg_return": -0.02362034432016582,
-            "median_return": -0.031496062992126,
-            "profit_factor": 0.3318499899640929,
-            "max_adverse": -0.0971128608923884,
-            "avg_adverse": -0.07045320351602002
-          }
-        },
-        "label": "样本不足"
-      },
-      "factors": {
-        "structure": 100.0,
-        "relative_strength": 94.4,
-        "breakout": 83.0,
-        "volume": 99.1,
-        "quality": 94.0,
-        "pullback": 35.5
+        "relative_strength": 90.4,
+        "breakout": 100.0,
+        "volume": 95.8,
+        "quality": 88.0,
+        "pullback": 32.7
       }
     },
     {
       "code": "600406.SH",
       "name": "国电南瑞",
       "theme": "电力设备 / 电网设备",
-      "trend_score": 87.9,
-      "r20": 0.0749,
-      "r60": 0.1155,
-      "r120": 0.0876,
-      "volume_ratio": 1.024,
-      "breakout_distance": -0.0108,
-      "setup": "pullback",
-      "first_break": false,
-      "pullback": true,
-      "note": "多头结构内缩量回踩MA20",
+      "trend_score": 88.7,
+      "r20": 0.0705,
+      "r60": 0.1146,
+      "r120": 0.0974,
+      "volume_ratio": 1.11,
+      "breakout_distance": -0.002,
+      "setup": "breakout",
+      "first_break": true,
+      "pullback": false,
+      "note": "放量接近或突破前60日高点",
       "profit_effect": {
         "signals": 5,
         "evaluated": 5,
@@ -734,483 +506,84 @@
       },
       "factors": {
         "structure": 100.0,
-        "relative_strength": 93.2,
-        "breakout": 81.1,
-        "volume": 73.1,
-        "quality": 81.8,
-        "pullback": 92.4
+        "relative_strength": 90.2,
+        "breakout": 89.1,
+        "volume": 79.3,
+        "quality": 86.2,
+        "pullback": 78.1
       }
     },
     {
-      "code": "600901.SH",
-      "name": "江苏金租",
-      "theme": "非银金融 / 多元金融",
-      "trend_score": 87.5,
-      "r20": 0.0649,
-      "r60": 0.1824,
-      "r120": 0.2465,
-      "volume_ratio": 1.202,
-      "breakout_distance": -0.0196,
-      "setup": "continuation",
-      "first_break": false,
+      "code": "601033.SH",
+      "name": "永兴股份",
+      "theme": "环保 / 环境治理",
+      "trend_score": 88.6,
+      "r20": 0.0569,
+      "r60": 0.0749,
+      "r120": 0.1295,
+      "volume_ratio": 1.467,
+      "breakout_distance": 0.0183,
+      "setup": "breakout",
+      "first_break": true,
       "pullback": false,
-      "note": "多头结构内健康延续",
-      "profit_effect": {
-        "signals": 8,
-        "evaluated": 8,
-        "horizons": {
-          "5": {
-            "count": 8,
-            "win_rate": 0.625,
-            "avg_return": 0.006188123538940712,
-            "median_return": 0.0047485558953448,
-            "profit_factor": 1.7386800622485739,
-            "max_adverse": -0.0464071856287424,
-            "avg_adverse": -0.02641811767811119
-          },
-          "10": {
-            "count": 8,
-            "win_rate": 0.5,
-            "avg_return": 0.013228643123411862,
-            "median_return": 0.0152905198776758,
-            "profit_factor": 2.172047797670657,
-            "max_adverse": -0.0787234042553192,
-            "avg_adverse": -0.03406160729462285
-          },
-          "20": {
-            "count": 8,
-            "win_rate": 0.375,
-            "avg_return": -0.0041309997989782896,
-            "median_return": -0.013025633640553,
-            "profit_factor": 0.7873300073883075,
-            "max_adverse": -0.1032934131736525,
-            "avg_adverse": -0.03726390963017466
-          }
-        },
-        "label": "样本不足"
-      },
-      "factors": {
-        "structure": 100.0,
-        "relative_strength": 95.1,
-        "breakout": 73.1,
-        "volume": 85.9,
-        "quality": 83.2,
-        "pullback": 79.3
-      }
-    },
-    {
-      "code": "600642.SH",
-      "name": "申能股份",
-      "theme": "公用事业 / 电力",
-      "trend_score": 87.4,
-      "r20": 0.0767,
-      "r60": 0.1538,
-      "r120": 0.0604,
-      "volume_ratio": 1.497,
-      "breakout_distance": -0.0172,
-      "setup": "continuation",
-      "first_break": false,
-      "pullback": false,
-      "note": "多头结构内健康延续",
-      "profit_effect": {
-        "signals": 7,
-        "evaluated": 7,
-        "horizons": {
-          "5": {
-            "count": 7,
-            "win_rate": 0.5714285714285714,
-            "avg_return": 0.019154712224999787,
-            "median_return": 0.0370967741935484,
-            "profit_factor": 2.983240771523746,
-            "max_adverse": -0.065040650406504,
-            "avg_adverse": -0.028544082849432044
-          },
-          "10": {
-            "count": 7,
-            "win_rate": 0.42857142857142855,
-            "avg_return": 0.019263163164898758,
-            "median_return": 0.0,
-            "profit_factor": 2.390865516900756,
-            "max_adverse": -0.1006097560975609,
-            "avg_adverse": -0.0345470426486153
-          },
-          "20": {
-            "count": 7,
-            "win_rate": 0.7142857142857143,
-            "avg_return": 0.02981302767316641,
-            "median_return": 0.0354838709677418,
-            "profit_factor": 2.100707034387968,
-            "max_adverse": -0.1869918699186992,
-            "avg_adverse": -0.0593044950601061
-          }
-        },
-        "label": "样本不足"
-      },
-      "factors": {
-        "structure": 100.0,
-        "relative_strength": 93.6,
-        "breakout": 75.3,
-        "volume": 93.1,
-        "quality": 86.7,
-        "pullback": 62.9
-      }
-    },
-    {
-      "code": "601766.SH",
-      "name": "中国中车",
-      "theme": "机械设备 / 轨交设备",
-      "trend_score": 87.3,
-      "r20": 0.0789,
-      "r60": 0.125,
-      "r120": 0.2369,
-      "volume_ratio": 0.977,
-      "breakout_distance": -0.0101,
-      "setup": "pullback",
-      "first_break": false,
-      "pullback": true,
-      "note": "多头结构内缩量回踩MA20",
+      "note": "放量接近或突破前60日高点",
       "profit_effect": {
         "signals": 1,
         "evaluated": 1,
         "horizons": {
           "5": {
             "count": 1,
-            "win_rate": 1.0,
-            "avg_return": 0.0621039290240812,
-            "median_return": 0.0621039290240812,
-            "profit_factor": null,
-            "max_adverse": -0.0050697084917616,
-            "avg_adverse": -0.0050697084917616
+            "win_rate": 0.0,
+            "avg_return": -0.0477371357718536,
+            "median_return": -0.0477371357718536,
+            "profit_factor": 0.0,
+            "max_adverse": -0.0520768753874767,
+            "avg_adverse": -0.0520768753874767
           },
           "10": {
             "count": 1,
             "win_rate": 0.0,
-            "avg_return": -0.0088719898605829,
-            "median_return": -0.0088719898605829,
+            "avg_return": -0.0471171729696218,
+            "median_return": -0.0471171729696218,
             "profit_factor": 0.0,
-            "max_adverse": -0.0215462610899873,
-            "avg_adverse": -0.0215462610899873
+            "max_adverse": -0.0650960942343459,
+            "avg_adverse": -0.0650960942343459
           },
           "20": {
             "count": 1,
             "win_rate": 0.0,
-            "avg_return": -0.0570342205323193,
-            "median_return": -0.0570342205323193,
+            "avg_return": -0.0588964662120272,
+            "median_return": -0.0588964662120272,
             "profit_factor": 0.0,
-            "max_adverse": -0.0735107731305449,
-            "avg_adverse": -0.0735107731305449
+            "max_adverse": -0.082455052696838,
+            "avg_adverse": -0.082455052696838
           }
         },
         "label": "样本不足"
       },
       "factors": {
         "structure": 100.0,
-        "relative_strength": 94.9,
-        "breakout": 81.8,
-        "volume": 69.8,
+        "relative_strength": 88.6,
+        "breakout": 100.0,
+        "volume": 95.2,
         "quality": 89.7,
-        "pullback": 78.4
-      }
-    },
-    {
-      "code": "600177.SH",
-      "name": "雅戈尔",
-      "theme": "纺织服饰 / 服装家纺",
-      "trend_score": 87.2,
-      "r20": 0.1299,
-      "r60": 0.1859,
-      "r120": 0.3218,
-      "volume_ratio": 1.282,
-      "breakout_distance": -0.0177,
-      "setup": "continuation",
-      "first_break": false,
-      "pullback": false,
-      "note": "多头结构内健康延续",
-      "profit_effect": {
-        "signals": 4,
-        "evaluated": 4,
-        "horizons": {
-          "5": {
-            "count": 4,
-            "win_rate": 0.75,
-            "avg_return": -0.00684900571133395,
-            "median_return": 0.00529459221244475,
-            "profit_factor": 0.5534448276210262,
-            "max_adverse": -0.0723926380368099,
-            "avg_adverse": -0.031071728817101546
-          },
-          "10": {
-            "count": 4,
-            "win_rate": 0.5,
-            "avg_return": 0.006787878837290726,
-            "median_return": 0.0231136124578351,
-            "profit_factor": 1.2758566461165637,
-            "max_adverse": -0.1116564417177914,
-            "avg_adverse": -0.04541549345015415
-          },
-          "20": {
-            "count": 4,
-            "win_rate": 0.75,
-            "avg_return": 0.01569290792941208,
-            "median_return": 0.02576743117602235,
-            "profit_factor": 1.5948706959288763,
-            "max_adverse": -0.1128834355828221,
-            "avg_adverse": -0.045722241916411825
-          }
-        },
-        "label": "样本不足"
-      },
-      "factors": {
-        "structure": 100.0,
-        "relative_strength": 97.3,
-        "breakout": 74.8,
-        "volume": 91.6,
-        "quality": 94.8,
-        "pullback": 47.2
-      }
-    },
-    {
-      "code": "002507.SZ",
-      "name": "涪陵榨菜",
-      "theme": "食品饮料 / 食品加工制造",
-      "trend_score": 87.2,
-      "r20": 0.0244,
-      "r60": 0.0199,
-      "r120": -0.0017,
-      "volume_ratio": 1.356,
-      "breakout_distance": 0.0033,
-      "setup": "continuation",
-      "first_break": false,
-      "pullback": false,
-      "note": "多头结构内健康延续",
-      "profit_effect": {
-        "signals": 2,
-        "evaluated": 2,
-        "horizons": {
-          "5": {
-            "count": 2,
-            "win_rate": 0.5,
-            "avg_return": -0.0007899741436070496,
-            "median_return": -0.0007899741436070496,
-            "profit_factor": 0.8861559484157395,
-            "max_adverse": -0.0300693909020817,
-            "avg_adverse": -0.023489730039818697
-          },
-          "10": {
-            "count": 2,
-            "win_rate": 0.0,
-            "avg_return": -0.01270270126117325,
-            "median_return": -0.01270270126117325,
-            "profit_factor": 0.0,
-            "max_adverse": -0.0300693909020817,
-            "avg_adverse": -0.023489730039818697
-          },
-          "20": {
-            "count": 2,
-            "win_rate": 0.0,
-            "avg_return": -0.035440385398338395,
-            "median_return": -0.035440385398338395,
-            "profit_factor": 0.0,
-            "max_adverse": -0.0678488820354665,
-            "avg_adverse": -0.0504501904412536
-          }
-        },
-        "label": "样本不足"
-      },
-      "factors": {
-        "structure": 100.0,
-        "relative_strength": 86.2,
-        "breakout": 93.9,
-        "volume": 96.9,
-        "quality": 85.8,
-        "pullback": 37.7
-      }
-    },
-    {
-      "code": "601916.SH",
-      "name": "浙商银行",
-      "theme": "银行 / 银行",
-      "trend_score": 87.1,
-      "r20": 0.0336,
-      "r60": 0.0405,
-      "r120": 0.0441,
-      "volume_ratio": 1.156,
-      "breakout_distance": -0.0064,
-      "setup": "continuation",
-      "first_break": false,
-      "pullback": false,
-      "note": "多头结构内健康延续",
-      "profit_effect": {
-        "signals": 6,
-        "evaluated": 6,
-        "horizons": {
-          "5": {
-            "count": 6,
-            "win_rate": 0.6666666666666666,
-            "avg_return": 0.0237133825591346,
-            "median_return": 0.01755796879766855,
-            "profit_factor": 6.363507315417562,
-            "max_adverse": -0.0272479564032697,
-            "avg_adverse": -0.010884844643891417
-          },
-          "10": {
-            "count": 6,
-            "win_rate": 0.6666666666666666,
-            "avg_return": 0.03363623801031245,
-            "median_return": 0.023086903556238297,
-            "profit_factor": 8.57298874225992,
-            "max_adverse": -0.0272479564032697,
-            "avg_adverse": -0.010884844643891417
-          },
-          "20": {
-            "count": 6,
-            "win_rate": 0.8333333333333334,
-            "avg_return": 0.04026084076945457,
-            "median_return": 0.0194801176413198,
-            "profit_factor": 16.912323067189064,
-            "max_adverse": -0.05100039231071,
-            "avg_adverse": -0.014174461828149083
-          }
-        },
-        "label": "样本不足"
-      },
-      "factors": {
-        "structure": 100.0,
-        "relative_strength": 88.4,
-        "breakout": 85.1,
-        "volume": 82.6,
-        "quality": 82.4,
-        "pullback": 73.9
-      }
-    },
-    {
-      "code": "600582.SH",
-      "name": "天地科技",
-      "theme": "机械设备 / 专用设备",
-      "trend_score": 87.0,
-      "r20": 0.0343,
-      "r60": 0.1408,
-      "r120": 0.0382,
-      "volume_ratio": 1.226,
-      "breakout_distance": -0.0091,
-      "setup": "continuation",
-      "first_break": false,
-      "pullback": false,
-      "note": "多头结构内健康延续",
-      "profit_effect": {
-        "signals": 3,
-        "evaluated": 3,
-        "horizons": {
-          "5": {
-            "count": 3,
-            "win_rate": 1.0,
-            "avg_return": 0.024492996074601165,
-            "median_return": 0.0163768360628058,
-            "profit_factor": null,
-            "max_adverse": -0.0955744857677124,
-            "avg_adverse": -0.040817024045338095
-          },
-          "10": {
-            "count": 3,
-            "win_rate": 0.6666666666666666,
-            "avg_return": 0.06000220259768387,
-            "median_return": 0.0869917382148064,
-            "profit_factor": 15.605193670660842,
-            "max_adverse": -0.0955744857677124,
-            "avg_adverse": -0.050384247862097636
-          },
-          "20": {
-            "count": 3,
-            "win_rate": 0.6666666666666666,
-            "avg_return": 0.09995619840919216,
-            "median_return": 0.0529726227118094,
-            "profit_factor": 78.22268215360826,
-            "max_adverse": -0.0955744857677124,
-            "avg_adverse": -0.041942579788486305
-          }
-        },
-        "label": "样本不足"
-      },
-      "factors": {
-        "structure": 100.0,
-        "relative_strength": 90.8,
-        "breakout": 82.6,
-        "volume": 87.6,
-        "quality": 88.2,
-        "pullback": 58.6
-      }
-    },
-    {
-      "code": "002293.SZ",
-      "name": "罗莱生活",
-      "theme": "纺织服饰 / 服装家纺",
-      "trend_score": 86.9,
-      "r20": 0.0555,
-      "r60": 0.1702,
-      "r120": 0.3052,
-      "volume_ratio": 1.196,
-      "breakout_distance": -0.0134,
-      "setup": "continuation",
-      "first_break": false,
-      "pullback": false,
-      "note": "多头结构内健康延续",
-      "profit_effect": {
-        "signals": 2,
-        "evaluated": 2,
-        "horizons": {
-          "5": {
-            "count": 2,
-            "win_rate": 0.5,
-            "avg_return": -0.0309983634055856,
-            "median_return": -0.0309983634055856,
-            "profit_factor": 0.2061198358985085,
-            "max_adverse": -0.0943204868154158,
-            "avg_adverse": -0.0758322756008668
-          },
-          "10": {
-            "count": 2,
-            "win_rate": 0.0,
-            "avg_return": -0.0334685598377282,
-            "median_return": -0.0334685598377282,
-            "profit_factor": 0.0,
-            "max_adverse": -0.0943204868154158,
-            "avg_adverse": -0.0758322756008668
-          },
-          "20": {
-            "count": 2,
-            "win_rate": 0.5,
-            "avg_return": -0.013512107125511699,
-            "median_return": -0.013512107125511699,
-            "profit_factor": 0.38949843260187894,
-            "max_adverse": -0.0943204868154158,
-            "avg_adverse": -0.0758322756008668
-          }
-        },
-        "label": "样本不足"
-      },
-      "factors": {
-        "structure": 100.0,
-        "relative_strength": 94.7,
-        "breakout": 78.7,
-        "volume": 85.4,
-        "quality": 93.9,
-        "pullback": 52.9
+        "pullback": 32.3
       }
     },
     {
       "code": "600380.SH",
       "name": "健康元",
       "theme": "医药生物 / 化学制药",
-      "trend_score": 86.8,
-      "r20": 0.0381,
-      "r60": 0.2118,
-      "r120": 0.1669,
-      "volume_ratio": 1.038,
-      "breakout_distance": -0.0098,
-      "setup": "pullback",
+      "trend_score": 88.5,
+      "r20": 0.0285,
+      "r60": 0.2509,
+      "r120": 0.2193,
+      "volume_ratio": 1.351,
+      "breakout_distance": 0.0206,
+      "setup": "continuation",
       "first_break": false,
-      "pullback": true,
-      "note": "多头结构内缩量回踩MA20",
+      "pullback": false,
+      "note": "多头结构内健康延续",
       "profit_effect": {
         "signals": 1,
         "evaluated": 1,
@@ -1247,84 +620,198 @@
       },
       "factors": {
         "structure": 100.0,
-        "relative_strength": 93.3,
-        "breakout": 82.0,
-        "volume": 74.1,
-        "quality": 84.5,
-        "pullback": 75.5
+        "relative_strength": 89.5,
+        "breakout": 100.0,
+        "volume": 96.5,
+        "quality": 84.0,
+        "pullback": 33.0
       }
     },
     {
-      "code": "603170.SH",
-      "name": "宝立食品",
-      "theme": "食品饮料 / 食品加工制造",
-      "trend_score": 86.8,
-      "r20": 0.0559,
-      "r60": 0.0868,
-      "r120": 0.1407,
-      "volume_ratio": 1.475,
-      "breakout_distance": 0.0119,
+      "code": "000423.SZ",
+      "name": "东阿阿胶",
+      "theme": "医药生物 / 中药",
+      "trend_score": 88.5,
+      "r20": 0.0654,
+      "r60": 0.1654,
+      "r120": 0.169,
+      "volume_ratio": 1.166,
+      "breakout_distance": -0.0011,
       "setup": "breakout",
       "first_break": true,
       "pullback": false,
       "note": "放量接近或突破前60日高点",
       "profit_effect": {
-        "signals": 1,
-        "evaluated": 1,
+        "signals": 9,
+        "evaluated": 9,
         "horizons": {
           "5": {
-            "count": 1,
-            "win_rate": 0.0,
-            "avg_return": -0.0312899106002554,
-            "median_return": -0.0312899106002554,
-            "profit_factor": 0.0,
-            "max_adverse": -0.0670498084291187,
-            "avg_adverse": -0.0670498084291187
+            "count": 9,
+            "win_rate": 0.4444444444444444,
+            "avg_return": 0.027433165250716547,
+            "median_return": -0.0003303009649356,
+            "profit_factor": 4.108840230674959,
+            "max_adverse": -0.0539885042277947,
+            "avg_adverse": -0.02344573737333671
           },
           "10": {
-            "count": 1,
-            "win_rate": 1.0,
-            "avg_return": 0.0485312899106002,
-            "median_return": 0.0485312899106002,
-            "profit_factor": null,
-            "max_adverse": -0.0670498084291187,
-            "avg_adverse": -0.0670498084291187
+            "count": 9,
+            "win_rate": 0.5555555555555556,
+            "avg_return": 0.019141176766035432,
+            "median_return": 0.0178367424559331,
+            "profit_factor": 2.1087810472837814,
+            "max_adverse": -0.0731875109149363,
+            "avg_adverse": -0.03381951603142027
           },
           "20": {
-            "count": 1,
-            "win_rate": 0.0,
-            "avg_return": -0.0683269476372925,
-            "median_return": -0.0683269476372925,
-            "profit_factor": 0.0,
-            "max_adverse": -0.086206896551724,
-            "avg_adverse": -0.086206896551724
+            "count": 9,
+            "win_rate": 0.5555555555555556,
+            "avg_return": 0.027119510418773547,
+            "median_return": 0.0259274949658201,
+            "profit_factor": 2.457237785275781,
+            "max_adverse": -0.109300447061006,
+            "avg_adverse": -0.03900617483611022
           }
         },
         "label": "样本不足"
       },
       "factors": {
         "structure": 100.0,
-        "relative_strength": 92.2,
-        "breakout": 100.0,
-        "volume": 94.6,
-        "quality": 81.5,
-        "pullback": 14.3
+        "relative_strength": 91.6,
+        "breakout": 89.9,
+        "volume": 83.3,
+        "quality": 94.4,
+        "pullback": 56.6
       }
     },
     {
-      "code": "603889.SH",
-      "name": "新澳股份",
-      "theme": "纺织服饰 / 纺织制造",
-      "trend_score": 86.7,
-      "r20": 0.064,
-      "r60": 0.064,
-      "r120": 0.1158,
-      "volume_ratio": 1.253,
-      "breakout_distance": 0.0044,
+      "code": "600177.SH",
+      "name": "雅戈尔",
+      "theme": "纺织服饰 / 服装家纺",
+      "trend_score": 88.0,
+      "r20": 0.1083,
+      "r60": 0.1437,
+      "r120": 0.2949,
+      "volume_ratio": 1.338,
+      "breakout_distance": 0.0187,
       "setup": "breakout",
       "first_break": true,
       "pullback": false,
       "note": "放量接近或突破前60日高点",
+      "profit_effect": {
+        "signals": 4,
+        "evaluated": 4,
+        "horizons": {
+          "5": {
+            "count": 4,
+            "win_rate": 0.75,
+            "avg_return": -0.00684900571133395,
+            "median_return": 0.00529459221244475,
+            "profit_factor": 0.5534448276210262,
+            "max_adverse": -0.0723926380368099,
+            "avg_adverse": -0.031071728817101546
+          },
+          "10": {
+            "count": 4,
+            "win_rate": 0.5,
+            "avg_return": 0.006787878837290726,
+            "median_return": 0.0231136124578351,
+            "profit_factor": 1.2758566461165637,
+            "max_adverse": -0.1116564417177914,
+            "avg_adverse": -0.04541549345015415
+          },
+          "20": {
+            "count": 4,
+            "win_rate": 0.75,
+            "avg_return": 0.01569290792941208,
+            "median_return": 0.02576743117602235,
+            "profit_factor": 1.5948706959288763,
+            "max_adverse": -0.1128834355828221,
+            "avg_adverse": -0.045722241916411825
+          }
+        },
+        "label": "样本不足"
+      },
+      "factors": {
+        "structure": 100.0,
+        "relative_strength": 94.3,
+        "breakout": 100.0,
+        "volume": 95.6,
+        "quality": 84.6,
+        "pullback": 16.5
+      }
+    },
+    {
+      "code": "000400.SZ",
+      "name": "许继电气",
+      "theme": "电力设备 / 电网设备",
+      "trend_score": 87.5,
+      "r20": 0.0951,
+      "r60": 0.2771,
+      "r120": 0.1836,
+      "volume_ratio": 1.245,
+      "breakout_distance": -0.0148,
+      "setup": "continuation",
+      "first_break": false,
+      "pullback": false,
+      "note": "多头结构内健康延续",
+      "profit_effect": {
+        "signals": 8,
+        "evaluated": 8,
+        "horizons": {
+          "5": {
+            "count": 8,
+            "win_rate": 0.625,
+            "avg_return": 0.03592568227077498,
+            "median_return": 0.042041353003383554,
+            "profit_factor": 4.96190767863751,
+            "max_adverse": -0.073414838787007,
+            "avg_adverse": -0.03541932171517802
+          },
+          "10": {
+            "count": 8,
+            "win_rate": 0.5,
+            "avg_return": 0.013520679643643138,
+            "median_return": 0.015438528974586349,
+            "profit_factor": 1.6486745062337445,
+            "max_adverse": -0.0839040455072789,
+            "avg_adverse": -0.04607757760492347
+          },
+          "20": {
+            "count": 8,
+            "win_rate": 0.625,
+            "avg_return": 0.023365323121124264,
+            "median_return": 0.0557311937651222,
+            "profit_factor": 1.77796057536289,
+            "max_adverse": -0.1833872707659115,
+            "avg_adverse": -0.07485228236904043
+          }
+        },
+        "label": "样本不足"
+      },
+      "factors": {
+        "structure": 100.0,
+        "relative_strength": 94.4,
+        "breakout": 77.4,
+        "volume": 88.9,
+        "quality": 98.7,
+        "pullback": 52.6
+      }
+    },
+    {
+      "code": "000538.SZ",
+      "name": "云南白药",
+      "theme": "医药生物 / 中药",
+      "trend_score": 87.5,
+      "r20": 0.0445,
+      "r60": 0.1686,
+      "r120": 0.2049,
+      "volume_ratio": 1.041,
+      "breakout_distance": 0.0024,
+      "setup": "continuation",
+      "first_break": false,
+      "pullback": false,
+      "note": "多头结构内健康延续",
       "profit_effect": {
         "signals": 3,
         "evaluated": 3,
@@ -1332,166 +819,52 @@
           "5": {
             "count": 3,
             "win_rate": 0.3333333333333333,
-            "avg_return": 0.02006611796063047,
-            "median_return": -0.0183972918611303,
-            "profit_factor": 2.064191377368186,
-            "max_adverse": -0.0688487585312536,
-            "avg_adverse": -0.0538146455251361
+            "avg_return": -0.014191402112274933,
+            "median_return": -0.0173292558613658,
+            "profit_factor": 0.2970386716689473,
+            "max_adverse": -0.049740748772746,
+            "avg_adverse": -0.027867390096603665
           },
           "10": {
             "count": 3,
-            "win_rate": 0.6666666666666666,
-            "avg_return": 0.045472709455586506,
-            "median_return": 0.0349019615960015,
-            "profit_factor": 4.949884295583978,
-            "max_adverse": -0.0688487585312536,
-            "avg_adverse": -0.0538146455251361
+            "win_rate": 0.3333333333333333,
+            "avg_return": -0.021950212074731332,
+            "median_return": -0.0081422628787728,
+            "profit_factor": 0.15872474352019708,
+            "max_adverse": -0.075433231396534,
+            "avg_adverse": -0.04715092061566834
           },
           "20": {
             "count": 3,
             "win_rate": 0.3333333333333333,
-            "avg_return": -0.012748180943807334,
-            "median_return": -0.0449673195123926,
-            "profit_factor": 0.7141524712624473,
-            "max_adverse": -0.1163398685879788,
-            "avg_adverse": -0.07963975373290184
+            "avg_return": 0.03895904173820147,
+            "median_return": -0.0030162662932241,
+            "profit_factor": 2.97876173098975,
+            "max_adverse": -0.0866462793068297,
+            "avg_adverse": -0.0429557364120528
           }
         },
         "label": "样本不足"
       },
       "factors": {
         "structure": 100.0,
-        "relative_strength": 91.7,
-        "breakout": 94.9,
-        "volume": 89.5,
-        "quality": 85.0,
-        "pullback": 28.8
-      }
-    },
-    {
-      "code": "603939.SH",
-      "name": "益丰药房",
-      "theme": "医药生物 / 医药商业",
-      "trend_score": 86.6,
-      "r20": 0.1403,
-      "r60": 0.2516,
-      "r120": 0.3835,
-      "volume_ratio": 1.186,
-      "breakout_distance": 0.0025,
-      "setup": "breakout",
-      "first_break": true,
-      "pullback": false,
-      "note": "放量接近或突破前60日高点",
-      "profit_effect": {
-        "signals": 2,
-        "evaluated": 2,
-        "horizons": {
-          "5": {
-            "count": 2,
-            "win_rate": 0.5,
-            "avg_return": 0.012239197107485151,
-            "median_return": 0.012239197107485151,
-            "profit_factor": 2.507090225644421,
-            "max_adverse": -0.0391288298265042,
-            "avg_adverse": -0.0232382712302631
-          },
-          "10": {
-            "count": 2,
-            "win_rate": 0.5,
-            "avg_return": -0.007449713936477051,
-            "median_return": -0.007449713936477051,
-            "profit_factor": 0.41503550568358644,
-            "max_adverse": -0.0454042081949058,
-            "avg_adverse": -0.0263759604144639
-          },
-          "20": {
-            "count": 2,
-            "win_rate": 0.5,
-            "avg_return": -0.023643353932951597,
-            "median_return": -0.023643353932951597,
-            "profit_factor": 0.27216084313220706,
-            "max_adverse": -0.0878552971576227,
-            "avg_adverse": -0.04760150489582235
-          }
-        },
-        "label": "样本不足"
-      },
-      "factors": {
-        "structure": 100.0,
-        "relative_strength": 97.9,
-        "breakout": 93.2,
-        "volume": 84.7,
-        "quality": 81.7,
-        "pullback": 25.7
-      }
-    },
-    {
-      "code": "600717.SH",
-      "name": "天津港",
-      "theme": "交通运输 / 港口航运",
-      "trend_score": 86.5,
-      "r20": 0.037,
-      "r60": 0.0298,
-      "r120": 0.0665,
-      "volume_ratio": 1.183,
-      "breakout_distance": -0.0022,
-      "setup": "breakout",
-      "first_break": true,
-      "pullback": false,
-      "note": "放量接近或突破前60日高点",
-      "profit_effect": {
-        "signals": 2,
-        "evaluated": 2,
-        "horizons": {
-          "5": {
-            "count": 2,
-            "win_rate": 0.5,
-            "avg_return": -0.004979102371405251,
-            "median_return": -0.004979102371405251,
-            "profit_factor": 0.6660285663120099,
-            "max_adverse": -0.0356030262572318,
-            "avg_adverse": -0.02400755367474745
-          },
-          "10": {
-            "count": 2,
-            "win_rate": 0.0,
-            "avg_return": -0.020572458216250752,
-            "median_return": -0.020572458216250752,
-            "profit_factor": 0.0,
-            "max_adverse": -0.0467289719626168,
-            "avg_adverse": -0.02957052652743995
-          },
-          "20": {
-            "count": 2,
-            "win_rate": 0.0,
-            "avg_return": -0.035835764285723395,
-            "median_return": -0.035835764285723395,
-            "profit_factor": 0.0,
-            "max_adverse": -0.0689808633733866,
-            "avg_adverse": -0.057245913689175656
-          }
-        },
-        "label": "样本不足"
-      },
-      "factors": {
-        "structure": 100.0,
-        "relative_strength": 88.8,
-        "breakout": 88.9,
-        "volume": 84.5,
-        "quality": 89.6,
-        "pullback": 49.4
+        "relative_strength": 90.3,
+        "breakout": 93.1,
+        "volume": 74.4,
+        "quality": 92.5,
+        "pullback": 59.3
       }
     },
     {
       "code": "600704.SH",
       "name": "物产中大",
       "theme": "交通运输 / 物流",
-      "trend_score": 86.3,
-      "r20": 0.004,
-      "r60": 0.012,
-      "r120": 0.0696,
-      "volume_ratio": 1.332,
-      "breakout_distance": -0.0097,
+      "trend_score": 87.3,
+      "r20": 0.0241,
+      "r60": 0.0079,
+      "r120": 0.0994,
+      "volume_ratio": 1.37,
+      "breakout_distance": 0.0175,
       "setup": "continuation",
       "first_break": false,
       "pullback": false,
@@ -1532,13 +905,640 @@
       },
       "factors": {
         "structure": 100.0,
+        "relative_strength": 82.6,
+        "breakout": 100.0,
+        "volume": 97.9,
+        "quality": 84.9,
+        "pullback": 35.3
+      }
+    },
+    {
+      "code": "600901.SH",
+      "name": "江苏金租",
+      "theme": "非银金融 / 多元金融",
+      "trend_score": 87.1,
+      "r20": 0.0458,
+      "r60": 0.1943,
+      "r120": 0.2683,
+      "volume_ratio": 1.053,
+      "breakout_distance": -0.0062,
+      "setup": "pullback",
+      "first_break": false,
+      "pullback": true,
+      "note": "多头结构内缩量回踩MA20",
+      "profit_effect": {
+        "signals": 8,
+        "evaluated": 8,
+        "horizons": {
+          "5": {
+            "count": 8,
+            "win_rate": 0.625,
+            "avg_return": 0.006188123538940712,
+            "median_return": 0.0047485558953448,
+            "profit_factor": 1.7386800622485739,
+            "max_adverse": -0.0464071856287424,
+            "avg_adverse": -0.02641811767811119
+          },
+          "10": {
+            "count": 8,
+            "win_rate": 0.5,
+            "avg_return": 0.013228643123411862,
+            "median_return": 0.0152905198776758,
+            "profit_factor": 2.172047797670657,
+            "max_adverse": -0.0787234042553192,
+            "avg_adverse": -0.03406160729462285
+          },
+          "20": {
+            "count": 8,
+            "win_rate": 0.375,
+            "avg_return": -0.0041309997989782896,
+            "median_return": -0.013025633640553,
+            "profit_factor": 0.7873300073883075,
+            "max_adverse": -0.1032934131736525,
+            "avg_adverse": -0.03726390963017466
+          }
+        },
+        "label": "样本不足"
+      },
+      "factors": {
+        "structure": 100.0,
+        "relative_strength": 91.1,
+        "breakout": 85.2,
+        "volume": 75.2,
+        "quality": 85.7,
+        "pullback": 74.5
+      }
+    },
+    {
+      "code": "601098.SH",
+      "name": "中南传媒",
+      "theme": "传媒 / 文化传媒",
+      "trend_score": 87.0,
+      "r20": 0.007,
+      "r60": 0.1248,
+      "r120": 0.1259,
+      "volume_ratio": 1.369,
+      "breakout_distance": -0.0051,
+      "setup": "continuation",
+      "first_break": false,
+      "pullback": false,
+      "note": "多头结构内健康延续",
+      "profit_effect": {
+        "signals": 2,
+        "evaluated": 2,
+        "horizons": {
+          "5": {
+            "count": 2,
+            "win_rate": 0.0,
+            "avg_return": -0.09633973300020406,
+            "median_return": -0.09633973300020406,
+            "profit_factor": 0.0,
+            "max_adverse": -0.155429382540809,
+            "avg_adverse": -0.1291065542254366
+          },
+          "10": {
+            "count": 2,
+            "win_rate": 0.0,
+            "avg_return": -0.13130259284532136,
+            "median_return": -0.13130259284532136,
+            "profit_factor": 0.0,
+            "max_adverse": -0.1639460610361959,
+            "avg_adverse": -0.15013862652095306
+          },
+          "20": {
+            "count": 2,
+            "win_rate": 0.0,
+            "avg_return": -0.14793448256821515,
+            "median_return": -0.14793448256821515,
+            "profit_factor": 0.0,
+            "max_adverse": -0.2228530872959546,
+            "avg_adverse": -0.1885143380805255
+          }
+        },
+        "label": "样本不足"
+      },
+      "factors": {
+        "structure": 100.0,
+        "relative_strength": 84.0,
+        "breakout": 86.3,
+        "volume": 97.8,
+        "quality": 81.8,
+        "pullback": 58.8
+      }
+    },
+    {
+      "code": "600511.SH",
+      "name": "国药股份",
+      "theme": "医药生物 / 医药商业",
+      "trend_score": 86.7,
+      "r20": 0.0226,
+      "r60": 0.0849,
+      "r120": 0.0693,
+      "volume_ratio": 1.171,
+      "breakout_distance": -0.0014,
+      "setup": "continuation",
+      "first_break": false,
+      "pullback": false,
+      "note": "多头结构内健康延续",
+      "profit_effect": {
+        "signals": 2,
+        "evaluated": 2,
+        "horizons": {
+          "5": {
+            "count": 2,
+            "win_rate": 1.0,
+            "avg_return": 0.028284848183569952,
+            "median_return": 0.028284848183569952,
+            "profit_factor": null,
+            "max_adverse": -0.0147031795625804,
+            "avg_adverse": -0.013899091909228299
+          },
+          "10": {
+            "count": 2,
+            "win_rate": 1.0,
+            "avg_return": 0.0381826653936521,
+            "median_return": 0.0381826653936521,
+            "profit_factor": null,
+            "max_adverse": -0.0361453164246767,
+            "avg_adverse": -0.02462016034027645
+          },
+          "20": {
+            "count": 2,
+            "win_rate": 0.5,
+            "avg_return": 0.01192466683039635,
+            "median_return": 0.01192466683039635,
+            "profit_factor": 1.7103880900458395,
+            "max_adverse": -0.0147031795625804,
+            "avg_adverse": -0.013899091909228299
+          }
+        },
+        "label": "样本不足"
+      },
+      "factors": {
+        "structure": 100.0,
+        "relative_strength": 84.6,
+        "breakout": 89.7,
+        "volume": 83.6,
+        "quality": 83.7,
+        "pullback": 67.1
+      }
+    },
+    {
+      "code": "002563.SZ",
+      "name": "森马服饰",
+      "theme": "纺织服饰 / 服装家纺",
+      "trend_score": 86.7,
+      "r20": 0.0778,
+      "r60": 0.1136,
+      "r120": 0.2564,
+      "volume_ratio": 1.292,
+      "breakout_distance": 0.0138,
+      "setup": "breakout",
+      "first_break": true,
+      "pullback": false,
+      "note": "放量接近或突破前60日高点",
+      "profit_effect": {
+        "signals": 2,
+        "evaluated": 2,
+        "horizons": {
+          "5": {
+            "count": 2,
+            "win_rate": 0.5,
+            "avg_return": -0.03443326336584775,
+            "median_return": -0.03443326336584775,
+            "profit_factor": 0.2837881219903671,
+            "max_adverse": -0.1169871794871795,
+            "avg_adverse": -0.06812440836317235
+          },
+          "10": {
+            "count": 2,
+            "win_rate": 0.5,
+            "avg_return": -0.055260165864098494,
+            "median_return": -0.055260165864098494,
+            "profit_factor": 0.24214629672093468,
+            "max_adverse": -0.1169871794871795,
+            "avg_adverse": -0.06812440836317235
+          },
+          "20": {
+            "count": 2,
+            "win_rate": 0.5,
+            "avg_return": -0.0681064020249414,
+            "median_return": -0.0681064020249414,
+            "profit_factor": 0.023025405435323203,
+            "max_adverse": -0.155448717948718,
+            "avg_adverse": -0.09136801868543451
+          }
+        },
+        "label": "样本不足"
+      },
+      "factors": {
+        "structure": 100.0,
+        "relative_strength": 92.2,
+        "breakout": 100.0,
+        "volume": 92.3,
+        "quality": 80.7,
+        "pullback": 16.8
+      }
+    },
+    {
+      "code": "600269.SH",
+      "name": "赣粤高速",
+      "theme": "交通运输 / 公路铁路运输",
+      "trend_score": 86.4,
+      "r20": 0.0373,
+      "r60": 0.0557,
+      "r120": 0.0638,
+      "volume_ratio": 1.092,
+      "breakout_distance": 0.0167,
+      "setup": "continuation",
+      "first_break": false,
+      "pullback": false,
+      "note": "多头结构内健康延续",
+      "profit_effect": {
+        "signals": 3,
+        "evaluated": 3,
+        "horizons": {
+          "5": {
+            "count": 3,
+            "win_rate": 0.3333333333333333,
+            "avg_return": -0.013933841993818,
+            "median_return": -0.018970189701897,
+            "profit_factor": 0.13320715576582326,
+            "max_adverse": -0.056910569105691,
+            "avg_adverse": -0.03263634002005877
+          },
+          "10": {
+            "count": 3,
+            "win_rate": 0.0,
+            "avg_return": -0.032714146241041735,
+            "median_return": -0.037940379403794,
+            "profit_factor": 0.0,
+            "max_adverse": -0.073170731707317,
+            "avg_adverse": -0.045516870779897266
+          },
+          "20": {
+            "count": 3,
+            "win_rate": 0.0,
+            "avg_return": -0.011737169268514031,
+            "median_return": -0.0085653104925053,
+            "profit_factor": 0.0,
+            "max_adverse": -0.0505319148936169,
+            "avg_adverse": -0.03477734868089336
+          }
+        },
+        "label": "样本不足"
+      },
+      "factors": {
+        "structure": 100.0,
         "relative_strength": 85.2,
-        "breakout": 82.1,
-        "volume": 95.1,
-        "quality": 79.8,
-        "pullback": 63.7
+        "breakout": 100.0,
+        "volume": 78.0,
+        "quality": 87.0,
+        "pullback": 47.4
+      }
+    },
+    {
+      "code": "603587.SH",
+      "name": "地素时尚",
+      "theme": "纺织服饰 / 服装家纺",
+      "trend_score": 86.2,
+      "r20": 0.0672,
+      "r60": 0.2426,
+      "r120": 0.43,
+      "volume_ratio": 1.087,
+      "breakout_distance": -0.0146,
+      "setup": "continuation",
+      "first_break": false,
+      "pullback": false,
+      "note": "多头结构内健康延续",
+      "profit_effect": {
+        "signals": 0,
+        "evaluated": 0,
+        "horizons": {
+          "5": {
+            "count": 0,
+            "win_rate": null,
+            "avg_return": null,
+            "median_return": null,
+            "profit_factor": null,
+            "max_adverse": null,
+            "avg_adverse": null
+          },
+          "10": {
+            "count": 0,
+            "win_rate": null,
+            "avg_return": null,
+            "median_return": null,
+            "profit_factor": null,
+            "max_adverse": null,
+            "avg_adverse": null
+          },
+          "20": {
+            "count": 0,
+            "win_rate": null,
+            "avg_return": null,
+            "median_return": null,
+            "profit_factor": null,
+            "max_adverse": null,
+            "avg_adverse": null
+          }
+        },
+        "label": "样本不足"
+      },
+      "factors": {
+        "structure": 100.0,
+        "relative_strength": 93.8,
+        "breakout": 77.7,
+        "volume": 77.6,
+        "quality": 93.9,
+        "pullback": 61.4
+      }
+    },
+    {
+      "code": "601766.SH",
+      "name": "中国中车",
+      "theme": "机械设备 / 轨交设备",
+      "trend_score": 86.1,
+      "r20": 0.0591,
+      "r60": 0.1369,
+      "r120": 0.2382,
+      "volume_ratio": 1.004,
+      "breakout_distance": -0.0144,
+      "setup": "pullback",
+      "first_break": false,
+      "pullback": true,
+      "note": "多头结构内缩量回踩MA20",
+      "profit_effect": {
+        "signals": 1,
+        "evaluated": 1,
+        "horizons": {
+          "5": {
+            "count": 1,
+            "win_rate": 1.0,
+            "avg_return": 0.0621039290240812,
+            "median_return": 0.0621039290240812,
+            "profit_factor": null,
+            "max_adverse": -0.0050697084917616,
+            "avg_adverse": -0.0050697084917616
+          },
+          "10": {
+            "count": 1,
+            "win_rate": 0.0,
+            "avg_return": -0.0088719898605829,
+            "median_return": -0.0088719898605829,
+            "profit_factor": 0.0,
+            "max_adverse": -0.0215462610899873,
+            "avg_adverse": -0.0215462610899873
+          },
+          "20": {
+            "count": 1,
+            "win_rate": 0.0,
+            "avg_return": -0.0570342205323193,
+            "median_return": -0.0570342205323193,
+            "profit_factor": 0.0,
+            "max_adverse": -0.0735107731305449,
+            "avg_adverse": -0.0735107731305449
+          }
+        },
+        "label": "样本不足"
+      },
+      "factors": {
+        "structure": 100.0,
+        "relative_strength": 91.3,
+        "breakout": 77.8,
+        "volume": 71.7,
+        "quality": 82.5,
+        "pullback": 87.3
+      }
+    },
+    {
+      "code": "600717.SH",
+      "name": "天津港",
+      "theme": "交通运输 / 港口航运",
+      "trend_score": 86.1,
+      "r20": 0.0491,
+      "r60": 0.0158,
+      "r120": 0.0665,
+      "volume_ratio": 1.243,
+      "breakout_distance": 0.0088,
+      "setup": "breakout",
+      "first_break": true,
+      "pullback": false,
+      "note": "放量接近或突破前60日高点",
+      "profit_effect": {
+        "signals": 2,
+        "evaluated": 2,
+        "horizons": {
+          "5": {
+            "count": 2,
+            "win_rate": 0.5,
+            "avg_return": -0.004979102371405251,
+            "median_return": -0.004979102371405251,
+            "profit_factor": 0.6660285663120099,
+            "max_adverse": -0.0356030262572318,
+            "avg_adverse": -0.02400755367474745
+          },
+          "10": {
+            "count": 2,
+            "win_rate": 0.0,
+            "avg_return": -0.020572458216250752,
+            "median_return": -0.020572458216250752,
+            "profit_factor": 0.0,
+            "max_adverse": -0.0467289719626168,
+            "avg_adverse": -0.02957052652743995
+          },
+          "20": {
+            "count": 2,
+            "win_rate": 0.0,
+            "avg_return": -0.035835764285723395,
+            "median_return": -0.035835764285723395,
+            "profit_factor": 0.0,
+            "max_adverse": -0.0689808633733866,
+            "avg_adverse": -0.057245913689175656
+          }
+        },
+        "label": "样本不足"
+      },
+      "factors": {
+        "structure": 100.0,
+        "relative_strength": 84.9,
+        "breakout": 98.9,
+        "volume": 88.8,
+        "quality": 84.8,
+        "pullback": 33.1
+      }
+    },
+    {
+      "code": "000598.SZ",
+      "name": "兴蓉环境",
+      "theme": "环保 / 环境治理",
+      "trend_score": 86.1,
+      "r20": 0.0068,
+      "r60": 0.0436,
+      "r120": 0.1124,
+      "volume_ratio": 1.493,
+      "breakout_distance": -0.0013,
+      "setup": "continuation",
+      "first_break": false,
+      "pullback": false,
+      "note": "多头结构内健康延续",
+      "profit_effect": {
+        "signals": 7,
+        "evaluated": 7,
+        "horizons": {
+          "5": {
+            "count": 7,
+            "win_rate": 0.5714285714285714,
+            "avg_return": 0.009806297340673256,
+            "median_return": 0.0241337763335645,
+            "profit_factor": 2.250451117129045,
+            "max_adverse": -0.0488870995571403,
+            "avg_adverse": -0.023112752433515956
+          },
+          "10": {
+            "count": 7,
+            "win_rate": 0.7142857142857143,
+            "avg_return": 0.02021087887125264,
+            "median_return": 0.0238576851672254,
+            "profit_factor": 4.964958918621385,
+            "max_adverse": -0.0488870995571403,
+            "avg_adverse": -0.024416717007406444
+          },
+          "20": {
+            "count": 7,
+            "win_rate": 0.5714285714285714,
+            "avg_return": 0.0002793383870338881,
+            "median_return": 0.0259593267370112,
+            "profit_factor": 1.0076809328294827,
+            "max_adverse": -0.1797087660878987,
+            "avg_adverse": -0.05516743083398246
+          }
+        },
+        "label": "样本不足"
+      },
+      "factors": {
+        "structure": 100.0,
+        "relative_strength": 81.7,
+        "breakout": 89.7,
+        "volume": 93.4,
+        "quality": 80.3,
+        "pullback": 56.8
+      }
+    },
+    {
+      "code": "600993.SH",
+      "name": "马应龙",
+      "theme": "医药生物 / 中药",
+      "trend_score": 86.0,
+      "r20": 0.0968,
+      "r60": 0.2133,
+      "r120": 0.2319,
+      "volume_ratio": 1.768,
+      "breakout_distance": 0.0109,
+      "setup": "breakout",
+      "first_break": true,
+      "pullback": false,
+      "note": "放量接近或突破前60日高点",
+      "profit_effect": {
+        "signals": 1,
+        "evaluated": 1,
+        "horizons": {
+          "5": {
+            "count": 1,
+            "win_rate": 1.0,
+            "avg_return": 0.024087591240876,
+            "median_return": 0.024087591240876,
+            "profit_factor": null,
+            "max_adverse": 0.0,
+            "avg_adverse": 0.0
+          },
+          "10": {
+            "count": 1,
+            "win_rate": 0.0,
+            "avg_return": -0.0109489051094889,
+            "median_return": -0.0109489051094889,
+            "profit_factor": 0.0,
+            "max_adverse": -0.0204379562043794,
+            "avg_adverse": -0.0204379562043794
+          },
+          "20": {
+            "count": 1,
+            "win_rate": 0.0,
+            "avg_return": -0.0160583941605838,
+            "median_return": -0.0160583941605838,
+            "profit_factor": 0.0,
+            "max_adverse": -0.0408759124087589,
+            "avg_adverse": -0.0408759124087589
+          }
+        },
+        "label": "样本不足"
+      },
+      "factors": {
+        "structure": 100.0,
+        "relative_strength": 94.3,
+        "breakout": 100.0,
+        "volume": 73.7,
+        "quality": 93.7,
+        "pullback": 19.8
+      }
+    },
+    {
+      "code": "603998.SH",
+      "name": "方盛制药",
+      "theme": "医药生物 / 中药",
+      "trend_score": 85.9,
+      "r20": 0.1445,
+      "r60": 0.0757,
+      "r120": 0.2295,
+      "volume_ratio": 1.265,
+      "breakout_distance": 0.031,
+      "setup": "breakout",
+      "first_break": true,
+      "pullback": false,
+      "note": "放量接近或突破前60日高点",
+      "profit_effect": {
+        "signals": 3,
+        "evaluated": 3,
+        "horizons": {
+          "5": {
+            "count": 3,
+            "win_rate": 0.0,
+            "avg_return": -0.03220185187847433,
+            "median_return": -0.0363036303630363,
+            "profit_factor": 0.0,
+            "max_adverse": -0.0618811881188119,
+            "avg_adverse": -0.04203837492848053
+          },
+          "10": {
+            "count": 3,
+            "win_rate": 0.6666666666666666,
+            "avg_return": 0.015644410341655965,
+            "median_return": 0.0230923694779114,
+            "profit_factor": 2.8894971157089016,
+            "max_adverse": -0.0689972401103955,
+            "avg_adverse": -0.050654255192868335
+          },
+          "20": {
+            "count": 3,
+            "win_rate": 0.3333333333333333,
+            "avg_return": -0.049942761259422506,
+            "median_return": -0.0800330033003299,
+            "profit_factor": 0.20501471412212613,
+            "max_adverse": -0.1726907630522088,
+            "avg_adverse": -0.11301591304540054
+          }
+        },
+        "label": "样本不足"
+      },
+      "factors": {
+        "structure": 100.0,
+        "relative_strength": 93.2,
+        "breakout": 100.0,
+        "volume": 90.4,
+        "quality": 72.3,
+        "pullback": 17.9
       }
     }
   ],
-  "updated_at": "2026-12-10T16:22:11+08:00"
+  "updated_at": "2026-12-14T16:25:52+08:00"
 }

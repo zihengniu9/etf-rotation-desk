@@ -63794,5 +63794,552 @@
         "IT服务Ⅲ"
       ]
     }
+  ],
+  "20261214": [
+    {
+      "name": "西安饮食",
+      "code": "000721.SZ",
+      "boards": 6,
+      "amount": null,
+      "concepts": [
+        "社会服务",
+        "旅游及酒店",
+        "餐饮"
+      ]
+    },
+    {
+      "name": "华新精科",
+      "code": "603370.SH",
+      "boards": 4,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电机",
+        "电机Ⅲ"
+      ]
+    },
+    {
+      "name": "浙大网新",
+      "code": "600797.SH",
+      "boards": 3,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ]
+    },
+    {
+      "name": "望变电气",
+      "code": "603191.SH",
+      "boards": 3,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电网设备",
+        "输变电设备"
+      ]
+    },
+    {
+      "name": "一鸣食品",
+      "code": "605179.SH",
+      "boards": 3,
+      "amount": null,
+      "concepts": [
+        "食品饮料",
+        "饮料制造",
+        "乳品"
+      ]
+    },
+    {
+      "name": "大连热电",
+      "code": "600719.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "公用事业",
+        "电力",
+        "热力"
+      ]
+    },
+    {
+      "name": "九安医疗",
+      "code": "002432.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "医药生物",
+        "医疗器械",
+        "医疗设备"
+      ]
+    },
+    {
+      "name": "杭钢股份",
+      "code": "600126.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "钢铁",
+        "普钢"
+      ]
+    },
+    {
+      "name": "航锦科技",
+      "code": "000818.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学原料",
+        "氯碱"
+      ]
+    },
+    {
+      "name": "华电辽能",
+      "code": "600396.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "公用事业",
+        "电力",
+        "火电"
+      ]
+    },
+    {
+      "name": "杭州热电",
+      "code": "605011.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "公用事业",
+        "电力",
+        "热力"
+      ]
+    },
+    {
+      "name": "顺控发展",
+      "code": "003039.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "环保",
+        "环境治理",
+        "水务及水治理"
+      ]
+    },
+    {
+      "name": "云鼎科技",
+      "code": "000409.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ]
+    },
+    {
+      "name": "劲旅环境",
+      "code": "001230.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "环保",
+        "环境治理",
+        "固废治理"
+      ]
+    },
+    {
+      "name": "康力源",
+      "code": "301287.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "轻工制造",
+        "家居用品",
+        "文娱用品"
+      ]
+    },
+    {
+      "name": "中恒电气",
+      "code": "002364.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "其他电源设备",
+        "其他电源设备Ⅲ"
+      ]
+    },
+    {
+      "name": "共创草坪",
+      "code": "605099.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "轻工制造",
+        "家居用品",
+        "其他家居用品"
+      ]
+    },
+    {
+      "name": "长城汽车",
+      "code": "601633.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车整车",
+        "乘用车"
+      ]
+    },
+    {
+      "name": "东瑞股份",
+      "code": "001201.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "农林牧渔",
+        "养殖业",
+        "生猪养殖"
+      ]
+    },
+    {
+      "name": "华光环能",
+      "code": "600475.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "公用事业",
+        "电力",
+        "热力"
+      ]
+    },
+    {
+      "name": "金开新能",
+      "code": "600821.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "公用事业",
+        "电力",
+        "新能源发电"
+      ]
+    },
+    {
+      "name": "豫能控股",
+      "code": "001896.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "公用事业",
+        "电力",
+        "火电"
+      ]
+    },
+    {
+      "name": "华东数控",
+      "code": "002248.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "通用设备",
+        "机床工具"
+      ]
+    },
+    {
+      "name": "华电能源",
+      "code": "600726.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "煤炭",
+        "煤炭开采加工",
+        "煤炭开采"
+      ]
+    },
+    {
+      "name": "福瑞达",
+      "code": "600223.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "美容护理",
+        "化妆品"
+      ]
+    },
+    {
+      "name": "卧龙新能",
+      "code": "600173.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "公用事业",
+        "电力",
+        "新能源发电"
+      ]
+    },
+    {
+      "name": "道恩股份",
+      "code": "002838.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "塑料制品",
+        "改性塑料"
+      ]
+    },
+    {
+      "name": "闽东电力",
+      "code": "000993.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "公用事业",
+        "电力",
+        "水电"
+      ]
+    },
+    {
+      "name": "宝明科技",
+      "code": "002992.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "光学光电子",
+        "LED"
+      ]
+    },
+    {
+      "name": "中旗新材",
+      "code": "001212.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "建筑材料",
+        "其他建材"
+      ]
+    },
+    {
+      "name": "天博智能",
+      "code": "603448.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车零部件",
+        "底盘与发动机系统"
+      ]
+    },
+    {
+      "name": "利仁科技",
+      "code": "001259.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "家用电器",
+        "小家电",
+        "小家电Ⅲ"
+      ]
+    },
+    {
+      "name": "首开股份",
+      "code": "600376.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "房地产",
+        "住宅开发"
+      ]
+    },
+    {
+      "name": "新特电气",
+      "code": "301120.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电网设备",
+        "输变电设备"
+      ]
+    },
+    {
+      "name": "深圳瑞捷",
+      "code": "300977.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "建筑装饰",
+        "工程咨询服务"
+      ]
+    },
+    {
+      "name": "五洲新春",
+      "code": "603667.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "通用设备",
+        "金属制品"
+      ]
+    },
+    {
+      "name": "东尼电子",
+      "code": "603595.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "消费电子",
+        "消费电子零部件及组装"
+      ]
+    },
+    {
+      "name": "顺钠股份",
+      "code": "000533.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电网设备",
+        "输变电设备"
+      ]
+    },
+    {
+      "name": "明新旭腾",
+      "code": "605068.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车零部件",
+        "车身附件及饰件"
+      ]
+    },
+    {
+      "name": "腾龙股份",
+      "code": "603158.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车零部件",
+        "底盘与发动机系统"
+      ]
+    },
+    {
+      "name": "二六三",
+      "code": "002467.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "通信",
+        "通信服务",
+        "通信应用增值服务"
+      ]
+    },
+    {
+      "name": "东方海洋",
+      "code": "002086.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "农林牧渔",
+        "农产品加工",
+        "其他农产品加工"
+      ]
+    },
+    {
+      "name": "海马汽车",
+      "code": "000572.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车整车",
+        "乘用车"
+      ]
+    },
+    {
+      "name": "精锻科技",
+      "code": "300258.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车零部件",
+        "底盘与发动机系统"
+      ]
+    },
+    {
+      "name": "兰石重装",
+      "code": "603169.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "专用设备",
+        "能源及重型设备"
+      ]
+    },
+    {
+      "name": "扬州金泉",
+      "code": "603307.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "纺织服饰",
+        "服装家纺",
+        "鞋帽及其他"
+      ]
+    },
+    {
+      "name": "传化智联",
+      "code": "002010.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "交通运输",
+        "物流",
+        "物流Ⅲ"
+      ]
+    },
+    {
+      "name": "国茂股份",
+      "code": "603915.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "通用设备",
+        "金属制品"
+      ]
+    },
+    {
+      "name": "祥源文旅",
+      "code": "600576.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "社会服务",
+        "旅游及酒店",
+        "自然景点"
+      ]
+    },
+    {
+      "name": "嘉立创",
+      "code": "001232.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "元件",
+        "印制电路板"
+      ]
+    }
   ]
 }
