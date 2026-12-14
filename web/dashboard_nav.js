@@ -2,12 +2,12 @@
   "use strict";
 
   var items = [
-    { key: "market", label: "行情模式", href: "./market_mode.html" },
+    { key: "market", label: "行情模式", href: "./market_mode.html?v=holdings-v2" },
     { key: "etf", label: "ETF轮动", href: "./index.html" },
     { key: "industry", label: "行业主线", href: "./industry_mainline_dashboard.html" },
     { key: "short", label: "短线观察", href: "./shortterm_dashboard.html" },
     { key: "short-factor", label: "短线因子", href: "./shortterm_factor_preview.html" },
-    { key: "review", label: "每日复盘", href: "./market_mode.html#daily-review" },
+    { key: "review", label: "每日复盘", href: "./market_mode.html?v=holdings-v2#daily-review" },
   ];
 
   function activeKey() {

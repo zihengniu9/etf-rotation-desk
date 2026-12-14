@@ -14,6 +14,14 @@ DAY = date(2026, 12, 14)
 
 
 class MarketWatchTests(unittest.TestCase):
+    def test_value_payload_never_exposes_amounts_to_cached_quantity_pages(self):
+        values = {"social": {"currency": "CNY"}, "huijin": {"currency": "CNY"},
+                  "gold": {"currency": "USD"}}
+        payload = watch.web_snapshot({**values, "vix": {"value": 20}})
+        self.assertEqual(payload, {"holding_values": values, "vix": {"value": 20}})
+        self.assertEqual(watch.web_snapshot({"gold": {"currency": "CNY"}, "social": {"shares": 5}}),
+                         {"holding_values": {}})
+
     def test_etfs_sum_negative_flows_before_selecting_and_never_double_count(self):
         def fund(code, net, tag):
             return {"基金代码": code, "基金简称": code, "基金类型": ["主题ETF-" + tag, "行业ETF-其他"],

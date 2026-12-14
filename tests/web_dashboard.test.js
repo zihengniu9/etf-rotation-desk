@@ -11,8 +11,8 @@ const dividendHtml = fs.readFileSync(path.join(__dirname, "../web/dividend_facto
 const growthSnapshot = JSON.parse(fs.readFileSync(path.join(__dirname, "../outputs/growth_factor_snapshot.json"), "utf8"));
 const dividendSnapshot = JSON.parse(fs.readFileSync(path.join(__dirname, "../outputs/dividend_factor_snapshot.json"), "utf8"));
 assert.ok(rootHtml.includes('url=./web/market_mode.html'));
-assert.ok(rootHtml.includes('window.location.replace("./web/market_mode.html")'));
-assert.ok(html.includes('href="./market_mode.html#daily-review"'));
+assert.ok(rootHtml.includes('window.location.replace("./web/market_mode.html?v=holdings-v2")'));
+assert.ok(html.includes('href="./market_mode.html?v=holdings-v2#daily-review"'));
 assert.ok(html.includes('class="pick-side"'));
 assert.ok(html.includes('id="pick-theme"'));
 assert.ok(html.includes('id="updated-at"'));

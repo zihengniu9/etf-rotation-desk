@@ -95,6 +95,6 @@ assert.ok(etfAlias.includes('window.location.replace("./index.html")'));
   location.pathname += "market_mode.html";
   location.hash = "#daily-review";
   rerender();
-  assert.match(nav.innerHTML, /href="\.\/market_mode\.html#daily-review" aria-current="page"/);
+  assert.match(nav.innerHTML, /href="\.\/market_mode\.html\?v=holdings-v2#daily-review" aria-current="page"/);
 }
 console.log("dashboard hub tests passed");

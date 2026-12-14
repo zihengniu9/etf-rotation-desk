@@ -23,7 +23,16 @@
   const stamp = (item, stale = false) => !item?.date ? warning("未接入") :
     esc(item.date) + (item.error ? warning(" · 更新失败，保留上次数据") : stale ? warning(" · 待更新") : "");
   const topics = ["货币政策", "外围形势", "国内政策", "宏观数据"];
-  let data = window.MARKET_WATCH || {}, news = window.NEWS_SIGNAL, asOf = "";
+  function readSnapshot(payload) {
+    const {holding_values, ...snapshot} = payload;
+    // A previous monetary snapshot is safe only when it identifies its currency.
+    for (const key of ["social", "huijin", "gold"]) {
+      const item = (holding_values || payload)[key];
+      snapshot[key] = item?.currency === (key === "gold" ? "USD" : "CNY") ? item : null;
+    }
+    return snapshot;
+  }
+  let data = readSnapshot(window.MARKET_WATCH || {}), news = window.NEWS_SIGNAL, asOf = "";
   let allFunds = false, tab = "alerts", filter = "", sort = "", query = "", limit = 8;
   let refreshFailed = false;
 
@@ -55,10 +64,6 @@
   }
 
   const timeWindows = new Map();
-  function moneySeries(key) {
-    const item = data[key];
-    return item?.currency === (key === "gold" ? "USD" : "CNY") ? item : null;
-  }
 
   function curve(item, title, source, unit, color) {
     const history = item?.history || [];
@@ -262,9 +267,9 @@
       link("https://www.cboe.com/tradable-products/vix/vix-historical-data","Cboe 收盘"),"点","#3469cc"));
     const filingSource = link("https://data.eastmoney.com/gdfx/holdingDetail.html","东方财富 · 季度");
     byId("watch-holdings").replaceChildren(
-      curve(moneySeries("social"), "社保基金持仓市值", filingSource, "亿元", "#c82835"),
-      curve(moneySeries("huijin"), "中央汇金持仓市值", filingSource, "亿元", "#137a80"),
-      curve(moneySeries("gold"), "SPDR 黄金持仓总值", link("https://datacenter.jin10.com/reportType/dc_etf_gold","金十 · 披露日"), "亿美元", "#a96d08")
+      curve(data.social, "社保基金持仓市值", filingSource, "亿元", "#c82835"),
+      curve(data.huijin, "中央汇金持仓市值", filingSource, "亿元", "#137a80"),
+      curve(data.gold, "SPDR 黄金持仓总值", link("https://datacenter.jin10.com/reportType/dc_etf_gold","金十 · 披露日"), "亿美元", "#a96d08")
     );
     byId("watch-holdings").insertAdjacentHTML("beforeend",note(
       "社保（含理事会）与汇金（投资、资管）按沪深上市公司十大流通股东披露的人民币市值汇总，含合并披露的 A/H 股。黄金按披露日美元总价值统计。价格和披露范围均会影响市值变化，不代表净买卖。"));
@@ -280,7 +285,7 @@
   function drawTabs() {
     const count = key => data[key]?.rows?.length;
     const position = key => {
-      if (!moneySeries(key)?.rows?.length) return "未接入";
+      if (!count(key)) return "未接入";
       const rows = data[key].rows;
       const up = rows.filter(r => r.change > 0).length, down = rows.filter(r => r.change < 0).length;
       return up || down ? `市值升 ${up} · 降 ${down}` : `持平 ${rows.filter(r=>r.change === 0).length} 笔`;
@@ -303,7 +308,7 @@
   }
 
   function drawDetail() {
-    const detail = byId("watch-detail"), snap = ["social","huijin"].includes(tab) ? moneySeries(tab) : data[tab];
+    const detail = byId("watch-detail"), snap = data[tab];
     let desc, tools = "";
     if (tab === "alerts") {
       desc = news?.status === "ok" && news.macro_alerts ?
@@ -434,7 +439,7 @@
       const next = await res.json();
       if (!next.generated_at || next.generated_at < (data.generated_at || "")) throw new Error("Older snapshot");
       if (!refreshFailed && next.generated_at === data.generated_at) return;
-      data = next;
+      data = readSnapshot(next);
       refreshFailed = false;
     } catch {
       refreshFailed = true;

@@ -275,6 +275,18 @@ def update(now, previous, overseas=False, holders_only=False):
     return snapshot
 
 
+def web_snapshot(snapshot):
+    # Cached pre-currency clients always interpret the old top-level keys as shares or tonnes.
+    payload = dict(snapshot)
+    values = {}
+    for key, currency in (("social", "CNY"), ("huijin", "CNY"), ("gold", "USD")):
+        item = payload.pop(key, None)
+        if item and item.get("currency") == currency:
+            values[key] = item
+    payload["holding_values"] = values
+    return payload
+
+
 def main():
     parser = argparse.ArgumentParser()
     modes = parser.add_mutually_exclusive_group()
@@ -282,8 +294,9 @@ def main():
     modes.add_argument("--holders-only", action="store_true")
     args = parser.parse_args()
     previous = json.loads(OUTPUT.read_text(encoding="utf-8-sig")) if OUTPUT.exists() else {}
+    previous.update(previous.pop("holding_values", {}))
     payload = update(datetime.now(RUN_TZ), previous, args.overseas, args.holders_only)
-    data = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    data = json.dumps(web_snapshot(payload), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     for path, text in ((OUTPUT, data), (OUTPUT.with_suffix(".js"), f"window.MARKET_WATCH = {data};")):
         tmp = path.with_suffix(path.suffix + ".tmp")
         tmp.write_text(text + "\n", encoding="utf-8")
