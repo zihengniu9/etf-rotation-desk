@@ -59,78 +59,94 @@ def valuations(day):
     return industry_valuations(rows, day)
 
 
-def positions(period, social):
-    day, label = period
-    key = day.strftime("%Y%m%d")
-    result = {}
-    for short, company in ({"社保": ""} if social else HOLDERS).items():
-        text = (f"沪深A股，{label}社保持股数量大于0" if social else
-                f"沪深A股，{label}十大流通股东含{company}，持股数量")
-        rows = query(text)
-        if not rows:
-            raise ValueError("Holder data missing")
-        for row in rows:
-            if not social and (str(row["报告期截止日"]) != key or row["流通股东名称"] != company):
-                raise ValueError("Unexpected holder or report date")
-            shares = number(row[f"社保持股数量[{key}]"] if social else row["持股数量"])
-            if not shares or shares < 0:
-                raise ValueError("Invalid shares")
-            result[(row["股票代码"].split(".")[0], short)] = (row["股票简称"], int(shares))
-    return result
+COUNCIL = "全国社会保障基金理事会"
+COUNCIL_NAMES = [COUNCIL, *(COUNCIL + "转持" + n + "户" for n in "一二三")]
 
 
-def huijin_disclosures(day):
-    names = ",".join(f'"{name}"' for name in HOLDERS.values())
-    params = {"reportName": "RPT_F10_EH_FREEHOLDERS", "columns": "ALL", "source": "WEB", "client": "WEB",
-              "sortColumns": "UPDATE_DATE,SECURITY_CODE,HOLDER_RANK", "sortTypes": "-1,1,1",
-              "pageSize": 500, "pageNumber": 1, "filter": f"(END_DATE='{day}')(HOLDER_NAME in ({names}))"}
-    result = get("https://datacenter-web.eastmoney.com/api/data/v1/get", params=params).json()["result"]
-    if len(result["data"]) != result["count"] or result["pages"] != 1:
-        raise ValueError("Incomplete Huijin report")
-    records = {}
-    for row in result["data"]:
-        if not row["SECUCODE"].endswith((".SH", ".SZ")) or not row["SECURITY_CODE"].startswith(("0", "3", "6")):
-            continue
-        key = row["SECURITY_CODE"], row["HOLDER_NAME"]
-        shares = number(row["HOLD_NUM"])
-        if (row["END_DATE"][:10] != day or not 1 <= row["HOLDER_RANK"] <= 10
-                or key in records or not shares or shares < 0):
-            raise ValueError("Unexpected Huijin disclosure")
-        records[key] = (row["SECURITY_NAME_ABBR"], int(shares))
-    if {key[1] for key in records} != set(HOLDERS.values()):
+def shareholder_rows(day, condition):
+    fields = ("SECUCODE,SECURITY_CODE,SECURITY_NAME_ABBR,HOLDER_NAME,HOLDER_RANK,"
+              "END_DATE,HOLDER_MARKET_CAP,HOLDER_NEWTYPE")
+    params = {"reportName": "RPT_F10_EH_FREEHOLDERS", "columns": fields, "source": "WEB", "client": "WEB",
+              "sortColumns": "SECURITY_CODE,HOLDER_RANK", "sortTypes": "1,1",
+              "pageSize": 500, "filter": f"(END_DATE='{day}')(HOLDER_RANK<=10){condition}"}
+    seen = set()
+    for page in range(1, 21):
+        params["pageNumber"] = page
+        result = get("https://datacenter-web.eastmoney.com/api/data/v1/get", params=params).json()["result"]
+        if page == 1:
+            count, pages = result["count"], result["pages"]
+        if not result["data"] or (count, pages) != (result["count"], result["pages"]):
+            raise ValueError("Inconsistent shareholder pages")
+        for row in result["data"]:
+            code = row["SECURITY_CODE"]
+            key = (code, row["HOLDER_NAME"])
+            if key in seen or row["END_DATE"][:10] != day or not 1 <= row["HOLDER_RANK"] <= 10:
+                raise ValueError("Unexpected shareholder disclosure")
+            seen.add(key)
+            if row["SECUCODE"].endswith((".SH", ".SZ")) and code.startswith(("0", "3", "6")):
+                yield row
+        if page == pages and len(seen) == count:
+            return
+        if page >= pages:
+            break
+    raise ValueError("Incomplete shareholder report")
+
+
+def disclosures(day, social):
+    # Eastmoney classifies the Council itself as 'other', separately from its portfolios.
+    names = COUNCIL_NAMES if social else HOLDERS.values()
+    quoted = ",".join(f'"{name}"' for name in names)
+    filters = [f"(HOLDER_NAME in ({quoted}))"]
+    if social:
+        filters.append('(HOLDER_NEWTYPE="社保")')
+    records, seen = {}, set()
+    labels = {name: short for short, name in HOLDERS.items()}
+    for condition in filters:
+        for row in shareholder_rows(day, condition):
+            holder, code = row["HOLDER_NAME"], row["SECURITY_CODE"]
+            if holder not in names and not (social and row["HOLDER_NEWTYPE"] == "社保"):
+                raise ValueError("Unexpected holder")
+            if (code, holder) in seen:
+                continue
+            seen.add((code, holder))
+            value = number(row["HOLDER_MARKET_CAP"])
+            if not value or value < 0:
+                raise ValueError("Missing market value")
+            key = code, "社保" if social else labels[holder]
+            total = records[key][1] if key in records else 0
+            records[key] = (row["SECURITY_NAME_ABBR"], round(total + value, 2))
+    entities = {holder for _, holder in seen}
+    if social:
+        if COUNCIL not in entities or not entities.difference(COUNCIL_NAMES):
+            raise ValueError("Incomplete social security disclosure")
+    elif entities != set(HOLDERS.values()):
         raise ValueError("Missing Huijin reporting entity")
     return records
 
 
 def institution(periods, social, old):
-    # Do not mix an issuer universe filtered today with historical filings in the same curve.
-    source = "问财" if social else "东方财富"
-    cache = {r[0]: r for r in old.get("history", []) if r[1] is not None and old.get("history_source", "问财") == source}
-    current_period = periods[-1][0].isoformat()
-    if old.get("date") == current_period and old.get("rows"):
+    if old.get("currency") != "CNY" or old.get("history_source") != "东方财富":
+        old = {}
+    cache = {r[0]: r for r in old.get("history", []) if r[1] is not None}
+    dates = [p[0].isoformat() for p in periods]
+    if old.get("date") == dates[-1] and old.get("rows"):
         result = {k: v for k, v in old.items() if k != "error"}
     else:
-        previous, current = [positions(period, social) for period in periods[-2:]]
+        previous, current = [disclosures(day, social) for day in dates[-2:]]
         result = holdings(previous, current, periods[-2:])
-        if social:
-            for period, records in zip(periods[-2:], (previous, current)):
-                day = period[0].isoformat()
-                cache[day] = [day, sum(v[1] for v in records.values()), len(records)]
-    history = []
-    for period in periods:
-        day = period[0].isoformat()
+        for day, records in zip(dates[-2:], (previous, current)):
+            cache[day] = [day, round(sum(v[1] for v in records.values()), 2), len({k[0] for k in records})]
+    for day in dates:
         if day in cache:
-            history.append(cache[day])
             continue
         try:
-            records = positions(period, True) if social else huijin_disclosures(day)
+            records = disclosures(day, social)
         except Exception as exc:
-            print(f"{period[1]} social={social}: {type(exc).__name__}", flush=True)
-            history.append([day, None, None])
+            print(f"{day} social={social}: {type(exc).__name__}", flush=True)
             continue
-        history.append([day, sum(v[1] for v in records.values()), len({k[0] for k in records})])
-    result["history"] = history
-    result["history_source"] = source
+        cache[day] = [day, round(sum(v[1] for v in records.values()), 2), len({k[0] for k in records})]
+    result["history"] = [cache.get(day, [day, None, None]) for day in dates]
+    result["history_source"] = "东方财富"
     return result
 
 
@@ -150,8 +166,8 @@ def repurchases(day):
     raise ValueError("Buyback pages incomplete")
 
 
-def series(points, cutoff):
-    start = cutoff - timedelta(days=750)
+def series(points, cutoff, days=750):
+    start = cutoff - timedelta(days=days)
     history = sorted((d, value) for d, value in points if start <= d <= cutoff and value and value > 0)
     if len(history) < 2 or len(set(d for d, _ in history)) != len(history):
         raise ValueError("Incomplete historical series")
@@ -168,23 +184,24 @@ def vix(day):
 
 def gold(day, previous=None):
     # Jin10 returns 20 disclosures at a time. Reuse verified rows after reaching the overlap.
-    prices = {date.fromisoformat(d): v for d, v in (previous or {}).get("history", [])}
-    oldest = day - timedelta(days=740)
+    prices = {date.fromisoformat(d): v for d, v in (previous or {}).get("history", [])
+              if previous.get("currency") == "USD"}
+    oldest = day - timedelta(days=1840)
     cursor = ""
-    for _ in range(32):
+    for _ in range(90):
         data = get("https://datacenter-api.jin10.com/reports/list_v2",
                    params={"category": "etf", "attr_id": "1", "max_date": cursor},
                    headers={"x-app-id": "rU6QIu7JHe2gOUeR", "x-version": "1.0.0",
                             "User-Agent": "Mozilla/5.0"}).json()["data"]
-        if data["keys"][1]["unit"] != "吨" or not data["values"]:
+        if data["keys"][3]["unit"] != "美元" or data["keys"][3]["name"] != "总价值" or not data["values"]:
             raise ValueError("Incomplete gold disclosures")
-        batch = {date.fromisoformat(r[0]): number(r[1]) for r in data["values"]}
+        batch = {date.fromisoformat(r[0]): number(r[3]) for r in data["values"]}
         if (cursor and min(batch).isoformat() > cursor) or any(not v or v < 0 for v in batch.values()):
             raise ValueError("Invalid gold history page")
         overlap = not prices.keys().isdisjoint(batch)
         prices.update(batch)
         if min(batch) <= oldest or (overlap and min(prices) <= oldest):
-            return series(prices.items(), day)
+            return {**series(prices.items(), day, days=1870), "currency": "USD"}
         cursor = (min(batch) - timedelta(days=1)).isoformat()
     raise ValueError("Gold history incomplete")
 
@@ -229,7 +246,7 @@ def update(now, previous, overseas=False, holders_only=False):
     jobs = {"vix": lambda: vix(today), "gold": lambda: gold(today, previous.get("gold")),
             "fed": lambda: fed_calendar(today), "lpr": lambda: lpr_calendar(today)}
     if holders_only:
-        jobs = {}
+        jobs = {"gold": jobs["gold"]}
     elif not overseas:
         jobs.update({"flows": lambda: flows(day), "valuation": lambda: valuations(day),
                      "buybacks": lambda: repurchases(today)})
@@ -237,7 +254,8 @@ def update(now, previous, overseas=False, holders_only=False):
         for key in ("social", "huijin"):
             old = previous.get(key, {})
             history = old.get("history", [])
-            if (not old.get("history_source") or old.get("date") != periods[-1][0].isoformat() or old.get("error")
+            if (old.get("currency") != "CNY" or old.get("history_source") != "东方财富"
+                    or old.get("date") != periods[-1][0].isoformat() or old.get("error")
                     or len(history) != len(periods) or any(row[1] is None for row in history)):
                 jobs[key] = lambda k=key: institution(periods, k == "social", previous.get(k, {}))
     snapshot = {**previous, "generated_at": now.isoformat(timespec="seconds")}
@@ -270,7 +288,7 @@ def main():
         tmp = path.with_suffix(path.suffix + ".tmp")
         tmp.write_text(text + "\n", encoding="utf-8")
         tmp.replace(path)
-    targets = {"social", "huijin"} if args.holders_only else set(payload) - {"generated_at"}
+    targets = {"social", "huijin", "gold"} if args.holders_only else set(payload) - {"generated_at"}
     if args.overseas:
         targets = {"vix", "gold", "fed", "lpr"}
     return int(any(payload[k].get("error") or any(r[1] is None for r in payload[k].get("history", []))

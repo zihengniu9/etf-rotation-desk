@@ -55,16 +55,20 @@
   }
 
   const timeWindows = new Map();
+  function moneySeries(key) {
+    const item = data[key];
+    return item?.currency === (key === "gold" ? "USD" : "CNY") ? item : null;
+  }
 
   function curve(item, title, source, unit, color) {
     const history = item?.history || [];
     const points = history.filter(row => Number.isFinite(row[1]));
-    const shares = unit === "亿股", digits = unit === "吨" ? 3 : 2;
-    const display = n => fmt(n / (shares ? 1e8 : 1), digits);
+    const quarterly = unit === "亿元", gold = unit === "亿美元";
+    const display = n => fmt(unit === "点" ? n : n / 1e8, 2);
     const box = document.createElement("section");
     box.className = "mw-curve";
     box.style.setProperty("--series",color);
-    const stale = !shares && (Date.parse(today())-Date.parse(item?.date))/86400000 > (unit==="吨" ? 7 : 4);
+    const stale = !quarterly && (Date.parse(today())-Date.parse(item?.date))/86400000 > (gold ? 7 : 4);
     const label = `<div class="mw-row"><h3>${title}</h3><small>${source}</small></div>`;
     if (points.length < 2 || !Number.isFinite(history.at(-1)?.[1])) {
       box.innerHTML = label + note(warning(item?.date ? "历史样本不足" : "未接入"));
@@ -73,35 +77,39 @@
     const end = history.length - 1;
     const times = history.map(r => Date.parse(r[0]));
     const x = i => 100 * (times[i] - times[0]) / (times[end] - times[0]);
-    const options = shares ? [[4,"近4季"],[8,"近8季"]] : [[3,"3个月"],[6,"半年"],[12,"1年"],[24,"2年"]];
+    const options = quarterly ? [[4,"1年"],[8,"2年"],[12,"3年"],[20,"5年"]] :
+      gold ? [[6,"半年"],[12,"1年"],[24,"2年"],[36,"3年"],[60,"5年"]] :
+      [[3,"3个月"],[6,"半年"],[12,"1年"],[24,"2年"]];
+    const defaultPeriod = quarterly ? 20 : gold ? 60 : 6;
     const values = points.map(row => row[1]);
     const low = Math.min(...values), high = Math.max(...values);
     const y = value => high === low ? 50 : 90 - (value-low) / (high-low) * 80;
     const latest = history.at(-1)[1], prev = history.at(-2)[1];
     const change = Number.isFinite(prev) ? latest - prev : null;
-    const delta = change == null ? "上期缺失" : change === 0 ? "较上期持平" :
+    const delta = change == null ? "上期缺失" : change === 0 ? "持平" :
       sign(change)+display(Math.abs(change))+" "+unit;
     const path = (data, px, py) => data.map((row,i) => row[1] == null ? "" :
       `${data[i-1]?.[1] == null ? "M" : "L"}${px(i)},${py(row[1])}`).join(" ");
     const missing = history.length - points.length;
     box.innerHTML = label + `
-      <div class="mw-price"><strong>${display(latest)} ${unit}</strong><b class="${tone(change)}">${delta}</b></div>
-      ${note(stamp(item, stale) + (shares ? " · 季度披露" : unit === "点" ? " · 较前收盘" : " · 较上次公布") +
+      <div class="mw-price"><strong>${display(latest)} <span>${unit}</span></strong><b class="${tone(change)}">${delta}</b></div>
+      ${note(stamp(item, stale) + (quarterly ? " · 较上季末" : unit === "点" ? " · 较前收盘" : " · 较上次公布") +
         (missing ? warning(` · 缺 ${missing} 季`) : ""))}
       <div class="mw-period" role="group" aria-label="${title}时间范围">
         ${options.map(([v,t])=>`<button type="button" data-period="${v}">${t}</button>`).join("")}
       </div>
       <div class="mw-graph">
-        <div class="mw-scale"><span></span><span></span></div>
+        <div class="mw-scale"><span></span><span></span><span></span></div>
         <div class="mw-plot" role="slider" aria-label="${title}历史" tabindex="0" aria-valuemin="1">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 10 H100 M0 50 H100 M0 90 H100" stroke="var(--line)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+            <path class="mw-area" fill="currentColor" opacity=".06"/>
             <path class="mw-line" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
           </svg><div class="mw-dots"></div><span class="mw-marker"></span>
         </div>
         <div class="mw-axis"></div>
       </div>
-      <div class="mw-reading"></div>
+      <div class="mw-reading"><time></time><strong></strong><span></span></div>
       <div class="mw-timeline">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="${path(history,x,y)}" stroke="currentColor" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"/>
@@ -110,7 +118,7 @@
         <span class="mw-grip" role="slider" tabindex="0" aria-label="${title}起始日期"></span>
         <span class="mw-grip" role="slider" tabindex="0" aria-label="${title}结束日期"></span>
       </div>
-      <div class="mw-extent"><span>${history[0][0]}</span><span>${history[end][0]}</span></div>`;
+      <div class="mw-extent"><span></span><b></b></div>`;
     const find = selector => box.querySelector(selector);
     const plot = find(".mw-plot"), marker = find(".mw-marker"), timeline = find(".mw-timeline");
     const grips = timeline.querySelectorAll(".mw-grip");
@@ -120,12 +128,16 @@
     function selectPoint(i) {
       active = i;
       const [day, value, count] = history[i];
-      const text = day+" · "+(value == null ? "该期缺数" : display(value)+" "+unit+(shares ? " · "+fmt(count)+" 家" : ""));
-      find(".mw-reading").textContent = text;
+      const amount = value == null ? "该期缺数" : display(value)+" "+unit;
+      const coverage = quarterly && count != null ? fmt(count)+" 家" : "";
+      find(".mw-reading time").textContent = day;
+      find(".mw-reading strong").textContent = amount;
+      find(".mw-reading span").textContent = coverage;
       marker.style.left = px(i)+"%";
-      marker.style.setProperty("--dot-y",value == null ? "-50%" : py(value)+"%");
+      marker.classList.toggle("is-missing",value == null);
+      if (value != null) marker.style.setProperty("--dot-y",py(value)+"%");
       plot.setAttribute("aria-valuenow",i+1);
-      plot.setAttribute("aria-valuetext",text);
+      plot.setAttribute("aria-valuetext",[day,amount,coverage].filter(Boolean).join(" · "));
     }
     function draw() {
       const rows = history.slice(first,last+1);
@@ -135,20 +147,28 @@
       px = i => 100*(times[i]-times[first])/span;
       py = v => hi === lo ? 50 : 90 - 80*(v-lo)/(hi-lo);
       find(".mw-scale span").textContent = local.length ? display(hi) : "—";
+      find(".mw-scale span:nth-child(2)").textContent = local.length && hi!==lo ? display((hi+lo)/2) : "";
       find(".mw-scale span:last-child").textContent = local.length && hi!==lo ? display(lo) : "";
-      find(".mw-line").setAttribute("d",path(rows,i=>px(i+first),py));
-      find(".mw-dots").innerHTML = shares || rows.length < 24 ? rows.map(([day,v],i) =>
+      const line = path(rows,i=>px(i+first),py);
+      find(".mw-line").setAttribute("d",line);
+      find(".mw-area").setAttribute("d",local.length === rows.length ? line+" L100,100 L0,100 Z" : "");
+      find(".mw-dots").innerHTML = quarterly || rows.length < 24 ? rows.map(([day,v],i) =>
         v == null ? "" : `<i style="left:${px(i+first)}%;top:${py(v)}%"></i>`).join("") : "";
-      const tick = day => shares ? day.slice(2,4)+" Q"+Math.ceil(Number(day.slice(5,7))/3) :
-        span > 300*86400000 ? day.slice(0,7) : day.slice(5);
-      const ticks = Math.min(rows.length, 4);
+      const tick = day => quarterly ? day.slice(2,4)+"Q"+Math.ceil(Number(day.slice(5,7))/3) :
+        span > 300*86400000 ? day.slice(2,7).replace("-","/") : day.slice(5);
+      const ticks = Math.min(rows.length, plot.clientWidth < 240 ? 3 : 4);
       find(".mw-axis").innerHTML = Array.from({length:ticks},(_,i)=>{
-        const day = shares ? rows[Math.round(i*(rows.length-1)/(ticks-1))][0] :
+        const day = quarterly ? rows[Math.round(i*(rows.length-1)/(ticks-1))][0] :
           new Date(times[first]+span*i/(ticks-1)).toISOString().slice(0,10);
         return `<span>${tick(day)}</span>`;
       }).join("");
       find(".mw-window").style.left=x(first)+"%";
       find(".mw-window").style.right=(100-x(last))+"%";
+      find(".mw-extent span").textContent = rows[0][0]+" 至 "+rows.at(-1)[0];
+      const changePct = rows[0][1] && rows.at(-1)[1] != null ? (rows.at(-1)[1]/rows[0][1]-1)*100 : null;
+      const stat = find(".mw-extent b");
+      stat.className = tone(changePct);
+      stat.textContent = changePct == null ? "区间缺数" : "区间 "+sign(changePct)+fmt(Math.abs(changePct),2)+"%";
       [first,last].forEach((idx,i)=>{
         grips[i].style.left=x(idx)+"%";
         grips[i].setAttribute("aria-valuemin",i ? first+2 : 1);
@@ -167,7 +187,7 @@
       last=end;
       const from = new Date(times[end]);
       from.setUTCMonth(from.getUTCMonth()-value);
-      first=shares ? Math.max(0,end-value+1) : Math.min(end-1,times.findIndex(t=>t>=from.getTime()));
+      first=quarterly ? Math.max(0,end-value+1) : Math.min(end-1,times.findIndex(t=>t>=from.getTime()));
       draw();
     }
     function nearest(event,el,start,finish) {
@@ -193,8 +213,7 @@
     function move(which,idx) {
       if(which===0) first=Math.max(0,Math.min(last-1,idx));
       else last=Math.min(end,Math.max(first+1,idx));
-      if(first===0 && last===end && shares) period=8;
-      else period=0;
+      period=first===0 && last===end && quarterly ? defaultPeriod : 0;
       draw();
     }
     grips.forEach((grip,i)=>grip.addEventListener("keydown",e=>{
@@ -225,12 +244,12 @@
     const saved=timeWindows.get(title);
     if(saved && !saved.period && saved.date===item.date && saved.last<=end) {
       first=saved.first; last=saved.last; draw();
-    } else preset(saved?.period || (shares ? 8 : 6));
+    } else preset(saved?.period || defaultPeriod);
     return box;
   }
 
   function drawGlobal() {
-    const { vix, gold, fed, lpr } = data;
+    const { vix, fed, lpr } = data;
     const usDay = new Intl.DateTimeFormat("sv-SE", {timeZone:"America/New_York"}).format(new Date());
     const next = fed?.meetings?.find(day => day >= usDay);
     const meeting = (day, item) => day ? esc(day) + (item.error ? warning(" · 待核对") : "") : warning("待更新");
@@ -241,14 +260,14 @@
       </div>`;
     byId("watch-global").prepend(curve(vix, "美股恐慌指数 VIX",
       link("https://www.cboe.com/tradable-products/vix/vix-historical-data","Cboe 收盘"),"点","#3469cc"));
+    const filingSource = link("https://data.eastmoney.com/gdfx/holdingDetail.html","东方财富 · 季度");
     byId("watch-holdings").replaceChildren(
-      curve(data.social, "社保基金持仓", "问财 · 沪深 A 股", "亿股", "#c82835"),
-      curve(data.huijin, "中央汇金持仓", data.huijin?.history_source === "东方财富" ?
-        link("https://data.eastmoney.com/gdfx/HoldingAnalyse.html","东方财富 · 十大流通股东") : "问财 · 十大流通股东", "亿股", "#217c83"),
-      curve(gold, "SPDR 黄金持仓", link("https://datacenter.jin10.com/reportType/dc_etf_gold","金十 · 黄金 ETF"), "吨", "#ac751c")
+      curve(moneySeries("social"), "社保基金持仓市值", filingSource, "亿元", "#c82835"),
+      curve(moneySeries("huijin"), "中央汇金持仓市值", filingSource, "亿元", "#137a80"),
+      curve(moneySeries("gold"), "SPDR 黄金持仓总值", link("https://datacenter.jin10.com/reportType/dc_etf_gold","金十 · 披露日"), "亿美元", "#a96d08")
     );
     byId("watch-holdings").insertAdjacentHTML("beforeend",note(
-      "社保与汇金按报告期汇总披露股数，覆盖公司可能变化，不代表净买卖。汇金含汇金投资和汇金资管。黄金按实际披露日期统计。"));
+      "社保（含理事会）与汇金（投资、资管）按沪深上市公司十大流通股东披露的人民币市值汇总，含合并披露的 A/H 股。黄金按披露日美元总价值统计。价格和披露范围均会影响市值变化，不代表净买卖。"));
   }
 
   function alerts() {
@@ -261,10 +280,10 @@
   function drawTabs() {
     const count = key => data[key]?.rows?.length;
     const position = key => {
-      if (!count(key)) return "未接入";
+      if (!moneySeries(key)?.rows?.length) return "未接入";
       const rows = data[key].rows;
       const up = rows.filter(r => r.change > 0).length, down = rows.filter(r => r.change < 0).length;
-      return up || down ? `增 ${up} · 减 ${down}` : `持平 ${rows.filter(r=>r.change === 0).length} 笔`;
+      return up || down ? `市值升 ${up} · 降 ${down}` : `持平 ${rows.filter(r=>r.change === 0).length} 笔`;
     };
     const recent = news?.status === "ok" && news.macro_alerts;
     const expired = Date.now() - Date.parse(news?.generated_at) > 86400000;
@@ -284,7 +303,7 @@
   }
 
   function drawDetail() {
-    const detail = byId("watch-detail"), snap = data[tab];
+    const detail = byId("watch-detail"), snap = ["social","huijin"].includes(tab) ? moneySeries(tab) : data[tab];
     let desc, tools = "";
     if (tab === "alerts") {
       desc = news?.status === "ok" && news.macro_alerts ?
@@ -304,8 +323,8 @@
         desc += ` · ${link("https://data.eastmoney.com/gphg/hglist.html","东方财富")} · 近 30 天公告 ${snap.scanned} 个方案，${snap.rows.length} 个已有实付。金额为方案累计，非区间新增。`;
         tools = select("sort","回购排序",[["amount","实付金额优先"],["date","最近公告优先"]],sort);
       } else {
-        desc += ` 对比 ${esc(snap.previous)} · 问财沪深 A 股 · ${tab === "social" ? "社保持股" : "汇金投资及汇金资管十大流通股东记录"} ${snap.rows.length} 笔。仅比较两期均披露的股数，上期另有 ${snap.missing} 笔本期未见，不推断清仓。`;
-        tools = select("filter","持股变动",[["","全部持仓"],["up","增持"],["down","减持"],["flat","持平"],["new","上期未见"]],filter);
+        desc += ` 对比 ${esc(snap.previous)} · 东方财富 · 十大流通股东 · ${snap.rows.length} 笔（人民币）。市值变化仅比较两期均披露的持仓，上期另有 ${snap.missing} 笔本期未见，不推断清仓。`;
+        tools = select("filter","市值变动",[["","全部持仓"],["up","市值增加"],["down","市值减少"],["flat","持平"],["new","上期未见"]],filter);
       }
       const hint = valuation ? "搜索行业" : "公司或代码";
       tools = `<input id="mw-query" type="search" aria-label="${hint}" placeholder="${hint}" value="${esc(query)}">` + tools;
@@ -341,11 +360,12 @@
         cells = r => [`${esc(r.name)}<small>${esc(r.code)}</small>`,esc(r.date.slice(5)),esc(r.stage),units(r.amount)];
       } else {
         if (filter) rows = rows.filter(r => (r.change == null ? "new" : r.change > 0 ? "up" : r.change < 0 ? "down" : "flat") === filter);
-        headings = ["公司","机构","持股数","较上期"];
-        cells = r => [`${esc(r.name)}<small>${esc(r.code)}</small>`,esc(r.holder),units(r.shares),
+        headings = ["公司","机构","持仓市值","较上季末"];
+        cells = r => [`${esc(r.name)}<small>${esc(r.code)}</small>`,esc(r.holder),
+            `${units(r.amount)}<small class="mw-inline-holder">${esc(r.holder)}</small>`,
             r.change == null ? "上期未见" : `<b class="${tone(r.change)}">${r.change > 0 ? "+" : ""}${r.change ? units(r.change) : "持平"}</b>`];
       }
-      content = `<table><thead><tr>${headings.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead>
+      content = `<table class="${tab === "social" || tab === "huijin" ? "mw-positions" : ""}"><thead><tr>${headings.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead>
         <tbody>${rows.slice(0,limit).map(r=>`<tr>${cells(r).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     }
     result.innerHTML = rows.length ? content : note(tab === "alerts" ? "暂无符合条件的近期快讯" : "暂无匹配记录");

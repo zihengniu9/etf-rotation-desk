@@ -43,6 +43,9 @@ class MarketWatchTests(unittest.TestCase):
         new = {("1", "A"): ("甲", 50), ("2", "B"): ("乙", 100)}
         result = holdings(old, new, periods)
         self.assertEqual([r["change"] for r in result["rows"]], [-50, None])
+        self.assertEqual(result["currency"], "CNY")
+        self.assertEqual(result["rows"][0]["amount"], 50)
+        self.assertNotIn("shares", result["rows"][0])
         self.assertEqual(result["missing"], 1)
 
     def test_buybacks_exclude_unpaid_and_future_and_deduplicate_plan(self):
@@ -54,37 +57,61 @@ class MarketWatchTests(unittest.TestCase):
                            dict(row, REPURCODE="d", UPDATEDATE="2026-11-14")], DAY)
         self.assertEqual([r["amount"] for r in result["rows"]], [60])
 
-    def test_curves_use_eight_reports_and_repair_gaps_without_changing_source(self):
+    def test_curves_use_twenty_reports_and_repair_gaps_without_mixing_shares(self):
         periods = report_periods(DAY)
-        self.assertEqual(len(periods), 8)
+        self.assertEqual(len(periods), 20)
+        self.assertEqual(periods[0][0], date(2021, 12, 31))
+        self.assertEqual(len(report_periods(date(2026, 1, 1))), 20)
         last = periods[-1][0].isoformat()
-        old = {"date": last, "rows": [{"code": "1"}], "history_source": "问财",
+        old = {"date": last, "rows": [{"code": "1","shares": 999}], "history_source": "东方财富",
                "history": [[last, 999, 1]]}
         records = {("1", "A"): ("甲", 100), ("1", "B"): ("甲", 50)}
-        with patch.object(watch, "huijin_disclosures", side_effect=[TimeoutError()] + [records]*7):
+        with patch.object(watch, "disclosures", side_effect=[records, records, TimeoutError()] + [records]*17):
             partial = watch.institution(periods, False, old)
+        self.assertEqual(partial["currency"], "CNY")
+        self.assertEqual(partial["rows"][0]["amount"], 100)
         self.assertEqual(partial["history"][0][1:], [None, None])
         self.assertEqual(partial["history"][-1], [last, 150, 1])
-        with patch.object(watch, "huijin_disclosures", return_value=records) as fetch:
+        with patch.object(watch, "disclosures", return_value=records) as fetch:
             complete = watch.institution(periods, False, partial)
-        fetch.assert_called_once_with(periods[0][0].isoformat())
+        fetch.assert_called_once_with(periods[0][0].isoformat(), False)
         self.assertEqual(complete["history_source"], "东方财富")
         self.assertEqual(complete["history"][0][1:], [150, 1])
 
     def test_huijin_requires_both_entities_and_complete_disclosures(self):
         records = [{"SECUCODE": "601988.SH", "SECURITY_CODE": "601988", "END_DATE": "2025-03-31",
-                    "HOLDER_NAME": name, "HOLD_NUM": 50, "HOLDER_RANK": 1, "SECURITY_NAME_ABBR": "甲"}
+                    "HOLDER_NAME": name, "HOLD_NUM": 50, "HOLDER_MARKET_CAP": 310.10,
+                    "HOLDER_RANK": 1, "SECURITY_NAME_ABBR": "甲"}
                    for name in watch.HOLDERS.values()]
         with patch.object(watch, "get") as get:
             result = {"count": 2, "pages": 1, "data": records}
             get.return_value.json.return_value = {"result": result}
-            self.assertEqual(len(watch.huijin_disclosures("2025-03-31")), 2)
+            result_rows = watch.disclosures("2025-03-31", False)
+            self.assertEqual(len(result_rows), 2)
+            self.assertEqual(result_rows[("601988", "汇金投资")][1], 310.10)
+            self.assertIn("(HOLDER_RANK<=10)", get.call_args.kwargs["params"]["filter"])
             records.pop()
             with self.assertRaises(ValueError):
-                watch.huijin_disclosures("2025-03-31")
+                watch.disclosures("2025-03-31", False)
             result["count"] = 1
             with self.assertRaises(ValueError):
-                watch.huijin_disclosures("2025-03-31")
+                watch.disclosures("2025-03-31", False)
+
+    def test_social_combines_council_and_portfolios_across_pages(self):
+        row = {"SECUCODE": "601988.SH", "SECURITY_CODE": "601988", "END_DATE": "2025-03-31",
+               "HOLDER_NAME": watch.COUNCIL, "HOLDER_MARKET_CAP": 123.45, "HOLDER_RANK": 1,
+               "SECURITY_NAME_ABBR": "甲", "HOLDER_NEWTYPE": "其他"}
+        def page(record, n):
+            return {"result": {"count": n, "pages": n, "data": [record]}}
+        a = dict(row, HOLDER_NEWTYPE="社保", HOLDER_NAME="甲组合", HOLDER_RANK=3)
+        b = dict(a, HOLDER_NAME="乙组合", HOLDER_RANK=4)
+        with patch.object(watch, "get") as get:
+            get.return_value.json.side_effect = [page(row, 1), page(a, 2), page(b, 2)]
+            self.assertEqual(watch.disclosures("2025-03-31", True), {("601988", "社保"): ("甲", 370.35)})
+            for invalid in [dict(b, HOLDER_MARKET_CAP=None), dict(b, HOLDER_RANK=13), a]:
+                get.return_value.json.side_effect = [page(row, 1), page(a, 2), page(invalid, 2)]
+                with self.assertRaises(ValueError):
+                    watch.disclosures("2025-03-31", True)
 
     def test_alerts_do_not_include_future_or_old_headlines(self):
         now = datetime(2026, 12, 14, 18, tzinfo=watch.RUN_TZ)
@@ -113,11 +140,14 @@ class MarketWatchTests(unittest.TestCase):
     def test_gold_backfill_stops_at_cached_overlap(self):
         def page(*days):
             response = unittest.mock.Mock()
-            rows = [[(DAY - timedelta(days=i)).isoformat(), 1000 + i] for i in days]
-            response.json.return_value = {"data":{"keys":[{}, {"unit":"吨"}], "values":rows}}
+            rows = [[(DAY - timedelta(days=i)).isoformat(), 1000 + i, 0, 1e11 + i] for i in days]
+            response.json.return_value = {"data":{"keys":[{}, {"unit":"吨"}, {}, {"name":"总价值","unit":"美元"}], "values":rows}}
             return response
-        with patch.object(watch, "get", side_effect=[page(0, 1), page(2, 740)]) as fetch:
-            result = watch.gold(DAY)
+        legacy = {"history":[[DAY.isoformat(), 990], ["2021-11-01", 980]]}
+        with patch.object(watch, "get", side_effect=[page(0, 1), page(2, 1840)]) as fetch:
+            result = watch.gold(DAY, legacy)
+            self.assertEqual(result["currency"], "USD")
+            self.assertEqual(result["value"], 1e11)
             self.assertEqual(fetch.call_args.kwargs["params"]["max_date"], "2026-12-12")
             self.assertEqual(len(result["history"]), 4)
         with patch.object(watch, "get", return_value=page(0, 1)) as fetch:

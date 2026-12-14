@@ -79,28 +79,28 @@ def industry_valuations(rows, day):
 def report_periods(today: date):
     # Wait for the regular filing deadline, not just the quarter end.
     periods = []
-    for year in range(today.year - 3, today.year + 1):
+    for year in range(today.year - 6, today.year + 1):
         for month, end, label, due in (
             (3, 31, "一季报", date(year, 4, 30)), (6, 30, "中报", date(year, 8, 31)),
             (9, 30, "三季报", date(year, 10, 31)), (12, 31, "年报", date(year + 1, 4, 30)),
         ):
             if today > due:
                 periods.append((date(year, month, end), f"{year}年{label}"))
-    return periods[-8:]
+    return periods[-20:]
 
 
 def holdings(previous, current, periods):
     if not previous or not current:
         raise ValueError("Missing quarterly holdings")
     rows = []
-    for key, (name, shares) in current.items():
+    for key, (name, amount) in current.items():
         before = previous.get(key)
-        delta = shares - before[1] if before else None
-        rows.append({"code": key[0], "holder": key[1], "name": name, "shares": shares, "change": delta})
-    rows.sort(key=lambda r: (r["change"] is None, -abs(r["change"] or 0), -r["shares"]))
+        delta = round(amount - before[1], 2) if before else None
+        rows.append({"code": key[0], "holder": key[1], "name": name, "amount": amount, "change": delta})
+    rows.sort(key=lambda r: (r["change"] is None, -abs(r["change"] or 0), -r["amount"]))
     if all(row["change"] is None for row in rows):
         raise ValueError("No comparable holdings")
-    return {"date": periods[1][0].isoformat(), "previous": periods[0][0].isoformat(),
+    return {"date": periods[1][0].isoformat(), "previous": periods[0][0].isoformat(), "currency": "CNY",
             "missing": len(previous.keys() - current.keys()), "rows": rows}
 
 
