@@ -40,21 +40,21 @@ vm.runInContext(between("      var MODE_META = {", "      var state = {"), conte
 vm.runInContext(between("      function themeKey(", "      function buildShortView("), context);
 vm.runInContext(between("      function buildShortView(", "      function formatGeneratedAt("), context);
 vm.runInContext(between("      function analyze(", "      function renderList("), context);
-vm.runInContext(between("      function valueOrNull(", "      function renderStyleFactors("), context);
+vm.runInContext(between("      function valueOrNull(", "      function renderSwitchGrid("), context);
 vm.runInContext(between("      function renderSwitchGrid(", "      function renderDailyReview("), context);
 
-// 主模式：门控通过后按固定优先级 共振 > 短线 > 趋势 > ETF，不比较不同公式的分数。
+// 短线和 ETF 独立判断，旧引擎的高分不能重新启用已移除的模式。
 const shortReady = {score: 76, available: true, allowResearch: true, limitDown: 0, leaderTheme: "医药"};
 const base = {short: shortReady, industry: {name: "半导体", share: 1, breadth: 1, ratio: 1}, etf: {mode: "attack", pickTheme: "黄金", hotTheme: "通信", pickScore: 0.99}};
 context.window.TrendEngine = {analyze: () => ({score: 100, historyAvailable: true, status: "ready", blockers: []})};
-assert.equal(context.analyze(base).mode, "short", "Short-term outranks trend and ETF even when their scores are higher");
-assert.equal(context.analyze({...base, short: {...shortReady, score: 60}}).mode, "trend", "Trend outranks ETF regardless of score");
-assert.equal(context.analyze({...base, short: {...shortReady, score: 60}}).secondary, "etf");
+assert.equal(context.analyze(base).mode, "short", "Short-term outranks ETF even when their scores are higher");
+assert.equal(context.analyze({...base, short: {...shortReady, score: 60}}).mode, "etf", "Retired factors cannot override ETF");
+assert.equal(context.analyze({...base, short: {...shortReady, score: 60}}).secondary, "defense");
 const aligned = {...base, short: {...shortReady, leaderTheme: "半导体"}, etf: {...base.etf, hotTheme: "半导体"}};
-assert.equal(context.analyze(aligned).mode, "resonance");
+assert.equal(context.analyze(aligned).mode, "short");
 context.window.TrendEngine = {analyze: () => ({score: 100, historyAvailable: true, status: "blocked", blockers: ["breadth"]})};
 assert.equal(context.analyze({...base, short: {...shortReady, score: 60}}).mode, "etf");
-assert.deepEqual(Array.from(context.analyze(base).priority), ["resonance", "short", "trend", "etf", "defense"]);
+assert.deepEqual(Array.from(context.analyze(base).priority), ["short", "etf", "defense"]);
 delete context.window.TrendEngine;
 
 // 收盘复盘缺字段时保留 null，不能显示成真实的 0。
@@ -75,38 +75,30 @@ assert.equal(missingSignal.available, false);
 assert.equal(missingSignal.score, null);
 assert.equal(missingSignal.limitUp, null, "Missing auction metrics must not be displayed as observed zeroes");
 
-// 风格因子：全部受约束时不强行选出“研究优先”。
-const stale = {data_as_of: "2026-09-29", candidates: [{final_score: 90, score: 90, total: 90, trend_score: 90, name: "x"}]};
-const view = context.styleFactorState({asOf: "2026-09-30", growth: stale, dividend: stale, shortFactor: stale, trendLatest: stale, short: {}});
-assert.equal(view.preferred, null);
-const fresh = {...stale, data_as_of: "2026-09-30"};
-assert.equal(context.styleFactorState({asOf: "2026-09-30", growth: fresh, dividend: stale, shortFactor: stale, trendLatest: stale, short: {}}).preferred.key, "growth");
-
-// 切换区覆盖全部五种模式，并标出当前模式。
+assert.deepEqual(Object.keys(context.MODE_META).sort(),["defense","etf","short"]);
 const target = {innerHTML: ""};
 context.$ = () => target;
-context.state = {analysis: {mode: "trend", currentAllowed: true, eligible: {trend: true}, priority: ["resonance", "short", "trend", "etf", "defense"]}};
+context.state = {analysis: {mode:"short",currentAllowed:true,eligible:{short:true},priority:["short","etf","defense"]}};
 context.renderSwitchGrid();
 for (const key of Object.keys(context.MODE_META)) {
   assert.ok(target.innerHTML.includes(context.MODE_META[key].name), `switch grid missing ${key}`);
 }
 assert.equal((target.innerHTML.match(/class="switch-card current"/g) || []).length, 1);
-assert.ok(/switch-card current"><div class="switch-card-head"><h3>趋势交易/.test(target.innerHTML));
+assert.ok(/switch-card current"><div class="switch-card-head"><h3>短线核心/.test(target.innerHTML));
 
 // Defense displays passed attack gates, not a derived confidence score.
-vm.runInContext(between("      function renderModeList(", "      function renderTrendFactorBreakdown("), context);
+vm.runInContext(between("      function renderModeList(", "      function renderModeDetail("), context);
 target.querySelectorAll = () => [];
-context.state = {selectedMode: "defense", analysis: {mode: "defense", currentAllowed: true, eligible: {}, scores: {resonance: 18, short: 53, trend: 20, etf: 30, defense: 47}}};
+context.state = {selectedMode: "defense", analysis: {mode: "defense", currentAllowed: true, eligible: {}, scores: {short: 53, etf: 30, defense: 47}}};
 context.renderModeList();
 const defenseRow = target.innerHTML.match(/<button[^>]*data-mode="defense"[\s\S]*?<\/button>/)[0];
 assert.ok(defenseRow.includes("进攻门控通过"));
-assert.ok(defenseRow.includes('class="mode-value">0/4'));
+assert.ok(defenseRow.includes('class="mode-value">0/2'));
 assert.ok(!defenseRow.includes('class="mode-value">47'));
 
 // 页面结构与样式约束。
 assert.ok(html.includes('src="./trading_calendar.js'), "Market page must load the trading calendar");
 assert.ok(!/function nextWeekday\(/.test(html), "Weekday-only next-session logic must not return");
-assert.ok(/\.style-card \{[^}]*color:var\(--text\)/.test(html), "Style cards are links and need an explicit text colour");
 const inlineCss = html.slice(html.indexOf("<style>"), html.indexOf("</style>"));
 for (const css of [inlineCss, hubCss]) {
   const tooSmall = css.match(/font-size:\s*(?:[0-9]|1[01])(?:\.\d+)?px/g) || [];

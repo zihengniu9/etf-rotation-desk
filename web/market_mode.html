@@ -106,52 +106,9 @@
     .detail-point:last-child { border-bottom:0; }
     .detail-point span { color:var(--text-3); }
     .detail-point strong { max-width:68%; text-align:right; line-height:1.5; }
-    .trend-factor-set { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
-    .trend-factor-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
-    .trend-factor-head strong { font-size:12.5px; }
-    .trend-factor-head span { max-width:62%; color:var(--text-3); font-size:12px; line-height:1.5; text-align:right; }
-    .trend-factor-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; margin-top:12px; }
-    .trend-factor-item { min-width:0; }
-    .trend-factor-line { display:flex; align-items:baseline; justify-content:space-between; gap:8px; color:var(--text-2); font-size:12px; }
-    .trend-factor-line small { color:var(--text-3); }
-    .trend-factor-line strong { color:var(--text); font-size:12px; font-variant-numeric:tabular-nums; }
-    .trend-factor-track { height:5px; margin-top:5px; overflow:hidden; border-radius:999px; background:#e9eef5; }
-    .trend-factor-track i { display:block; width:var(--factor-value,0%); height:100%; border-radius:inherit; background:#2563eb; }
-    .trend-factor-note { margin-top:10px !important; color:var(--text-3) !important; font-size:12px !important; }
-
-    .style-panel { padding:18px; }
-    .style-overview { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:17px; border:1px solid rgb(37 99 235 / .14); border-radius:16px; background:linear-gradient(145deg,#f8faff,#fff); }
-    .style-overview-kicker { color:var(--blue); font-size:12px; font-weight:850; letter-spacing:.08em; }
-    .style-overview strong { display:block; margin-top:7px; font-size:22px; letter-spacing:-.035em; }
-    .style-overview p { max-width:720px; margin:7px 0 0; color:var(--text-2); font-size:12px; line-height:1.65; }
-    .style-overview-meta { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:7px; }
-    .style-overview-meta span { display:inline-flex; align-items:center; min-height:28px; padding:0 9px; border-radius:999px; color:var(--text-2); background:#fff; border:1px solid var(--line); font-size:12px; white-space:nowrap; }
-    .style-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:12px; }
-    .style-card { display:flex; min-height:220px; flex-direction:column; padding:15px; border:1px solid var(--line); border-radius:15px; color:var(--text); background:#fff; text-decoration:none; transition:background .18s ease,border-color .18s ease,transform .12s ease,box-shadow .18s ease; }
-    .style-card:hover,.style-card:focus-visible { border-color:rgb(37 99 235 / .28); background:#fbfcff; box-shadow:0 8px 20px rgb(49 72 99 / .07); outline:none; }
-    .style-card:active { transform:scale(.99); }
-    .style-card.preferred { border-color:rgb(217 45 32 / .28); background:linear-gradient(160deg,#fff8f7,#fff); }
-    .style-card.restricted { border-color:rgb(181 71 8 / .22); background:linear-gradient(160deg,#fffaf4,#fff); }
-    .style-card-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-    .style-card-name { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:850; }
-    .style-card-name i { width:8px; height:8px; border-radius:50%; background:var(--style-color,var(--blue)); }
-    .style-card-state { display:inline-flex; align-items:center; min-height:23px; padding:0 7px; border-radius:999px; color:var(--style-color,var(--blue)); background:var(--style-soft,#eff4ff); font-size:12px; font-weight:850; white-space:nowrap; }
-    .style-card-score { display:flex; align-items:baseline; gap:6px; margin-top:17px; }
-    .style-card-score strong { font-size:28px; letter-spacing:-.05em; }
-    .style-card-score span { color:var(--text-3); font-size:12px; }
-    .style-track { height:7px; margin-top:8px; overflow:hidden; border-radius:999px; background:#e9eef5; }
-    .style-track i { display:block; width:var(--style-score,0%); height:100%; border-radius:999px; background:var(--style-color,var(--blue)); }
-    .style-card-lead { min-height:42px; margin-top:15px; padding:9px 10px; border-radius:10px; background:#f6f8fb; }
-    .style-card-lead span { display:block; color:var(--text-3); font-size:12px; }
-    .style-card-lead strong { display:block; margin-top:4px; font-size:12.5px; }
-    .style-card-evidence { display:grid; gap:5px; margin:12px 0 0; color:var(--text-2); font-size:12px; line-height:1.5; }
-    .style-card-evidence span { display:block; }
-    .style-card-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:13px; color:var(--text-3); font-size:12px; }
-    .style-card-foot strong { color:var(--style-color,var(--blue)); font-size:12px; }
-    .style-note { margin:12px 2px 0; color:var(--text-3); font-size:12px; line-height:1.6; }
 
     .switch-panel { padding:20px; }
-    .switch-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:15px; }
+    .switch-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:15px; }
     .switch-card { position:relative; min-height:112px; padding:15px; border:1px solid var(--line); border-radius:15px; background:#fff; }
     .switch-card-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
     .switch-card-head h3 { margin:2px 0 0; }
@@ -231,86 +188,14 @@
     .loading-note { display:none; margin:0 0 12px; padding:10px 12px; border-radius:11px; color:var(--warning); background:var(--warning-soft); font-size:12px; }
     .loading-note.show { display:block; }
 
-    .trend-head { align-items:center; }
-    .trend-link { display:inline-flex; align-items:center; min-height:31px; padding:0 11px; border:1px solid rgb(37 99 235 / .2); border-radius:999px; color:var(--blue); background:var(--blue-soft); font-size:12px; font-weight:800; text-decoration:none; white-space:nowrap; }
-    .trend-link:hover,.trend-link:focus-visible { background:#e4ecff; outline:none; }
-    .engine-status { display:inline-flex; align-items:center; gap:7px; min-height:29px; padding:0 11px; border:1px solid var(--line); border-radius:999px; color:var(--text-2); background:#fff; font-size:12px; font-weight:850; white-space:nowrap; }
-    .engine-status::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--warning); }
-    .engine-status.ready { color:var(--success); background:var(--success-soft); border-color:rgb(6 118 71 / .2); }
-    .engine-status.ready::before { background:var(--success); }
-    .engine-status.blocked { color:var(--danger); background:var(--danger-soft); border-color:rgb(180 35 24 / .2); }
-    .engine-status.blocked::before { background:var(--danger); }
-    .trend-panel { padding:18px; }
-    .trend-overview { display:grid; grid-template-columns:minmax(240px,.78fr) minmax(0,1.22fr); gap:14px; }
-    .trend-gate { min-height:150px; padding:18px; border:1px solid rgb(37 99 235 / .18); border-radius:16px; background:linear-gradient(145deg,#f4f7ff,#fff); }
-    .trend-gate.blocked { border-color:rgb(180 35 24 / .2); background:linear-gradient(145deg,#fff5f3,#fff); }
-    .trend-gate-label { color:var(--text-3); font-size:12px; font-weight:800; }
-    .trend-gate strong { display:block; margin-top:9px; font-size:25px; letter-spacing:-.04em; }
-    .trend-gate p { margin:8px 0 0; color:var(--text-2); font-size:12px; line-height:1.6; }
-    .trend-metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; align-content:stretch; }
-    .trend-metric { display:flex; min-height:88px; flex-direction:column; justify-content:space-between; padding:13px; border:1px solid var(--line); border-radius:14px; background:#fff; }
-    .trend-metric span { color:var(--text-3); font-size:12px; }
-    .trend-metric strong { margin-top:9px; font-size:20px; letter-spacing:-.03em; }
-    .trend-metric small { margin-top:4px; color:var(--text-3); font-size:12px; }
-    .trend-rule-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:13px; }
-    .trend-rule { min-height:102px; padding:14px; border:1px solid var(--line); border-radius:14px; background:rgb(250 251 253 / .96); }
-    .trend-rule span { display:block; color:var(--text-3); font-size:12px; font-weight:800; }
-    .trend-rule strong { display:block; margin-top:7px; font-size:13px; line-height:1.5; }
-    .trend-rule p { margin:5px 0 0; color:var(--text-2); font-size:12px; line-height:1.55; }
-    .trend-source { margin-top:11px; color:var(--text-3); font-size:12px; }
-    .trend-profit-summary { margin-top:13px; padding:14px; border:1px solid rgb(37 99 235 / .14); border-radius:14px; background:#fff; }
-    .profit-summary-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
-    .profit-summary-head strong { font-size:12.5px; }
-    .profit-summary-head span { color:var(--text-3); font-size:12px; }
-    .profit-summary-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-top:10px; }
-    .profit-summary-item { padding:10px; border-radius:11px; background:#f5f7fa; }
-    .profit-summary-item span { display:block; color:var(--text-3); font-size:12px; }
-    .profit-summary-item strong { display:block; margin-top:5px; font-size:14px; }
-    .profit-summary-item small { display:block; margin-top:3px; color:var(--text-3); font-size:12px; }
-    .trend-candidates-panel { padding:18px; }
-    .trend-table-wrap { overflow-x:auto; }
-    .trend-table { width:100%; min-width:760px; border-collapse:collapse; font-size:12px; }
-    .trend-table th { padding:0 9px 10px; color:var(--text-3); font-size:12px; font-weight:800; text-align:left; white-space:nowrap; }
-    .trend-table td { padding:12px 9px; border-top:1px solid var(--line); vertical-align:middle; }
-    .trend-table th:first-child,.trend-table td:first-child { padding-left:0; }
-    .trend-table th:last-child,.trend-table td:last-child { padding-right:0; text-align:right; }
-    .trend-name { display:flex; align-items:center; gap:8px; min-width:156px; }
-    .trend-rank { display:grid; width:24px; height:24px; place-items:center; border-radius:8px; color:var(--blue); background:var(--blue-soft); font-size:12px; font-weight:850; }
-    .trend-name strong { display:block; font-size:12.5px; }
-    .trend-name small { display:block; margin-top:3px; color:var(--text-3); font-size:12px; }
-    .trend-score { display:flex; align-items:center; gap:8px; min-width:115px; }
-    .trend-score i { display:block; width:72px; height:7px; overflow:hidden; border-radius:999px; background:#e8edf4; }
-    .trend-score i::after { content:""; display:block; width:var(--score,0%); height:100%; border-radius:999px; background:var(--blue); }
-    .trend-status-line { display:flex; align-items:center; gap:7px; white-space:nowrap; }
-    .trend-status-line small { color:var(--text-3); font-size:12px; }
-    .profit-cell { min-width:105px; }
-    .profit-cell strong { display:block; font-size:12px; }
-    .profit-cell small { display:block; margin-top:3px; color:var(--text-3); font-size:12px; white-space:nowrap; }
-    .profit-na { color:var(--text-3); font-size:12px; }
-    .signal-tag { display:inline-flex; align-items:center; min-height:25px; padding:0 8px; border-radius:999px; color:var(--text-2); background:#f1f4f8; font-size:12px; font-weight:800; white-space:nowrap; }
-    .signal-tag.ready { color:var(--success); background:var(--success-soft); }
-    .signal-tag.watch { color:var(--blue); background:var(--blue-soft); }
-    .signal-tag.pending { color:var(--warning); background:var(--warning-soft); }
-    .signal-tag.blocked { color:var(--danger); background:var(--danger-soft); }
-    .trend-empty { padding:21px 5px 6px; color:var(--text-2); font-size:12px; line-height:1.7; }
-    .trend-factors { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px; }
-    .factor-item { padding:12px; border:1px solid var(--line); border-radius:13px; background:#fff; }
-    .factor-line { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12px; }
-    .factor-line span { color:var(--text-2); }
-    .factor-line strong { font-size:12px; }
-    .factor-track { height:6px; margin-top:9px; overflow:hidden; border-radius:999px; background:#e9eef5; }
-    .factor-track i { display:block; width:var(--factor,0%); height:100%; border-radius:999px; background:var(--blue); }
 
     @media (max-width:980px) {
-      .mode-layout,.anchor-top,.trend-overview { grid-template-columns:1fr; }
+      .mode-layout,.anchor-top { grid-template-columns:1fr; }
       .score-ring { width:105px; }
       .decision-grid { grid-template-columns:1fr 1fr; }
       .decision-card.switch { grid-column:1/-1; }
       .switch-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
       .evidence-grid { grid-template-columns:1fr; }
-      .style-grid { grid-template-columns:1fr 1fr; }
-      .trend-metrics { grid-template-columns:repeat(2,1fr); }
-      .profit-summary-grid { grid-template-columns:repeat(2,1fr); }
     }
     @media (max-width:620px) {
       .shell { width:calc(100% - 24px); padding-top:14px; }
@@ -326,38 +211,24 @@
       .meta-strip { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
       .meta { min-width:0; min-height:40px; padding:7px 9px; align-items:flex-start; flex-direction:column; gap:2px; white-space:normal; overflow:hidden; }
       .meta strong { max-width:100%; overflow-wrap:anywhere; }
-      .decision-grid,.trend-rule-grid,.trend-factors,.trend-factor-grid { grid-template-columns:1fr; }
-      .switch-grid { grid-template-columns:1fr 1fr; gap:8px; }
+      .decision-grid { grid-template-columns:1fr; }
+      .switch-grid { grid-template-columns:1fr; }
       .switch-card { min-height:0; padding:12px; }
       .switch-card-head { align-items:flex-start; flex-direction:column; gap:6px; }
       .mode-row { grid-template-columns:minmax(138px,1fr) minmax(64px,.7fr) 34px; gap:8px; }
       .mode-name-copy small { max-width:none; }
-      .style-grid { grid-template-columns:1fr 1fr; gap:8px; }
-      .style-card { min-height:0; padding:12px; }
-      .style-card-top { align-items:flex-start; flex-direction:column; gap:6px; }
-      .style-card-score { margin-top:10px; }
-      .style-card-score strong { font-size:24px; }
-      .style-card-lead { min-height:0; margin-top:10px; padding:8px; }
-      .style-card-evidence { display:none; }
-      .style-card-foot { padding-top:10px; }
-      .style-overview { flex-direction:column; gap:10px; padding:14px; }
-      .style-overview-meta { justify-content:flex-start; }
       .decision-card.switch { grid-column:auto; }
       .mode-row { grid-template-columns:124px 1fr 34px; gap:8px; }
       .data-health-card.current small { display:none; }
       .section-head { align-items:flex-start; flex-direction:column; }
-      .trend-panel,.trend-candidates-panel { padding:14px; }
-      .trend-metrics { gap:7px; }
-      .trend-metric { min-height:77px; padding:11px; }
-      .trend-metric strong { font-size:18px; }
-      .profit-summary-head { align-items:flex-start; flex-direction:column; gap:4px; }
     }
     @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) { .anchor { background:#fff; } }
     @media (prefers-reduced-transparency:reduce) { .anchor,.panel { background:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; } }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; } }
   </style>
   <link rel="stylesheet" href="./dashboard_hub.css?v=20261001">
-  <link rel="stylesheet" href="./red_theme.css?v=20260831-nav-stable3">
+  <link rel="stylesheet" href="./red_theme.css?v=20261214-six">
+  <link rel="stylesheet" href="./market_watch.css?v=20261214-six">
 </head>
 <body>
   <main class="shell">
@@ -366,18 +237,13 @@
       <a class="dashboard-tab" href="./index.html">ETF轮动</a>
       <a class="dashboard-tab" href="./industry_mainline_dashboard.html">行业主线</a>
       <a class="dashboard-tab" href="./shortterm_dashboard.html">短线观察</a>
-      <a class="dashboard-tab" href="./trend_engine.html">趋势因子</a>
-      <a class="dashboard-tab" href="./growth_factor.html">成长因子</a>
-      <a class="dashboard-tab" href="./dividend_factor.html">红利因子</a>
       <a class="dashboard-tab" href="./shortterm_factor_preview.html">短线因子</a>
       <a class="dashboard-tab" href="./market_mode.html#daily-review">每日复盘</a>
     </nav>
 
     <header class="topbar">
       <div>
-        <p class="eyebrow">MARKET MODE ROUTER</p>
-        <h1>行情模式</h1>
-        <p class="subtitle">页面只回答一个问题：当前市场最适合采用哪种研究与执行模式。</p>
+        <h1 id="home-heading">行情模式</h1>
       </div>
       <div class="data-state">
         <span class="pill"><i class="dot warning" id="source-dot"></i><span id="source-label">正在读取本地数据</span></span>
@@ -389,10 +255,23 @@
 
     <p class="loading-note" id="load-note" role="status"></p>
 
-    <section class="anchor" aria-labelledby="mode-title">
+    <section class="anchor" aria-labelledby="short-focus-title">
+      <div class="short-focus">
+        <div class="short-head">
+          <div>
+            <div class="mode-kicker"><span class="live-mark">当前主模式</span><span id="short-focus-date"></span></div>
+            <h2 id="short-focus-title">短线观察 <span id="short-verdict"></span></h2>
+          </div>
+          <a href="./shortterm_dashboard.html">查看短线观察 →</a>
+        </div>
+        <p id="short-reason" role="status"></p>
+        <div id="short-metrics"></div>
+      </div>
+      <details class="execution-details">
+      <summary>多策略评估与风险依据</summary>
       <div class="anchor-top">
         <div>
-          <div class="mode-kicker"><span class="live-mark" id="mode-kicker">当前主模式</span><span id="valid-until">有效期：—</span></div>
+          <div class="mode-kicker"><span class="live-mark" id="mode-kicker">多策略评估</span><span id="valid-until">有效期：—</span></div>
           <h2 class="mode-title" id="mode-title">正在判定</h2>
           <p class="mode-subtitle" id="mode-subtitle">等待短线、行业与ETF数据进入模式路由器。</p>
         </div>
@@ -422,21 +301,28 @@
         </article>
       </div>
       <div class="anchor-desk-bottom" id="current-desk-bottom"></div>
-      <p class="anchor-foot">模式判断 ≠ 个股买卖建议；只展开当前主模式，其他策略在下方入口进入。</p>
+      <p class="anchor-foot">模式判断不等于个股买卖建议。</p>
+      </details>
     </section>
 
-    <div class="section-head">
-      <div><h2>今日策略入口 · 数据覆盖</h2><p>行情模式只负责路由，各模块保持独立、不合成股票总分；每个入口都标出数据是否最新。</p></div>
-      <p>状态优先于排名</p>
-    </div>
-    <section class="panel strategy-hub hub-combined" aria-labelledby="strategy-hub-title">
-      <div class="strategy-hub-head">
-        <div>
-          <h2 id="strategy-hub-title">按当前行情选择研究页面</h2>
-          <p>点击进入具体模块；“可研究”不等于已经产生交易触发。</p>
-        </div>
-        <span class="strategy-hub-note">趋势、成长、短线、行业、ETF各自验证</span>
+    <section id="market-watch" aria-label="资金与风险观察">
+      <div class="watch-head">
+        <h2>资金与风险观察</h2>
+        <span id="watch-status" role="status"></span>
       </div>
+      <div class="watch-band panel">
+        <div id="watch-flows"></div>
+        <div id="watch-global"></div>
+      </div>
+      <div class="watch-holdings panel" id="watch-holdings" aria-label="持仓变化"></div>
+      <div class="watch-research panel">
+        <div id="watch-tabs" role="group" aria-label="市场明细"></div>
+        <div id="watch-detail"></div>
+      </div>
+    </section>
+
+    <div class="section-head"><h2 id="strategy-hub-title">策略入口与数据覆盖</h2></div>
+    <section class="panel strategy-hub hub-combined" aria-labelledby="strategy-hub-title">
       <div class="module-grid" id="strategy-hub" aria-live="polite"></div>
       <div class="hub-divider" role="presentation"></div>
       <div class="data-health" id="data-health" aria-labelledby="data-health-title">
@@ -454,46 +340,6 @@
       <p id="news-head-note">财联社 · 东方财富 · 新浪财经</p>
     </div>
     <section class="panel news-panel" id="news-panel" aria-live="polite" aria-label="消息面"></section>
-
-
-    <div id="trend-module-section" hidden>
-    <div class="section-head trend-head">
-      <div><h2>趋势交易引擎</h2><p>先判断市场是否允许趋势策略启动，再判断个股是否满足突破或回踩触发。</p></div>
-      <div><span class="engine-status" id="trend-status">正在判定</span> <a class="trend-link" href="./trend_engine.html">查看全主板因子</a></div>
-    </div>
-    <section class="panel trend-panel" aria-labelledby="trend-engine-title">
-      <div class="trend-overview">
-        <div class="trend-gate" id="trend-gate">
-          <div class="trend-gate-label" id="trend-engine-title">趋势闸门</div>
-          <strong id="trend-gate-title">正在判定</strong>
-          <p id="trend-gate-note">等待市场环境与日线因子。</p>
-        </div>
-        <div class="trend-metrics" id="trend-metrics"></div>
-      </div>
-      <div class="trend-rule-grid">
-        <article class="trend-rule"><span>趋势触发</span><strong id="trend-trigger">—</strong><p>触发只是研究线索，仍需结合次日承接与流动性。</p></article>
-        <article class="trend-rule"><span>退出与失效</span><strong id="trend-exit">—</strong><p>退出规则先于入场规则，避免把趋势策略做成追涨。</p></article>
-        <article class="trend-rule"><span>当前否决</span><strong id="trend-blockers">—</strong><p>任一风险闸门存在时，不把候选显示为真实触发。</p></article>
-      </div>
-      <div class="trend-source" id="trend-source">趋势引擎数据状态：—</div>
-    </section>
-
-    <div class="section-head">
-      <div><h2>个股趋势与赚钱效应</h2><p>每只股票单独计算趋势状态，并回看该股历史同类触发后的5/10/20日结果。</p></div>
-      <p>趋势评分 ≠ 买卖建议</p>
-    </div>
-    <section class="panel trend-candidates-panel">
-      <div class="trend-table-wrap">
-        <table class="trend-table">
-          <thead><tr><th>个股</th><th>趋势状态</th><th>5日后</th><th>10日后</th><th>20日后</th><th>历史样本</th></tr></thead>
-          <tbody id="trend-candidate-body"></tbody>
-        </table>
-      </div>
-      <div class="trend-profit-summary" id="trend-profit-summary"></div>
-      <div class="trend-factors" id="trend-factors"></div>
-    </section>
-    </div>
-
     <div class="section-head">
       <div><h2>模式状态</h2><p>主模式由门控状态和固定优先级决定；分数只在各自口径内参考，不跨模式比较。</p></div>
       <p>状态优先于横向分数</p>
@@ -503,28 +349,8 @@
       <article class="panel mode-detail" id="mode-detail" aria-live="polite"></article>
     </section>
 
-    <div class="section-head" id="style-factors">
-      <div><h2>风格因子状态</h2><p>这一层只回答各因子当前是否具备研究条件；成长、红利、短线和趋势保持各自口径。</p></div>
-      <p>因子强度 ≠ 交易模式</p>
-    </div>
-    <section class="panel style-panel" aria-labelledby="style-factors-title">
-      <div class="style-overview">
-        <div>
-          <span class="style-overview-kicker" id="style-factors-title">当前风格偏好</span>
-          <strong id="style-lead">正在判定</strong>
-          <p id="style-lead-note">等待成长、红利、短线和趋势因子快照。</p>
-        </div>
-        <div class="style-overview-meta">
-          <span id="style-date">数据日期 —</span>
-          <span id="style-method">同口径截面强度</span>
-        </div>
-      </div>
-      <div class="style-grid" id="style-grid" aria-live="polite"></div>
-      <p class="style-note" id="style-note">因子强度用于研究优先级；是否允许交易仍由上方行情模式和各自风险闸门决定。</p>
-    </section>
-
     <div class="section-head">
-      <div><h2>下一步如何切换</h2><p>当前模式只在证据仍然成立时有效；多个进攻模式同时通过门控时，按 共振 &gt; 短线 &gt; 趋势 &gt; ETF 确定主模式。</p></div>
+      <div><h2>模式切换条件</h2><p>短线与 ETF 独立判断，均未通过时转为防守。</p></div>
     </div>
     <section class="panel switch-panel">
       <div class="switch-grid" id="switch-grid"></div>
@@ -551,15 +377,14 @@
   <script src="../outputs/shortterm_factor_preview.js?v=20260831-close"></script>
   <script src="../outputs/industry_flow_latest.js?v=20260831"></script>
   <script src="../outputs/etf_local_data.js?v=20260831-etf-curve-fix"></script>
-  <script src="../outputs/trend_engine_snapshot.js?v=20260831"></script>
-  <script src="../outputs/growth_factor_snapshot.js?v=20260831"></script>
-  <script src="../outputs/dividend_factor_snapshot.js?v=20260831"></script>
   <script src="../outputs/dashboard_status.js?v=20260831-close"></script>
   <script src="../outputs/latest_market_review.js?v=20260831-close"></script>
   <script src="../outputs/news_signal.js?v=20261017"></script>
-  <script src="./dashboard_contract.js?v=20261016-data-check"></script>
+  <script src="../outputs/leader_dip.js?v=20261214"></script>
+  <script src="../outputs/market_watch.js?v=20261214-six"></script>
+  <script src="./market_watch.js?v=20261214-six"></script>
+  <script src="./dashboard_contract.js?v=20261214-six"></script>
   <script src="./trading_calendar.js?v=20261001"></script>
-  <script src="./trend_engine.js"></script>
   <script>
     (function () {
       "use strict";
@@ -580,15 +405,7 @@
           mode: "attack", pickName: "华安黄金ETF", pickTheme: "黄金", pickScore: 0.6957,
           hotName: "科创半导体ETF华夏", hotTheme: "半导体", hotHeat: 11486531.2
         },
-        trend: {
-          historyAvailable: false,
-          source: "内置快照 · 等待全市场日线OHLCV",
-          candidates: []
-        },
-        trendLatest: null,
         shortFactor: null,
-        growth: null,
-        dividend: null,
         dashboardStatus: null,
         latestReview: null,
         news: null
@@ -603,25 +420,11 @@
           invalid: ["龙头竞价转弱或高位负反馈", "竞价生态分跌破30分", "跌停与炸板率重新扩张"]
         },
         etf: {
-          name: "ETF趋势", color: "#6941c6", badge: "工具趋势模式",
+          name: "ETF轮动", color: "#6941c6", badge: "工具趋势模式",
           desc: "ETF策略强度、实时热度与趋势方向一致时，用流动性工具表达持续行情。",
           suitable: ["策略首选与热榜同向", "成交持续放大的ETF", "波动和回撤可控的趋势持有"],
           avoid: ["只追单日热榜", "策略首选与热点完全背离时重仓", "低流动性工具"],
           invalid: ["策略强度跌破防守阈值", "热度快速迁移", "趋势破位且成交萎缩"]
-        },
-        trend: {
-          name: "趋势交易", color: "#2563eb", badge: "全主板模式",
-          desc: "全主板趋势闸门与个股日线结构同时成立时，研究健康延续或回踩触发。",
-          suitable: ["通过趋势闸门的主板个股", "健康延续与缩量回踩", "有流动性和历史样本的趋势候选"],
-          avoid: ["趋势宽度不足时新增开仓", "只看单日涨幅的突破", "把行业主线直接当个股趋势"],
-          invalid: ["趋势宽度低于8%", "近20日上涨占比低于50%", "个股跌破MA20或量价结构恶化"]
-        },
-        resonance: {
-          name: "共振进攻", color: "#067647", badge: "稀缺模式",
-          desc: "行业、ETF与短线同时指向同一方向时，才允许视为跨体系共振。",
-          suitable: ["行业与ETF同向", "短线核心来自同一方向", "多层证据同时持续"],
-          avoid: ["为了共振强行归类题材", "只凭名称相似建立映射", "忽略任一体系的独立风险"],
-          invalid: ["任一主证据断裂", "短线核心与行业资金背离", "ETF热度迁移到其他方向"]
         },
         defense: {
           name: "防守等待", color: "#b54708", badge: "风险优先",
@@ -639,7 +442,7 @@
       var escapeHtml = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]; }); };
       var pct = function (v, digits) { return (v >= 0 ? "+" : "") + num(v).toFixed(digits == null ? 2 : digits) + "%"; };
 
-      var MODULE_LABELS = {news:"消息面",review:"复盘",short:"短线",industry:"行业",etf:"ETF",trend:"趋势",growth:"成长",dividend:"红利"};
+      var MODULE_LABELS = {news:"消息面",review:"复盘",short:"短线",industry:"行业",etf:"ETF"};
       var isLocalView = location.protocol === "file:" || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
       var fmtInt = function (v, suffix) { return v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? "—" : Math.round(Number(v)) + (suffix || ""); };
       var fmtRate = function (v) { return v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? "—" : (Number(v) * 100).toFixed(1) + "%"; };
@@ -775,44 +578,36 @@
         var s=snapshot.short, ind=snapshot.industry, etf=snapshot.etf;
         var breadth=clamp(num(ind.breadth),0,100), share=clamp(num(ind.share),0,100), ratio=Math.max(0,num(ind.ratio));
         var excess=num(ind.return1d)-num(ind.benchmark1d);
-        var legacyTrendScore=clamp(
-          Math.min(25,share/12*25) + Math.min(30,breadth/60*30) +
-          Math.min(25,ratio/1.5*25) + Math.min(20,Math.max(0,(excess+1)/3*20)),0,100);
-        var trendView=window.TrendEngine && typeof window.TrendEngine.analyze==="function" ? window.TrendEngine.analyze(snapshot) : null;
-        var trendScore=trendView ? clamp(num(trendView.score),0,100) : legacyTrendScore;
         var etfScore=clamp(num(etf.pickScore)*100,0,100);
         var sameEtf=themeKey(etf.pickTheme) && themeKey(etf.pickTheme)===themeKey(etf.hotTheme);
         var shortScore=clamp(num(s.score),0,100);
         var indEtf=themeKey(ind.name)===themeKey(etf.hotTheme);
         var indShort=themeKey(ind.name)===themeKey(s.leaderTheme);
         var etfShort=themeKey(etf.hotTheme)===themeKey(s.leaderTheme);
-        var links=(indEtf?1:0)+(indShort?1:0)+(etfShort?1:0);
-        var resonance=clamp(18 + links*24 + (links===3?10:0),0,100);
         var risk=clamp(100-shortScore + (num(s.limitDown)>30?25:0) + (s.basis==="auction"&&num(s.auctionPoints)<30?18:0),0,100);
-        var scores={short:shortScore,etf:etfScore,trend:trendScore,resonance:resonance,defense:risk};
+        var scores={short:shortScore,etf:etfScore,defense:risk};
         var eligible={short:s.available!==false&&s.allowResearch!==false&&shortScore>=75,
-          etf:etf.mode==="attack",trend:!!(trendView&&trendView.historyAvailable&&trendView.status==="ready"&&!trendView.blockers.length)};
-        // 消息面只踩刹车：重大利空阻断全部进攻；主题利空暂停对应模式；偏空时取消共振。利好不改变任何门控。
+          etf:etf.mode==="attack"};
+        // 消息面只踩刹车：重大利空阻断全部进攻；主题利空暂停对应模式。利好不改变任何门控。
         var news=newsView(snapshot.news), newsBlocks=[];
         if(news.applied) {
-          if(news.state==="block") { ["short","etf","trend"].forEach(function(key){ if(eligible[key]) newsBlocks.push({mode:key,reason:news.reasons[0]||"消息面重大利空"}); eligible[key]=false; }); }
+          if(news.state==="block") { ["short","etf"].forEach(function(key){ if(eligible[key]) newsBlocks.push({mode:key,reason:news.reasons[0]||"消息面重大利空"}); eligible[key]=false; }); }
           var etfAlert=newsThemeAlert(news,etf.pickTheme), shortAlert=newsThemeAlert(news,s.leaderTheme);
           if(eligible.etf&&etfAlert) { eligible.etf=false; newsBlocks.push({mode:"etf",reason:"首选主题「"+etf.pickTheme+"」消息净分 "+etfAlert.score}); }
           if(eligible.short&&shortAlert) { eligible.short=false; newsBlocks.push({mode:"short",reason:"龙头题材「"+s.leaderTheme+"」消息净分 "+shortAlert.score}); }
         }
-        eligible.resonance=!!(eligible.short&&eligible.etf&&eligible.trend&&links===3&&!(news.applied&&news.state==="caution"));
         // 各模式分数来自不同公式，不能横向比大小；多个模式同时通过门控时按固定优先级取主模式。
-        var priority=["resonance","short","trend","etf"];
+        var priority=["short","etf"];
         var mode="defense";
         var candidates=priority.filter(function(key){return eligible[key];});
         if (candidates.length) mode=candidates[0];
         var secondary=candidates.filter(function(key){return key!==mode;})[0]||"defense";
-        var phase=mode==="short"?(shortScore>=75?"情绪修复后的进攻窗口":"核心试错"):mode==="etf"?"工具趋势占优":mode==="trend"?"趋势环境占优":mode==="resonance"?"跨体系共振":"风险收缩";
+        var phase=mode==="short"?"情绪修复后的进攻窗口":mode==="etf"?"ETF 轮动占优":"风险收缩";
         var riskLabel=(s.riskReasons||[]).length?"高":mode==="short"?"中高":risk>=65?"高":risk>=40?"中":"中低";
         if(news.applied&&news.state==="block") riskLabel="高";
         else if(news.applied&&news.state==="caution") riskLabel=({"中低":"中","中":"中高","中高":"高"})[riskLabel]||riskLabel;
         return { scores:scores,eligible:eligible,priority:priority.concat("defense"),mode:mode,secondary:secondary,phase:phase,risk:risk,riskLabel:riskLabel,news:news,newsBlocks:newsBlocks,
-          diagnostics:{breadth:breadth,share:share,ratio:ratio,excess:excess,sameEtf:sameEtf,indEtf:indEtf,indShort:indShort,etfShort:etfShort,trendScore:trendScore,trendView:trendView} };
+          diagnostics:{breadth:breadth,share:share,ratio:ratio,excess:excess,sameEtf:sameEtf,indEtf:indEtf,indShort:indShort,etfShort:etfShort} };
       }
 
       // 消息面视图：采集失败或超过 24 小时未更新时不参与判定（applied=false），页面明确显示原因。
@@ -842,12 +637,42 @@
         var health=snapshot.dashboardStatus||window.DASHBOARD_STATUS||null;
         if(!health||!Array.isArray(health.modules)) return null;
         var review=snapshot.latestReview||{}, reviewIncomplete=(review.market_evidence||{}).complete===false;
-        return health.modules.map(function(item){
+        return health.modules.filter(function(item){return ["short","etf","industry","review","news"].includes(item.key);}).map(function(item){
           var copy={}; Object.keys(item).forEach(function(key){copy[key]=item[key];});
           if(item.key==="review"&&reviewIncomplete&&item.state==="current") { copy.state="error"; copy.note="复盘取数不完整（涨停、炸板或隔日反馈缺失），需重新采集"; }
           if(item.key==="news") { var news=newsView(snapshot.news||window.NEWS_SIGNAL); if(!news.applied&&item.state==="current") {copy.state=news.stale?"stale":"error";copy.note=news.reasons.join("；");} }
           return copy;
         });
+      }
+
+      function renderShortFocus(data, analysis) {
+        var signal=data?.strategies?.main?.signal, day=signal?.data_as_of;
+        var now=shanghaiNow(), next=day && nextTradingDay(day);
+        var complete=day && day===data.data_as_of && day===data.coverage?.data_as_of &&
+          data.coverage.valid_history>0 && data.coverage.updated_today>0 && data.coverage.hot_ranked_on_last_day>0 &&
+          typeof signal.can_open_next_day==="boolean" && typeof signal.is_ice_today==="boolean" &&
+          [signal.limit_up,signal.limit_down,signal.max_boards,signal.prev_limit_up_premium_pct,signal.ice_window].every(Number.isFinite);
+        var stale=!next || day>now.slice(0,10) || now>=next+" 15:30";
+        $("short-focus-date").textContent=day ? "龙头低吸 · "+day+" 收盘" : "龙头低吸";
+        var verdict="未接入", reason="短线观察数据不完整，暂不展示信号。";
+        if(complete) {
+          verdict=stale?"待更新":signal.can_open_next_day?"可以开仓":"不开仓";
+          reason=stale?"短线观察尚无有效的新收盘信号，以下为历史数据。":signal.can_open_next_day?
+            "近 "+signal.ice_window+" 个交易日内出现过冰点，处在低吸窗口内。":
+            signal.retreat_blocked?"退潮过滤触发。":"近 "+signal.ice_window+" 个交易日没有冰点，等待情绪冰点。";
+          if(!stale && signal.can_open_next_day && (!analysis.currentAllowed || analysis.news.state==="block")) {
+            verdict="信号待复核";
+            reason+=analysis.currentAllowed?" 消息面阻断进攻。":" 首页数据未通过时效检查。";
+          }
+        }
+        $("short-verdict").textContent=verdict;
+        $("short-reason").textContent=reason;
+        $("short-metrics").innerHTML=complete ? [
+          ["涨停",signal.limit_up+" 只"],["跌停",signal.limit_down+" 只"],
+          ["最高连板",signal.max_boards+" 板"],
+          ["昨涨停溢价",(signal.prev_limit_up_premium_pct>0?"+":"")+signal.prev_limit_up_premium_pct.toFixed(2)+"%"],
+          ["情绪冰点",signal.is_ice_today?"是":"否"]
+        ].map(function(pair){return "<div>"+pair[0]+"<strong>"+pair[1]+"</strong></div>";}).join("") : "";
       }
 
       function render(snapshot, source) {
@@ -860,12 +685,12 @@
         $("mode-title").textContent=!a.currentAllowed?"当前结论暂停":meta.name;
         $("mode-subtitle").textContent=!a.currentAllowed?"行情基准日 "+snapshot.asOf+"。"+freshnessReason+"；历史数据仅供复盘。":(degraded?"部分数据需复核（"+degradedReason+"），以下结论仅供参考。":"")+a.phase+"。"+(a.news.applied&&a.news.state==="block"?"消息面阻断进攻（"+a.news.reasons.join("；")+"）。":a.news.applied&&a.news.state==="caution"?"消息面偏空（"+a.news.reasons.join("；")+"），控制仓位。":"")+(a.newsBlocks.length&&a.news.state!=="block"?"消息面暂停："+a.newsBlocks.map(function(b){return MODE_META[b.mode].name+"（"+b.reason+"）";}).join("；")+"。":"")+((snapshot.short.riskReasons||[]).length?"短线："+snapshot.short.riskReasons.join("、")+"。":"")+meta.desc;
         // 防守分只是 100 − 短线分的派生值，不代表“防守有多少把握”；防守时改显示进攻门控通过数。
-        var isDefense=a.mode==="defense", passed=["resonance","short","trend","etf"].filter(function(k){return a.eligible[k];}).length;
-        $("mode-score").textContent=a.currentAllowed?(isDefense?passed+"/4":Math.round(scores[a.mode])):"—";
+        var isDefense=a.mode==="defense", passed=["short","etf"].filter(function(k){return a.eligible[k];}).length;
+        $("mode-score").textContent=a.currentAllowed?(isDefense?passed+"/2":Math.round(scores[a.mode])):"—";
         $("score-ring").hidden=!a.currentAllowed;
         var ringLabel=document.querySelector("#score-ring .score-content span"); if(ringLabel) ringLabel.textContent=isDefense?"进攻门控通过":"本模式评分";
-        $("score-ring").style.setProperty("--value",a.currentAllowed?(isDefense?passed*25:Math.round(scores[a.mode])):0);
-        $("score-ring").setAttribute("aria-label",a.currentAllowed?(isDefense?"进攻门控通过 "+passed+" / 4 项":"本模式评分 "+Math.round(scores[a.mode])+"分，各模式口径不同，不跨模式比较"):"当前结论暂停");
+        $("score-ring").style.setProperty("--value",a.currentAllowed?(isDefense?passed*50:Math.round(scores[a.mode])):0);
+        $("score-ring").setAttribute("aria-label",a.currentAllowed?(isDefense?"进攻门控通过 "+passed+" / 2 项":"本模式评分 "+Math.round(scores[a.mode])+"分，各模式口径不同，不跨模式比较"):"当前结论暂停");
         $("risk-level").textContent=a.currentAllowed?a.riskLabel:"数据待复核";
         $("market-phase").textContent=a.currentAllowed?a.phase:"历史快照";
         $("secondary-mode").textContent=a.currentAllowed&&a.secondary!==a.mode?MODE_META[a.secondary].name:"—";
@@ -886,10 +711,12 @@
           renderList("avoid-list",["不按历史快照新开仓","不把旧日期的强弱当作今日结论","不跨日期拼接短线、行业与ETF证据"]);
           renderList("invalidate-list",["短线、行业、ETF 对齐到仍在有效期内的行情日","所用短线信号或收盘复盘字段完整","数据覆盖区不再有过期或缺失的核心模块"]);
         }
-        $("mode-kicker").textContent=a.currentAllowed?"当前主模式":"主模式判定";
+        $("mode-kicker").textContent="多策略评估";
+        renderShortFocus(snapshot.leaderDip || window.LEADER_DIP_DATA, a);
         $("decision-grid").classList.toggle("paused",!a.currentAllowed);
         document.body.classList.toggle("is-local",isLocalView);
-        renderHub(); renderDataHealth(); renderNews(); renderCurrentDesk(); renderTrend(); renderModeList(); renderModeDetail(a.mode); renderStyleFactors(); renderSwitchGrid(); renderDailyReview(); renderEvidence();
+        renderHub(); renderDataHealth(); renderNews(); renderCurrentDesk(); renderModeList(); renderModeDetail(a.mode); renderSwitchGrid(); renderDailyReview(); renderEvidence();
+        if (window.MarketWatch) window.MarketWatch.render(snapshot.news, snapshot.asOf);
       }
 
       function renderNews() {
@@ -903,7 +730,7 @@
           var paused=(a.newsBlocks||[]).map(function(b){return MODE_META[b.mode].name;});
           effects=effects.concat(view.reasons);
           if(view.state==="block") effects.push(paused.length?"已暂停："+paused.join("、")+"，主模式切换为防守等待。":"进攻模式全部阻断（本次本就没有进攻模式通过门控，结论不变）。");
-          else if(view.state==="caution") effects.push("不阻断进攻，但风险等级上调一档，共振进攻不成立。");
+          else if(view.state==="caution") effects.push("不阻断进攻，但风险等级上调一档。");
           (a.newsBlocks||[]).filter(function(b){return view.state!=="block";}).forEach(function(b){effects.push(MODE_META[b.mode].name+"暂停："+b.reason);});
           if(!effects.length) effects.push("消息面未改变当前门控结果。");
         } else effects=view.reasons.length?view.reasons:["消息面未参与本次判定"];
@@ -973,41 +800,28 @@
       }
 
       function modeHref(key) {
-        return ({short:"./shortterm_dashboard.html",etf:"./etf_rotation.html",trend:"./trend_engine.html",resonance:"#evidence-grid",defense:"#evidence-grid"})[key] || "#evidence-grid";
+        return ({short:"./shortterm_dashboard.html",etf:"./index.html",defense:"#evidence-grid"})[key] || "#evidence-grid";
       }
 
       function renderCurrentDesk() {
         var a=state.analysis, s=state.snapshot, d=a.diagnostics, key=a.mode, meta=MODE_META[key];
         if (!a.currentAllowed) {
-          $("trend-module-section").hidden=true;
           $("current-desk-bottom").textContent="";
           $("current-mode-desk").innerHTML='<a class="current-desk-action" href="#data-health">查看数据覆盖 →</a>';
           return;
         }
         var models={
           short:{
-            title:"短线核心执行台", note:"短线占优时，先看生态、竞价和核心地位；个股趋势不再占据主模式详情。", action:"进入短线观察",
+            title:"短线核心执行台", note:"短线占优时，先看生态、竞价和核心地位。", action:"进入短线观察",
             stats:[["短线可做度",fmtInt(s.short.score,"分")],[ecoLabel(s.short,"涨停 / 跌停"),fmtInt(s.short.limitUp)+" / "+fmtInt(s.short.limitDown)],[s.short.basis==="close"?"数据口径":"竞价环境",s.short.basis==="close"?"当日收盘复盘":fmtInt(s.short.auctionPoints)+" / 50"],["最高板核心",fmtInt(s.short.maxBoards,"板")+" · "+(s.short.leaderName||"待确认")]],
-            checks:["只研究高辨识度核心和晋级确认，不按趋势池泛选个股","竞价环境不恶化，核心溢价与同梯队地位继续成立","跌停或炸板扩散、核心低于预期时取消交易剧本"],
+            checks:["只研究高辨识度核心和晋级确认","竞价环境不恶化，核心溢价与同梯队地位继续成立","跌停或炸板扩散、核心低于预期时取消交易剧本"],
             risk:ecoLabel(s.short,"炸板率")+" "+fmtRate(s.short.failedRate)+(s.short.basis==="close"?" · 次日竞价待确认":" · 核心竞价 "+fmtPct(s.short.leaderPremium,2))
           },
           etf:{
-            title:"ETF趋势执行台", note:"ETF模式独立验证策略首选与实时热榜，不把热门题材直接当作轮动信号。", action:"进入ETF轮动",
+            title:"ETF轮动执行台", note:"ETF模式独立验证策略首选与实时热榜，不把热门题材直接当作轮动信号。", action:"进入ETF轮动",
             stats:[["策略首选",s.etf.pickName],["首选主题",s.etf.pickTheme],["模型分",Math.round(s.etf.pickScore*100)+"分"],["实时热榜",s.etf.hotTheme]],
             checks:["策略首选与热榜同向时再提高研究优先级","观察成交与趋势是否连续，不按单日热度追涨","首选与热榜分化或运行模式转防守时降低暴露"],
             risk:d.sameEtf?"策略与热榜同向，仍需次日量价确认":"策略与热榜分化，当前只观察"
-          },
-          trend:{
-            title:"趋势交易执行台", note:"趋势模式成立后，才展开下方全主板个股趋势、触发条件与历史赚钱效应。", action:"进入趋势因子",
-            stats:[["趋势闸门",Math.round(d.trendScore)+"分"],["趋势宽度",d.trendView?d.trendView.gate.breadth.toFixed(1)+"%":"待接入"],["近20日上涨",d.trendView&&d.trendView.directDecision?d.trendView.gate.positiveR20.toFixed(1)+"%":"待接入"],["历史样本",d.trendView&&d.trendView.historyAvailable?"已接入":"待接入"]],
-            checks:["先通过市场趋势闸门，再筛全主板个股","突破与回踩触发必须使用同一套日线口径","行业扩散、放量或相对收益转弱时停止新增"],
-            risk:"趋势详情已在本页下方展开；触发只代表研究线索"
-          },
-          resonance:{
-            title:"共振进攻执行台", note:"只有行业、ETF和短线证据同时指向同一方向，才视为跨体系共振。", action:"查看共振证据",
-            stats:[["行业 × ETF",d.indEtf?"同向":"分化"],["行业 × 短线",d.indShort?"同向":"分化"],["ETF × 短线",d.etfShort?"同向":"分化"],["共振分",Math.round(a.scores.resonance)+"分"]],
-            checks:["三套体系保持独立评分，不为形成共振强行归类","至少两个映射关系持续成立后再提高优先级","任一主证据断裂时退回对应单一模式"],
-            risk:"当前共振关系需逐项复核，不代表收益概率"
           },
           defense:{
             title:"防守等待执行台", note:"进攻模式均未通过门控时，当前任务是控制暴露并等待结构重新形成。", action:"查看风险证据",
@@ -1017,7 +831,6 @@
           }
         };
         var model=models[key];
-        $("trend-module-section").hidden=key!=="trend";
         $("current-mode-desk").style.setProperty("--desk-color",meta.color);
         $("current-mode-desk").innerHTML='<div class="current-desk-stats">'+model.stats.map(function(item){return '<div class="current-desk-stat"><span>'+escapeHtml(item[0])+'</span><strong>'+escapeHtml(item[1])+'</strong></div>';}).join("")+'</div>'+
           '<a class="current-desk-action" href="'+modeHref(key)+'" title="'+escapeHtml(a.currentAllowed?model.note:"核心行情日期未对齐，仅保留历史指标与复核入口")+'">'+escapeHtml(model.action)+' →</a>';
@@ -1026,99 +839,18 @@
           '<div class="current-desk-bottom"><ol class="current-desk-checks">'+model.checks.map(function(item,index){return '<li><span>'+String(index+1).padStart(2,"0")+'</span>'+escapeHtml(item)+'</li>';}).join("")+'</ol><div class="current-desk-risk"><span>风险提示</span><strong>'+escapeHtml(model.risk)+'</strong></div></div>';
       }
 
-      function renderTrend() {
-        var t=TrendEngine.analyze(state.snapshot), status=$("trend-status");
-        status.textContent=t.statusLabel;
-        status.className="engine-status "+t.status;
-        $("trend-gate").className="trend-gate "+(t.status==="blocked"?"blocked":"");
-        $("trend-gate-title").textContent=(t.modeLabel||t.statusLabel)+" · 门控完成度 "+t.score;
-        $("trend-gate-note").textContent=t.blockers.length ? t.blockers.slice(0,2).join("；") : "市场环境与趋势闸门暂未发现明显阻断条件。";
-        $("trend-trigger").textContent=t.trigger;
-        $("trend-exit").textContent=t.exit;
-        $("trend-blockers").textContent=t.blockers.length ? t.blockers.slice(0,2).join("；") : "暂无主要否决条件";
-        $("trend-source").textContent="趋势引擎数据状态："+t.source+(t.historyAvailable?" · 已具备日线因子":" · 当前仅作结构观察");
-        var trendMetrics=t.directDecision?[
-          ["趋势宽度",t.gate.breadth.toFixed(1)+"%",t.gate.breadth>=8?"通过":"低于8%"],
-          ["近20日上涨占比",t.gate.positiveR20.toFixed(1)+"%",t.gate.positiveR20>=50?"通过":"不足"],
-          ["完整多头排列",t.gate.fullAlignment.toFixed(1)+"%","中期结构"],
-          ["20日中位收益",pct(t.gate.medianR20,1),"全主板横截面"]
-        ]:[
-          ["行业扩散",t.gate.breadth.toFixed(1)+"%",t.gate.breadth>=50?"通过":"偏弱"],
-          ["成交放量",t.gate.ratio.toFixed(2)+"×",t.gate.ratio>=1?"通过":"不足"],
-          ["行业超额",pct(t.gate.excess,2),t.gate.excess>0?"相对占优":"相对偏弱"],
-          ["日线因子",t.historyAvailable?"已接入":"待接入",t.historyAvailable?"可计算":"不做真实触发"]
-        ];
-        $("trend-metrics").innerHTML=trendMetrics.map(function(m){return '<div class="trend-metric"><span>'+escapeHtml(m[0])+'</span><strong>'+escapeHtml(m[1])+'</strong><small>'+escapeHtml(m[2])+'</small></div>';}).join("");
-
-        var candidates=t.candidates||[];
-        $("trend-candidate-body").innerHTML=candidates.length?candidates.map(function(c){
-          var setupLabel={breakout:"突破",pullback:"回踩",continuation:"延续",watch:"观察"}[c.setup]||"观察";
-          return '<tr><td><div class="trend-name"><span class="trend-rank">'+c.rank+'</span><div><strong>'+escapeHtml(c.name)+'</strong><small>'+escapeHtml(c.theme)+((c.code&&c.code!=="—")?" · "+escapeHtml(c.code):"")+'</small></div></div></td>'+
-            '<td><div class="trend-status-line"><span class="signal-tag '+escapeHtml(c.tone)+'">'+escapeHtml(c.state)+'</span><small>'+setupLabel+' · '+c.score+'分</small></div></td>'+
-            '<td>'+profitCell(c.profitEffect,"5")+'</td>'+
-            '<td>'+profitCell(c.profitEffect,"10")+'</td>'+ 
-            '<td>'+profitCell(c.profitEffect,"20")+'</td>'+ 
-            '<td>'+escapeHtml(c.profitEffect&&c.profitEffect.signals?"信号 "+c.profitEffect.signals+" · 已评估 "+(c.profitEffect.evaluated||0):"待接入历史样本")+'</td></tr>';
-        }).join(""): '<tr><td colspan="6"><div class="trend-empty">当前没有可展示的个股趋势候选。接入全市场日线数据后，系统将在这里计算每只股票的趋势触发与历史赚钱效应。</div></td></tr>';
-
-        var pe=t.profitEffect||{}, ph=pe.horizons||{};
-        $("trend-profit-summary").innerHTML='<div class="profit-summary-head"><strong>趋势赚钱效应汇总</strong><span>'+escapeHtml(t.profitEffectAvailable?pe.label:"待接入个股历史触发数据")+' · 只做历史统计</span></div><div class="profit-summary-grid">'+
-          profitSummaryItem("历史信号",pe.signals||0,"个股趋势事件")+
-          profitSummaryItem("5日后",ph["5"],"短线延续")+
-          profitSummaryItem("10日后",ph["10"],"主观察窗口")+
-          profitSummaryItem("20日后",ph["20"],"中期延续")+
-          '</div>';
-
-        $("trend-factors").innerHTML=t.factorRows.map(function(row){return '<div class="factor-item"><div class="factor-line"><span>'+escapeHtml(row[0])+'</span><strong>'+escapeHtml(row[2])+' · '+row[1]+'</strong></div><div class="factor-track"><i style="--factor:'+row[1]+'%"></i></div></div>';}).join("");
-      }
-
-      function profitCell(effect, horizon) {
-        var item=effect&&effect.horizons&&effect.horizons[horizon];
-        if(!item||!item.count||item.avg_return==null) return '<span class="profit-na">待样本</span>';
-        var value=num(item.avg_return)*100, cls=value>0?"up":value<0?"down":"";
-        var mae=item.max_adverse==null?"":" · MAE "+pct(num(item.max_adverse)*100,1);
-        return '<div class="profit-cell '+cls+'"><strong>'+escapeHtml(pct(value,1))+'</strong><small>胜率 '+escapeHtml((num(item.win_rate)*100).toFixed(0))+'% · n='+item.count+escapeHtml(mae)+'</small></div>';
-      }
-
-      function profitSummaryItem(label, item, note) {
-        if(typeof item!=="object") return '<div class="profit-summary-item"><span>'+escapeHtml(label)+'</span><strong>'+escapeHtml(String(item))+'</strong><small>'+escapeHtml(note)+'</small></div>';
-        if(!item||!item.count||item.avg_return==null) return '<div class="profit-summary-item"><span>'+escapeHtml(label)+'</span><strong class="profit-na">待样本</strong><small>'+escapeHtml(note)+'</small></div>';
-        var value=num(item.avg_return)*100, cls=value>0?"up":value<0?"down":"";
-        var pf=item.profit_factor==null?"":" · PF "+num(item.profit_factor).toFixed(2);
-        return '<div class="profit-summary-item"><span>'+escapeHtml(label)+'</span><strong class="'+cls+'">'+escapeHtml(pct(value,1))+'</strong><small>胜率 '+escapeHtml((num(item.win_rate)*100).toFixed(0))+'% · n='+item.count+escapeHtml(pf)+'</small></div>';
-      }
-
       function renderModeList() {
-        var a=state.analysis, order=a.priority||["resonance","short","trend","etf","defense"];
+        var a=state.analysis, order=a.priority||["short","etf","defense"];
         $("mode-list").innerHTML=order.map(function(key){
           var m=MODE_META[key], score=Math.round(a.scores[key]), selected=key===state.selectedMode;
-          var passed=["resonance","short","trend","etf"].filter(function(k){return a.eligible[k];}).length;
-          if(key==="defense") score=passed*25;
+          var passed=["short","etf"].filter(function(k){return a.eligible[k];}).length;
+          if(key==="defense") score=passed*50;
           var gate=!a.currentAllowed?"历史快照":key===a.mode?"当前":key==="defense"?"兜底":a.eligible[key]?"已通过":"未通过";
           var factorNote='<small>'+(key==="defense"?"进攻门控通过":"优先"+(order.indexOf(key)+1))+' · '+gate+'</small>';
           return '<button class="mode-row '+(selected?'selected':'')+'" type="button" data-mode="'+key+'" style="--bar-color:'+m.color+'" aria-pressed="'+selected+'">'+
-            '<span class="mode-name"><i></i><span class="mode-name-copy"><strong>'+escapeHtml(m.name)+'</strong>'+factorNote+'</span></span><span class="mode-track"><i class="mode-fill" style="width:'+score+'%"></i></span><strong class="mode-value">'+(key==="defense"?passed+"/4":score)+'</strong></button>';
+            '<span class="mode-name"><i></i><span class="mode-name-copy"><strong>'+escapeHtml(m.name)+'</strong>'+factorNote+'</span></span><span class="mode-track"><i class="mode-fill" style="width:'+score+'%"></i></span><strong class="mode-value">'+(key==="defense"?passed+"/2":score)+'</strong></button>';
         }).join("");
         Array.prototype.forEach.call($("mode-list").querySelectorAll(".mode-row"),function(btn){btn.addEventListener("click",function(){state.selectedMode=btn.dataset.mode;renderModeList();renderModeDetail(state.selectedMode);});});
-      }
-
-      function renderTrendFactorBreakdown(snapshot) {
-        var trend=snapshot.trendLatest||snapshot.trend||{}, candidates=trend.candidates||[], top=candidates[0]||{}, values=top.factors||{};
-        var definitions=[
-          ["structure","趋势结构",20],
-          ["relative_strength","相对强度",25],
-          ["breakout","突破位置",20],
-          ["volume","量能确认",15],
-          ["quality","趋势质量",10],
-          ["pullback","回踩质量",10]
-        ];
-        var date=factorDate(trend), stale=date&&date!==String(snapshot.asOf||"").slice(0,10);
-        var title=top.name?(top.name+(top.code?" · "+top.code:"")):"暂无个股候选";
-        var dateLabel=date?("数据 "+date+(stale?" · 最近收盘":"")):"数据日期待补齐";
-        return '<div class="trend-factor-set"><div class="trend-factor-head"><strong>趋势因子拆解</strong><span>'+escapeHtml(title)+'<br>'+escapeHtml(dateLabel)+'</span></div><div class="trend-factor-grid">'+definitions.map(function(item){
-          var value=valueOrNull(values[item[0]]), width=value===null?0:clamp(value,0,100);
-          return '<div class="trend-factor-item"><div class="trend-factor-line"><span>'+escapeHtml(item[1])+' <small>'+item[2]+'%</small></span><strong>'+escapeHtml(value===null?"—":value.toFixed(1))+'</strong></div><div class="trend-factor-track"><i style="--factor-value:'+width+'%"></i></div></div>';
-        }).join("")+'</div><p class="trend-factor-note">综合分另扣过热惩罚（权重15%）；因子值用于同日横截面排序，不替代趋势宽度和近20日上涨占比门控。</p></div>';
       }
 
       function renderModeDetail(key) {
@@ -1126,12 +858,9 @@
         var points={
           short:[[ecoLabel(s.short,"市场生态"),fmtInt(s.short.limitUp)+"涨停 / "+fmtInt(s.short.limitDown)+"跌停"],["核心反馈",fmtInt(s.short.maxBoards,"板")+" · "+(s.short.basis==="close"?s.short.leaderName:fmtPct(s.short.leaderPremium,2))],[s.short.basis==="close"?"数据口径":"竞价环境",s.short.basis==="close"?"当日收盘复盘":fmtInt(s.short.auctionPoints)+"/50 · 均值"+fmtPct(s.short.meanPremium,2)]],
           etf:[["策略首选",s.etf.pickName+" · "+s.etf.pickTheme],["实时热榜",s.etf.hotName+" · "+s.etf.hotTheme],["一致性",d.sameEtf?"策略与热榜同向":"策略与热榜分化"]],
-          trend:(function(){var t=window.TrendEngine&&window.TrendEngine.analyze?window.TrendEngine.analyze(s):null;return t&&t.directDecision?[["趋势闸门",Math.round(t.score)+"分"],["趋势宽度",t.gate.breadth.toFixed(1)+"%"],["近20日上涨",t.gate.positiveR20.toFixed(1)+"%"]]:[["趋势闸门",Math.round(a.scores.trend)+"分"],["趋势宽度",s.industry.breadth.toFixed(1)+"%"],["行业成交放量",s.industry.ratio.toFixed(2)+"×"]];})(),
-          resonance:[["行业×ETF",d.indEtf?"同向":"分化"],["行业×短线",d.indShort?"同向":"分化"],["ETF×短线",d.etfShort?"同向":"分化"]],
           defense:[["短线可做度",(s.short.score==null?"—":Math.round(s.short.score))+" / 需≥75"],[ecoLabel(s.short,"跌停家数"),fmtInt(s.short.limitDown)],[ecoLabel(s.short,"炸板率"),fmtRate(s.short.failedRate)]]
         }[key];
-        var factorBreakdown=key==="trend"?renderTrendFactorBreakdown(s):"";
-        $("mode-detail").innerHTML='<div class="mode-detail-top"><h3>'+escapeHtml(m.name)+'</h3><span class="detail-badge" style="color:'+m.color+'">'+status+'</span></div><p>'+escapeHtml(m.desc)+'</p><div class="detail-points">'+points.map(function(p){return '<div class="detail-point"><span>'+escapeHtml(p[0])+'</span><strong>'+escapeHtml(p[1])+'</strong></div>';}).join("")+'</div>'+factorBreakdown;
+        $("mode-detail").innerHTML='<div class="mode-detail-top"><h3>'+escapeHtml(m.name)+'</h3><span class="detail-badge" style="color:'+m.color+'">'+status+'</span></div><p>'+escapeHtml(m.desc)+'</p><div class="detail-points">'+points.map(function(p){return '<div class="detail-point"><span>'+escapeHtml(p[0])+'</span><strong>'+escapeHtml(p[1])+'</strong></div>';}).join("")+'</div>';
       }
 
       function valueOrNull(value) {
@@ -1140,84 +869,14 @@
         return Number.isFinite(n)?n:null;
       }
 
-      function meanTop(items, field, limit) {
-        var values=(Array.isArray(items)?items:[]).slice(0,limit||5).map(function(item){return valueOrNull(item&&item[field]);}).filter(function(value){return value!==null;});
-        return values.length?values.reduce(function(sum,value){return sum+value;},0)/values.length:null;
-      }
-
-      function factorDate(data) {
-        return String((data&& (data.data_as_of||data.factor_as_of||data.date))||"").slice(0,10);
-      }
-
-      function styleFactorState(snapshot) {
-        var asOf=String(snapshot.asOf||"").slice(0,10), growth=snapshot.growth||window.GROWTH_FACTOR_SNAPSHOT||{}, dividend=snapshot.dividend||window.DIVIDEND_FACTOR_SNAPSHOT||{};
-        var shortFactor=snapshot.shortFactor||window.SHORT_FACTOR_PREVIEW||{}, trend=snapshot.trendLatest||snapshot.trend||{};
-        var factors=[];
-        var growthItems=growth.candidates||[], growthTop=growthItems[0]||{}, growthScore=meanTop(growthItems,"final_score",5);
-        var growthUniverse=growth.universe||{};
-        factors.push({key:"growth",name:"成长",color:"#2563eb",soft:"#eff4ff",score:growthScore,lead:growthTop.name||"暂无候选",status:growthScore===null?"待更新":factorDate(growth)===asOf?"因子可用":"日期待核对",restricted:growthScore===null||factorDate(growth)!==asOf,link:"./growth_factor.html",evidence:["Top5截面均分 "+(growthScore===null?"—":growthScore.toFixed(1)),"财务有效 "+(growthUniverse.stocks_financial_valid||"—")+" 只 / 主板 "+(growthUniverse.stocks_mainboard||"—")+" 只","成长核心、质量与资讯证据"]});
-
-        var dividendItems=dividend.candidates||[], dividendTop=dividendItems[0]||{}, dividendScore=meanTop(dividendItems,"score",5), dividendUniverse=dividend.universe||{};
-        factors.push({key:"dividend",name:"红利",color:"#b54708",soft:"#fff4e5",score:dividendScore,lead:dividendTop.name||"暂无候选",status:dividendScore===null?"待更新":factorDate(dividend)===asOf?"因子可用":"日期待核对",restricted:dividendScore===null||factorDate(dividend)!==asOf,link:"./dividend_factor.html",evidence:["Top5截面均分 "+(dividendScore===null?"—":dividendScore.toFixed(1)),"有效池 "+(dividendUniverse.valid||"—")+" 只","估值、分红与现金流质量"]});
-
-        var shortItems=shortFactor.candidates||[], shortTop=shortItems[0]||{}, shortScore=meanTop(shortItems,"total",5), shortMarket=valueOrNull((shortFactor.market||{}).score);
-        var shortRestricted=shortScore===null||factorDate(shortFactor)!==asOf||(snapshot.short||{}).allowResearch===false||shortMarket!==null&&shortMarket<45;
-        factors.push({key:"short",name:"短线",color:"#d92d20",soft:"#fff1f0",score:shortScore,lead:shortTop.name||"暂无候选",status:shortScore===null?"待更新":shortRestricted?"生态受约束":"因子可用",restricted:shortRestricted,link:"./shortterm_factor_preview.html",evidence:["Top5截面均分 "+(shortScore===null?"—":shortScore.toFixed(1)),"市场生态 "+(shortMarket===null?"—":shortMarket.toFixed(1))+" 分","重点观察："+(shortTop.action||"待确认")]});
-
-        var trendItems=trend.candidates||[], trendTop=trendItems[0]||{}, trendScore=meanTop(trendItems,"trend_score",5), trendGate=(trend.decision&&trend.decision.gate)||{};
-        var trendBreadth=valueOrNull(trendGate.eligible_ratio);
-        if(trendBreadth!==null) trendBreadth*=100;
-        var trendRestricted=trendScore===null||factorDate(trend)!==asOf||trend.decision&&trend.decision.allow_new_entries===false;
-        factors.push({key:"trend",name:"趋势",color:"#6941c6",soft:"#f4f0ff",score:trendScore,lead:trendTop.name||"暂无候选",status:trendScore===null?"待更新":trendRestricted?"闸门约束":"因子可用",restricted:trendRestricted,link:"./trend_engine.html",evidence:["Top5截面均分 "+(trendScore===null?"—":trendScore.toFixed(1)),"趋势宽度 "+(trendBreadth===null?"—":trendBreadth.toFixed(1)+"%"),"结构 / 相对强度 / 突破 / 量能 / 质量 / 回踩"]});
-        factors.sort(function(a,b){
-          var aRank=a.restricted?-1:0, bRank=b.restricted?-1:0;
-          if(aRank!==bRank) return bRank-aRank;
-          return (b.score===null?-1:b.score)-(a.score===null?-1:a.score);
-        });
-        // 只有未受日期或闸门约束的因子才能成为“研究优先”；全部受约束时不强行选一个。
-        var preferred=factors.find(function(item){return !item.restricted&&item.score!==null;})||null;
-        factors.forEach(function(item){item.preferred=item===preferred;});
-        return {asOf:asOf,factors:factors,preferred:preferred};
-      }
-
-      function renderStyleFactors() {
-        var view=styleFactorState(state.snapshot), preferred=view.preferred;
-        if(!state.analysis.currentAllowed) {
-          preferred=null;
-          view.factors.forEach(function(item){item.preferred=false; item.restricted=true; item.status="历史截面";});
-        }
-        $("style-date").textContent="数据日期 "+(view.asOf||"—");
-        var defensive=!!(state.analysis&&state.analysis.mode==="defense");
-        $("style-lead").textContent=preferred?preferred.name+(defensive?" · 防守期间仅研究":" · 研究优先"):"暂无可用风格";
-        $("style-lead-note").textContent=preferred?preferred.lead+" 是当前该风格的代表候选；"+(defensive?"当前主模式为防守等待，只做研究复核，不新增暴露。":"交易可用性仍需结合上方行情模式和本因子闸门。"):"四个风格因子均受日期或闸门约束，暂不给出研究优先级；可进入各因子页面复核。";
-        if(!state.analysis.currentAllowed) {
-          $("style-lead").textContent="暂停研究排序";
-          $("style-lead-note").textContent="当前模式未确认，以下只列各因子的历史截面。";
-        }
-        $("style-note").textContent="说明：各模块评分只在自身因子内排序；页面不把Top5均分解释成跨因子收益概率，交易可用性仍以行情模式和风险闸门为准。";
-        $("style-grid").innerHTML=view.factors.map(function(item){
-          var score=item.score===null?"—":item.score.toFixed(1), cls="style-card"+(item.preferred?" preferred":"")+(item.restricted?" restricted":"");
-          return '<a class="'+cls+'" href="'+escapeHtml(item.link)+'" style="--style-color:'+item.color+';--style-soft:'+item.soft+';--style-score:'+clamp(item.score===null?0:item.score,0,100)+'%" aria-label="进入'+escapeHtml(item.name)+'因子页面">'+
-            '<div class="style-card-top"><span class="style-card-name"><i></i>'+escapeHtml(item.name)+'因子</span><span class="style-card-state">'+escapeHtml(item.status)+'</span></div>'+
-            '<div class="style-card-score"><strong>'+escapeHtml(score)+'</strong><span>Top5均分</span></div>'+
-            '<div class="style-track" aria-hidden="true"><i></i></div>'+
-            '<div class="style-card-lead"><span>当前代表候选</span><strong>'+escapeHtml(item.lead)+'</strong></div>'+
-            '<div class="style-card-evidence">'+item.evidence.map(function(line){return '<span>'+escapeHtml(line)+'</span>';}).join("")+'</div>'+
-            '<div class="style-card-foot"><span>'+(item.preferred?"当前研究优先":item.restricted?"保留观察":"可进入复核")+'</span><strong>查看因子 →</strong></div></a>';
-        }).join("");
-      }
-
       function renderSwitchGrid() {
         var a=state.analysis, current=a.mode;
-        // 覆盖全部五种模式，按主模式优先级排列；模式说明已在“模式状态”展示，这里只保留切换条件和门控状态。
         var triggers={
-          resonance:"行业、ETF和短线同时指向同一方向，三套门控均通过",
           short:"短线可做度≥75且无风险项，生态、竞价和核心辨识度继续成立",
-          trend:"趋势宽度≥8%且近20日上涨占比≥50%，个股出现健康延续或缩量回踩",
           etf:"ETF运行模式转为进攻，策略首选与热榜同向并持续放量",
           defense:"所有进攻模式未通过门控，或跌停、炸板重新扩张"
         };
-        $("switch-grid").innerHTML=(a.priority||["resonance","short","trend","etf","defense"]).map(function(key){
+        $("switch-grid").innerHTML=(a.priority||["short","etf","defense"]).map(function(key){
           var active=a.currentAllowed&&key===current, passed=a.currentAllowed&&(key==="defense"||!!a.eligible[key]);
           var tag=!a.currentAllowed?"待复核":active?"当前":key==="defense"?"兜底":passed?"已通过":"未通过";
           return '<article class="switch-card '+(active?'current':'')+'"><div class="switch-card-head"><h3>'+escapeHtml(MODE_META[key].name)+'</h3><span class="switch-state '+(active?'is-current':passed?'is-pass':'is-fail')+'">'+escapeHtml(tag)+'</span></div><span class="trigger">切换条件：'+escapeHtml(triggers[key])+'</span></article>';
@@ -1278,20 +937,19 @@
       function loadLocal() {
         if(state.analysis&&state.analysis.currentAllowed&&dataFreshness(state.snapshot).blocked) render(state.snapshot,state.source);
         if(state.refreshInFlight) return state.refreshInFlight;
+        if (window.MarketWatch) window.MarketWatch.refresh();
         state.lastRefreshAttempt=Date.now();
         $("refresh").disabled=true; $("load-note").classList.remove("show");
         return state.refreshInFlight=Promise.all([
           fetchJson("../outputs/shortterm_signal.json"), fetchJson("../outputs/industry_flow_latest.json"),
           fetchCsv("../outputs/etf_rotation_pick.csv"), fetchCsv("../outputs/etf_rotation_rank.csv"), fetchCsv("../outputs/etf_hot_rank.csv"),
-          fetchJson("../outputs/trend_engine.json").catch(function(){return null;}),
           fetchJson("../outputs/latest_market_review.json").catch(function(){return null;}),
-          fetchJson("../outputs/dividend_factor_snapshot.json").catch(function(){return window.DIVIDEND_FACTOR_SNAPSHOT||null;}),
           fetchJson("../outputs/dashboard_status.json").catch(function(){return window.DASHBOARD_STATUS||null;}),
           fetchJson("../outputs/shortterm_factor_preview.json").catch(function(){return window.SHORT_FACTOR_PREVIEW||null;}),
-          fetchJson("../outputs/growth_factor_snapshot.json").catch(function(){return window.GROWTH_FACTOR_SNAPSHOT||null;}),
-          fetchJson("../outputs/news_signal.json").catch(function(){return window.NEWS_SIGNAL||null;})
+          fetchJson("../outputs/news_signal.json").catch(function(){return window.NEWS_SIGNAL||null;}),
+          fetchJson("../outputs/leader_dip.json").catch(function(){return window.LEADER_DIP_DATA||null;})
         ]).then(function(all){
-          var sig=all[0],indData=all[1],picks=all[2],ranks=all[3],hots=all[4],trendData=all[5],latestReview=all[6],dividendData=all[7],dashboardStatus=all[8],shortFactor=all[9],growthData=all[10],newsData=all[11];
+          var [sig,indData,picks,ranks,hots,latestReview,dashboardStatus,shortFactor,newsData,leaderDip]=all;
           var statusEtf=((dashboardStatus&&dashboardStatus.modules)||[]).filter(function(item){return item.key==="etf";})[0]||{};
           var shortView=buildShortView(sig,latestReview,shortFactor);
           var industryDate=String(indData.data_as_of||"").slice(0,10), etfDate=String(statusEtf.data_as_of||"").slice(0,10);
@@ -1300,32 +958,13 @@
           var latest=(indData.rows||[]).filter(function(r){return String(r.date).slice(0,10)===(industryDate||asOf);}).sort(function(a,b){return num(b.turnover_share)-num(a.turnover_share);});
           var top=latest[0]||{}; var pick=picks[0]||{}; var hot=hots[0]||{};
           var rankMap={}; ranks.forEach(function(r){rankMap[String(r.code||"")]=r;}); var hotRank=rankMap[String(hot.code||"")]||{};
-          var trend=trendData&&trendData.universe&&trendData.universe.board==="mainboard"&&Array.isArray(trendData.candidates)&&String(trendData.data_as_of||trendData.date||asOf).slice(0,10)===String(asOf).slice(0,10)?{
-            data_as_of:String(trendData.data_as_of||trendData.date||asOf).slice(0,10),
-            generated_at:trendData.generated_at||null,
-            universe:trendData.universe,
-            historyAvailable:trendData.history_available===true||trendData.historyAvailable===true,
-            source:(trendData.source||"本地趋势因子文件")+" · "+(trendData.universe.name||"沪深主板"), candidates:trendData.candidates,
-            profit_effect_available:trendData.profit_effect_available===true,
-            profit_effect:trendData.profit_effect||null,
-            decision:trendData.decision||null,
-            gated_strategies:trendData.gated_strategies||null
-          }:{
-            historyAvailable:false,
-            source:"未接入沪深主板全市场日线",
-            candidates:[]
-          };
           var snapshot={asOf:String(asOf).slice(0,10),generatedAt:(dashboardStatus&&dashboardStatus.updated_at)||(latestReview&&latestReview.updated_at)||(sig&&sig.generated_at)||asOf,
             dataDates:{short:shortView.data_as_of,industry:industryDate,etf:etfDate},
             short:shortView,
             shortFactor:shortFactor||window.SHORT_FACTOR_PREVIEW||null,
             industry:{name:top.industry||"—",share:num(top.turnover_share),breadth:num(top.total_count)?num(top.up_count)/num(top.total_count)*100:0,ratio:num(top.turnover_ratio),return1d:num(top.return_1d),benchmark1d:num(top.benchmark_1d)},
             etf:{mode:pick.mode||"—",pickName:pick.name||"—",pickTheme:pick.theme||"—",pickScore:num(pick.score),hotName:hot.name||"—",hotTheme:hotRank.theme||hot.name||"—",hotHeat:num(hot.heat)},
-            trend:trend,
-            trendLatest:trendData||null,
-            growth:growthData||window.GROWTH_FACTOR_SNAPSHOT||null,
-            dividend:dividendData||window.DIVIDEND_FACTOR_SNAPSHOT||null,
-            dashboardStatus:dashboardStatus,latestReview:latestReview,news:newsData||window.NEWS_SIGNAL||null};
+            dashboardStatus:dashboardStatus,latestReview:latestReview,news:newsData||window.NEWS_SIGNAL||null,leaderDip:leaderDip};
           render(snapshot,"live");
         }).catch(function(err){
           if(state.source==="live") {
@@ -1370,8 +1009,6 @@
           var hotRank=rankMap[String(hot.code||"")]||{};
           FALLBACK.etf={mode:pick.mode||"—",pickName:pick.name||"—",pickTheme:pick.theme||"—",pickScore:num(pick.score),hotName:hot.name||"—",hotTheme:hotRank.theme||hot.name||"—",hotHeat:num(hot.heat)};
         }
-        FALLBACK.growth=window.GROWTH_FACTOR_SNAPSHOT||null;
-        FALLBACK.dividend=window.DIVIDEND_FACTOR_SNAPSHOT||null;
         FALLBACK.shortFactor=window.SHORT_FACTOR_PREVIEW||null;
         FALLBACK.dashboardStatus=window.DASHBOARD_STATUS||null;
         FALLBACK.latestReview=window.LATEST_MARKET_REVIEW||null;
@@ -1386,11 +1023,6 @@
         // 与在线加载一致：基准日取核心模块中最新的日期。
         FALLBACK.asOf=latestDate([FALLBACK.latestReview&&FALLBACK.latestReview.data_as_of,FALLBACK.dataDates.short,FALLBACK.dataDates.industry,FALLBACK.dataDates.etf])||FALLBACK.asOf;
         FALLBACK.generatedAt=(FALLBACK.dashboardStatus&&FALLBACK.dashboardStatus.updated_at)||(FALLBACK.latestReview&&FALLBACK.latestReview.updated_at)||FALLBACK.generatedAt;
-        var trendData=window.TREND_ENGINE_SNAPSHOT;
-        FALLBACK.trendLatest=trendData||null;
-        if(trendData&&trendData.universe&&trendData.universe.board==="mainboard"&&Array.isArray(trendData.candidates)&&String(trendData.data_as_of||trendData.date||FALLBACK.asOf).slice(0,10)===String(FALLBACK.asOf).slice(0,10)) {
-          FALLBACK.trend={data_as_of:String(trendData.data_as_of||trendData.date||FALLBACK.asOf).slice(0,10),generated_at:trendData.generated_at||null,universe:trendData.universe,historyAvailable:trendData.history_available===true||trendData.historyAvailable===true,source:(trendData.source||"本地趋势因子文件")+" · "+(trendData.universe.name||"沪深主板"),candidates:trendData.candidates,profit_effect_available:trendData.profit_effect_available===true,profit_effect:trendData.profit_effect||null,decision:trendData.decision||null,gated_strategies:trendData.gated_strategies||null};
-        }
       }
 
       $("refresh").addEventListener("click",function(){if(location.protocol==="file:") location.reload(); else loadLocal();});
@@ -1413,6 +1045,6 @@
       document.addEventListener("visibilitychange",refreshVisible);
     })();
   </script>
-  <script src="./dashboard_nav.js?v=20260831"></script>
+  <script src="./dashboard_nav.js?v=20261214-six"></script>
 </body>
 </html>

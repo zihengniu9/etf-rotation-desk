@@ -34,7 +34,7 @@ button{font:inherit} .shell{width:min(1440px,100%);margin:0 auto;padding:30px 32
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.glass{background:#fff}}
  .lane{display:inline-block;margin-right:5px;padding:1px 5px;border-radius:4px;background:var(--blue-soft);color:var(--blue);font-size:9.5px;font-weight:800}.lane.discovery{background:var(--warn-soft);color:var(--warn)}.lane.leader{background:var(--up-soft);color:var(--danger)}
 </style>
-<link rel="stylesheet" href="./red_theme.css?v=20260831-nav-stable3">
+<link rel="stylesheet" href="./red_theme.css?v=20261214-six">
 </head>
 <body>
 <div class="shell">
@@ -43,14 +43,11 @@ button{font:inherit} .shell{width:min(1440px,100%);margin:0 auto;padding:30px 32
     <a class="dashboard-tab" href="./index.html">ETF轮动</a>
     <a class="dashboard-tab" href="./industry_mainline_dashboard.html">行业主线</a>
     <a class="dashboard-tab" href="./shortterm_dashboard.html">短线观察</a>
-    <a class="dashboard-tab" href="./trend_engine.html">趋势因子</a>
-    <a class="dashboard-tab" href="./growth_factor.html">成长因子</a>
-    <a class="dashboard-tab" href="./dividend_factor.html">红利因子</a>
     <a class="dashboard-tab active" href="./shortterm_factor_preview.html" aria-current="page">短线因子</a>
     <a class="dashboard-tab" href="./market_mode.html#daily-review">每日复盘</a>
   </nav>
   <header class="head">
-    <div><div class="kicker">SHORT-TERM FACTOR RADAR</div><h1>M / S / E / Q 短线因子雷达</h1><p>短线核心池 + 龙头观察池 → 次日竞价验证 · 研究型排序，不直接构成交易指令</p></div>
+    <div><div class="kicker">SHORT-TERM FACTOR RADAR</div><h1>短线因子</h1><p>短线核心池 + 龙头观察池 → 次日竞价验证 · 研究型排序，不直接构成交易指令</p></div>
     <div class="meta"><span class="chip demo">● 盘后快照 · T+1验证</span><span class="chip">信号日 <strong id="signal-date">—</strong></span><span class="chip">因子日 <strong id="factor-date">—</strong></span></div>
   </header>
 
@@ -59,7 +56,7 @@ button{font:inherit} .shell{width:min(1440px,100%);margin:0 auto;padding:30px 32
     <div class="market-stats"><div class="stat"><label>仓位上限</label><b id="position-cap">—</b><small>由 M 层控制</small></div><div class="stat"><label>生态分</label><b id="eco-score">—</b><small>涨跌停 / 炸板</small></div><div class="stat"><label>竞价与龙头</label><b id="auction-score">—</b><small>只作状态确认</small></div></div>
   </section>
 
-  <section class="glass panel" style="margin-top:18px" aria-labelledby="factor-title"><div class="section-head"><h2 id="factor-title">因子覆盖与解释</h2><span class="hint">唯一 P0：市场是否允许交易；个股分数只用于候选排序</span></div><div class="factor-grid" id="factor-grid"></div></section>
+  <section class="glass panel" style="margin-top:18px" aria-labelledby="factor-title"><div class="section-head"><h2 id="factor-title">因子覆盖与解释</h2><span class="hint">M / S / E / Q · 候选排序</span></div><div class="factor-grid" id="factor-grid"></div></section>
 
   <div class="grid">
     <section class="content" aria-labelledby="candidate-title"><div class="section-head"><h2 id="candidate-title">候选观察池</h2><div class="toolbar"><button class="tool active" data-filter="all">全部</button><button class="tool" data-filter="watch">可观察</button><button class="tool" data-filter="skip">放弃项</button></div></div><div class="table-wrap"><table><thead><tr><th>#</th><th>股票 / 题材</th><th>M</th><th>S</th><th>E</th><th>Q</th><th>综合</th><th>状态</th></tr></thead><tbody id="candidate-body"></tbody></table></div><div class="detail" id="detail" hidden></div></section>
@@ -106,6 +103,6 @@ button{font:inherit} .shell{width:min(1440px,100%);margin:0 auto;padding:30px 32
   });
 })();
 </script>
-  <script src="./dashboard_nav.js?v=20260831"></script>
+  <script src="./dashboard_nav.js?v=20261214-six"></script>
 </body>
 </html>

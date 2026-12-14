@@ -32,10 +32,10 @@
 }
 
 body {
-  background:
-    radial-gradient(circle at 5% 0%, rgb(255 219 221 / .42), transparent 30rem),
-    radial-gradient(circle at 95% 8%, rgb(255 235 222 / .46), transparent 26rem),
-    linear-gradient(145deg, #fffafb 0%, #f7f8fb 53%, #f1f4f7 100%) !important;
+  background: #f4f6f9 !important;
+  color: #192435;
+  font-family: "Microsoft YaHei","PingFang SC",system-ui,sans-serif !important;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* 所有页面导航统一为短线看板的圆角、红色选中态。 */
@@ -320,61 +320,6 @@ tbody tr.selected,
   }
 }
 
-/*
- * 一级导航在中窄视口重排，禁止要求用户反复横向拖动。
- * 9 个固定入口：桌面/Pad 为九列一行，手机为 3x3。
- */
-@media (max-width: 1180px) {
-  .dashboard-tabs,
-  .tabs {
-    display: grid !important;
-    grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
-    grid-auto-rows: 40px !important;
-    align-items: stretch !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 50px !important;
-    min-height: 50px !important;
-    overflow: hidden !important;
-    scrollbar-width: none !important;
-    transform: none !important;
-  }
-
-  .dashboard-tabs::-webkit-scrollbar,
-  .tabs::-webkit-scrollbar {
-    display: none !important;
-  }
-
-  .dashboard-tab,
-  .tab {
-    justify-content: center !important;
-    width: auto !important;
-    min-width: 0 !important;
-    height: 40px !important;
-    min-height: 40px !important;
-    padding: 0 8px !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    transform: none !important;
-  }
-}
-
-@media (max-width: 700px) {
-  .dashboard-tabs,
-  .tabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    grid-auto-rows: 42px !important;
-    height: 134px !important;
-    min-height: 134px !important;
-  }
-
-  .dashboard-tab,
-  .tab {
-    min-height: 42px !important;
-    padding: 0 6px !important;
-    font-size: 12px !important;
-  }
-}
 
 @media (prefers-reduced-transparency: reduce) {
   body {
@@ -384,16 +329,23 @@ tbody tr.selected,
 
 /* 最终一级导航契约：每个入口占据自己的完整网格单元，旧页面样式不得改变其宽度。 */
 .dashboard-tabs {
+  position:relative !important;
+  top:auto !important;
+  z-index:4;
+  margin:0 !important;
+  padding:4px !important;
+  border-radius:12px !important;
+  background:#fff !important;
   display: grid !important;
-  grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
-  grid-auto-rows: 40px !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  grid-auto-rows: 44px !important;
   align-items: stretch !important;
   justify-items: stretch !important;
   gap: 5px !important;
   width: 100% !important;
   max-width: none !important;
-  height: 50px !important;
-  min-height: 50px !important;
+  height: 54px !important;
+  min-height: 54px !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
   overflow: hidden !important;
@@ -401,6 +353,9 @@ tbody tr.selected,
 }
 
 .dashboard-tabs > .dashboard-tab {
+  font:600 14px/1.3 "Microsoft YaHei","PingFang SC",system-ui,sans-serif !important;
+  border-radius:8px !important;
+  letter-spacing:0 !important;
   display: flex !important;
   flex: none !important;
   align-items: center !important;
@@ -410,8 +365,8 @@ tbody tr.selected,
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
-  height: 40px !important;
-  min-height: 40px !important;
+  height: 44px !important;
+  min-height: 44px !important;
   margin: 0 !important;
   padding: 0 8px !important;
   overflow: hidden !important;
@@ -436,17 +391,107 @@ tbody tr.selected,
 @media (max-width: 700px) {
   .dashboard-tabs {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    grid-auto-rows: 42px !important;
-    width: calc(100vw - 32px) !important;
-    max-width: calc(100vw - 32px) !important;
-    height: 134px !important;
-    min-height: 134px !important;
+    grid-auto-rows: 44px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 103px !important;
+    min-height: 103px !important;
   }
 
   .dashboard-tabs > .dashboard-tab {
-    height: 42px !important;
-    min-height: 42px !important;
+    height: 44px !important;
+    min-height: 44px !important;
     padding: 0 6px !important;
-    font-size: 12px !important;
+    font-size: 13px !important;
   }
+}
+
+/* Shared layout for the six workspaces. Keep dense tables scrollable inside the panel. */
+body > .shell {
+  box-sizing: border-box;
+  width: min(1360px, calc(100% - 48px)) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 20px 0 48px !important;
+}
+.shell :is(button, input, select) { font-family: inherit; }
+.shell :is(h1, h2, h3, strong, b) { letter-spacing: 0 !important; }
+.shell > header {
+  display: flex;
+  gap: 12px 22px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 20px 0 16px !important;
+  padding: 0 !important;
+  min-height: 40px;
+}
+.shell > header > div:first-child { min-width: 0; flex: 1 1 320px; }
+.shell > header :is(.eyebrow, .kicker) { display: none; }
+.shell > header h1 {
+  font-size: 26px !important;
+  font-weight: 780;
+  line-height: 1.3 !important;
+  margin: 0 !important;
+}
+.shell > header :is(.subtitle, h1 + p) {
+  font-size: 13px !important;
+  line-height: 1.6;
+  margin: 4px 0 0;
+  color: #59687c;
+}
+.shell > header :is(.data-state, .meta) { display: flex; flex-wrap: wrap; gap: 7px; max-width: 100%; }
+.shell > header :is(.pill,.chip) { font-size: 12px; min-height: 30px; }
+.shell .section-head h2, .shell .panel h2, .shell .side h2 { font-size: 18px; line-height: 1.4; }
+.shell :is(.panel,.anchor,.side,.content,.stat-grid>.stat,.watch-research,.watch-band,.watch-holdings) {
+  border-radius: 12px !important;
+  border: 1px solid #e0e5eb !important;
+  background: #fff !important;
+  box-shadow: 0 3px 12px rgb(29 47 70 / .035) !important;
+}
+.shell .anchor::before { display: none; }
+.shell :is(.module-card,.data-health-card,.switch-card,.stat,.decision-card,.factor,.detail-point) {
+  border-radius: 8px;
+}
+.shell :is(.hero,.market-main,.grid,.grid > *, .side-stack, .factor-grid > *, .content, .table-wrap, .market-stats > *) {
+  min-width: 0;
+}
+.shell .table-wrap { overflow-x: auto; max-width: 100%; }
+.shell .grid .content table { min-width: 680px; }
+.shell .grid .content .stock { white-space: normal; min-width: 142px; overflow-wrap: anywhere; }
+.shell .grid .content :is(th, .stock small, .mini) { font-size: 12px; }
+.shell .grid .content :is(th, td) { padding-inline: 6px; }
+.shell .module-grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.shell :is(.module-card,.module-card-title) { min-width: 0; }
+.shell .module-card-eyebrow { display: none; }
+.shell .module-card { min-height: 128px; padding: 14px; gap: 8px; }
+.shell .module-card-title strong { font-size: 16px; }
+.shell .module-card-foot { align-items:flex-start; flex-wrap:wrap; gap:5px; }
+.shell :is(.tool,.refresh) { min-height: 40px; }
+body.review-view .shell > :not(.dashboard-tabs,.topbar,.loading-note,#review-heading,#daily-review,.footer) { display:none; }
+body.review-view #daily-review { scroll-margin-top: 360px; }
+body.review-view #review-heading { margin-top: 12px; }
+body.review-view #daily-review-title { display: none; }
+@media (max-width: 1050px) {
+  .shell .module-grid { grid-template-columns: repeat(auto-fit,minmax(205px,1fr)); }
+  .shell .grid, .shell .glass.hero { grid-template-columns: minmax(0,1fr); }
+  .shell > header :is(.data-state,.meta) { justify-content: flex-start; }
+}
+@media (max-width: 700px) {
+  body > .shell { width: calc(100% - 24px) !important; padding-top: 12px !important; }
+  .shell > header { margin: 16px 0 12px !important; align-items: flex-start; flex-direction: column; gap: 10px; }
+  .shell > header > div:first-child { flex: none; }
+  .shell > header h1 { font-size: 23px !important; }
+  .shell .module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .shell .module-card { padding: 11px; }
+  .shell .module-card-title strong { font-size: 15px; }
+  .shell .section-head { flex-wrap:wrap; gap: 8px; }
+  .shell :is(.panel,.anchor,.side,.content) { border-radius: 10px !important; }
+  .shell .content { padding: 12px; }
+  .shell .market-stats { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .shell .market-stats .stat { padding: 9px 7px; overflow-wrap: anywhere; }
+  .shell .market-stats .stat b { font-size: 19px; }
+  .shell .grid .toolbar { flex-wrap: wrap; }
+  .shell .grid .section-head h2 { white-space: normal; }
+  .shell #market-title { font-size: 21px; }
 }

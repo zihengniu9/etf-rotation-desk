@@ -88,6 +88,7 @@ function Invoke-Morning([string]$TargetDate) {
   if (-not (Test-Path -LiteralPath $signal)) { throw "short-term signal generator not found: $signal" }
   Invoke-Step "short-term 09:25 signal" $Python @($signal, "--date", $TargetDate)
   Invoke-Step "news signal" $Python @("scripts/update_news_signal.py")
+  Invoke-Step "market watch overseas" $Python @("scripts/update_market_watch.py", "--overseas") 180
   Invoke-Step "dashboard status" $Python @("scripts/build_dashboard_status.py")
   Invoke-Step "static site build" $Python @("scripts/build_static_site.py")
 }
@@ -190,6 +191,7 @@ function Invoke-Close([string]$TargetDate) {
   Invoke-Step "short-term live snapshot" $Python @("scripts/build_shortterm_live.py")
   Invoke-Step "short-term rule plan" $Python @("scripts/build_shortterm_plan.py")
   Invoke-Step "news signal" $Python @("scripts/update_news_signal.py")
+  Invoke-Step "market watch" $Python @("scripts/update_market_watch.py") 480
   Invoke-Step "dashboard status" $Python @("scripts/build_dashboard_status.py")
   Invoke-Step "static site build" $Python @("scripts/build_static_site.py")
 }

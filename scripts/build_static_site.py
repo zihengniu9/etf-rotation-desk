@@ -8,13 +8,14 @@ from build_etf_local_fallback import build_payload, write_payload
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
+RETIRED = ("trend_engine*", "growth_factor*", "dividend_factor*")
 
 
 def copy_path(name: str) -> None:
     source = ROOT / name
     target = DIST / name
     if source.is_dir():
-        shutil.copytree(source, target)
+        shutil.copytree(source, target, ignore=shutil.ignore_patterns(*RETIRED))
     else:
         shutil.copy2(source, target)
 
@@ -24,6 +25,8 @@ def copy_outputs() -> None:
     output_target.mkdir(parents=True, exist_ok=True)
     for pattern in ("*.csv", "*.json", "*.js"):
         for source in sorted((ROOT / "outputs").glob(pattern)):
+            if any(source.match(retired) for retired in RETIRED):
+                continue
             shutil.copy2(source, output_target / source.name)
     write_payload(output_target / "etf_local_data.js", build_payload(ROOT / "outputs"))
 

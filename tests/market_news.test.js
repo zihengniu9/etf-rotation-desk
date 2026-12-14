@@ -52,11 +52,11 @@ assert.equal(context.newsView(news("unknown")).applied, false, "Unsupported gate
 
 context.window.TrendEngine = {analyze: () => ({score: 80, historyAvailable: true, status: "ready", blockers: []})};
 const aligned = {short: {...short, score: 80}, industry: {...base.industry, name: "半导体"}, etf: {...base.etf, pickTheme: "半导体", hotTheme: "半导体"}};
-assert.equal(context.analyze(aligned).mode, "resonance");
-assert.equal(context.analyze({...aligned, news: news("caution")}).mode, "short", "Caution cancels resonance but retains the highest eligible standalone mode");
+assert.equal(context.analyze(aligned).mode, "short");
+assert.equal(context.analyze({...aligned, news: news("caution")}).mode, "short", "Caution retains the highest eligible standalone mode");
 const allBlocked = context.analyze({...aligned, news: news("block")});
 assert.equal(allBlocked.mode, "defense");
-assert.deepEqual(Array.from(allBlocked.newsBlocks, item => item.mode), ["short", "etf", "trend"]);
+assert.deepEqual(Array.from(allBlocked.newsBlocks, item => item.mode), ["short", "etf"]);
 delete context.window.TrendEngine;
 
 const defenseBase = {...base, etf: {...base.etf, mode: "defense"}};

@@ -76,6 +76,9 @@ assert.ok(incompleteWithoutManifest.degraded.includes("行情复盘取数不完�
 const falselyCurrentReview = context.dataFreshness({asOf: "2026-09-11", short: close, dataDates: {short: "2026-09-11", industry: "2026-09-11", etf: "2026-09-11"}, latestReview: {market_evidence: {complete: false}}, dashboardStatus: {modules: health.modules.concat([{key: "review", title: "行情复盘", state: "current"}])}});
 assert.deepEqual(Array.from(falselyCurrentReview.degraded), ["行情复盘更新失败"], "Review evidence must override an optimistic status manifest without duplicate warnings");
 const base = {short: close, industry: {name: "a", share: 1, breadth: 1, ratio: 0.5}, etf: {mode: "defense", pickTheme: "a", hotTheme: "a", pickScore: 0.99}};
+const retired = ["growth", "dividend", "trend"].map(key => ({key, state:"error"}));
+const active = context.healthModules({dashboardStatus:{modules:[...retired, {key:"short", state:"current"}]}});
+assert.deepEqual(Array.from(active, row=>row.key), ["short"]);
 assert.equal(context.analyze(base).mode, "defense", "Highest relative score cannot bypass a module's entry conditions");
 const risky = context.buildShortView(signal, {...review, market: {...review.market, limit_down: 21}}, {...factor, market: {score: 90}});
 assert.equal(risky.allowResearch, false);

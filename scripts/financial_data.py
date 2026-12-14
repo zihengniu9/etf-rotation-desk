@@ -13,7 +13,8 @@ from pathlib import Path
 from build_dashboard_status import RUN_TZ, latest_completed_trading_day
 
 
-def fetch_all(query_function, query: str, *, page_size: int = 1000, timeout: int = 90) -> dict:
+def fetch_all(query_function, query: str, *, page_size: int = 1000, timeout: int = 90,
+              code_field: str = "股票代码") -> dict:
     rows, seen, expected = [], set(), None
     columns = []
     for page in range(1, 101):
@@ -42,7 +43,7 @@ def fetch_all(query_function, query: str, *, page_size: int = 1000, timeout: int
             raise RuntimeError("Financial query changed or has invalid rows; snapshot kept intact")
         expected = count
         for row in batch:
-            code = str(row.get("股票代码") or "")
+            code = str(row.get(code_field) or "")
             if not code or code in seen:
                 raise RuntimeError(f"Financial query has missing/duplicate code {code!r} on page {page}, rows={len(rows)}, total={expected}")
             seen.add(code)

@@ -184,6 +184,32 @@ def classify(item: NewsItem, now: datetime) -> dict | None:
     }
 
 
+def macro_alerts(items: Iterable[NewsItem], now: datetime) -> list[dict]:
+    # Select from the full deduplicated feed, not just headlines scored by the trading gate.
+    topics = {
+        "货币政策": r"加息|降息|降准|美联储|央行|利率决议|LPR|FOMC",
+        "外围形势": (r"关税|制裁|出口管制|停火|空袭|中东|俄乌|冲突|霍尔木兹|OPEC|"
+                  r"美国国务院|(?:美国|英国|德国|法国|日本|俄罗斯|韩国|加拿大|澳大利亚|印度|美|英|俄)财政部"),
+        "宏观数据": r"非农|通胀|CPI|PPI|PMI|国内生产总值|GDP|社融",
+        "国内政策": r"国务院|政治局会议|中央经济工作会议|财政部|国家发改委|证监会(?:发布|印发|出台|修订|：)|扩大内需|专项债",
+    }
+    groups = {topic: [] for topic in topics}
+    for item in sorted(items, key=lambda x: (x.level, x.published_at), reverse=True):
+        title = headline(item)
+        if not now - timedelta(hours=24) <= item.published_at <= now or RECAP_PATTERN.search(title):
+            continue
+        for topic, pattern in topics.items():
+            if re.search(pattern, title, re.I):
+                if len(groups[topic]) < 4:
+                    groups[topic].append({
+                        "topic": topic, "title": title, "source": item.source, "url": item.url,
+                        "published_at": item.published_at.isoformat(timespec="minutes"),
+                    })
+                break
+    return sorted((row for group in groups.values() for row in group),
+                  key=lambda row: row["published_at"], reverse=True)
+
+
 def aggregate(items: Iterable[NewsItem], now: datetime, sources: list[dict], lookback_hours: int = LOOKBACK_HOURS) -> dict:
     start = now - timedelta(hours=lookback_hours)
     window = [item for item in items if start <= item.published_at <= now + timedelta(minutes=5)]
@@ -245,4 +271,5 @@ def aggregate(items: Iterable[NewsItem], now: datetime, sources: list[dict], loo
         },
         "themes": themes,
         "items": important,
+        "macro_alerts": macro_alerts(unique, now),
     }

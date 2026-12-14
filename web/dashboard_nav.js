@@ -6,9 +6,6 @@
     { key: "etf", label: "ETF轮动", href: "./index.html" },
     { key: "industry", label: "行业主线", href: "./industry_mainline_dashboard.html" },
     { key: "short", label: "短线观察", href: "./shortterm_dashboard.html" },
-    { key: "trend", label: "趋势因子", href: "./trend_engine.html" },
-    { key: "growth", label: "成长因子", href: "./growth_factor.html" },
-    { key: "dividend", label: "红利因子", href: "./dividend_factor.html" },
     { key: "short-factor", label: "短线因子", href: "./shortterm_factor_preview.html" },
     { key: "review", label: "每日复盘", href: "./market_mode.html#daily-review" },
   ];
@@ -19,15 +16,17 @@
     if (file === "index.html" || file === "etf_rotation.html") return "etf";
     if (file === "industry_mainline_dashboard.html") return "industry";
     if (file === "shortterm_dashboard.html") return "short";
-    if (file === "trend_engine.html") return "trend";
-    if (file === "growth_factor.html") return "growth";
-    if (file === "dividend_factor.html") return "dividend";
     if (file === "shortterm_factor_preview.html") return "short-factor";
     return "market";
   }
 
   function render() {
     var current = activeKey();
+    if (document.body) {
+      document.body.classList.toggle("review-view", current === "review");
+      const title = document.getElementById("home-heading");
+      if (title) title.textContent = current === "review" ? "每日复盘" : "行情模式";
+    }
     Array.prototype.forEach.call(document.querySelectorAll(".dashboard-tabs"), function (nav) {
       nav.setAttribute("aria-label", "统一看板导航");
       nav.innerHTML = items.map(function (item) {
