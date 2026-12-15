@@ -1,6 +1,6 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v1",
-  "updated_at": "2026-12-15T09:31:00+08:00",
+  "updated_at": "2026-12-15T10:08:30+08:00",
   "reference_date": "2026-12-14",
   "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
   "summary": {
@@ -37,7 +37,7 @@ window.DASHBOARD_STATUS = {
       "title": "行业主线",
       "href": "./industry_mainline_dashboard.html",
       "state": "current",
-      "data_as_of": "2026-12-14",
+      "data_as_of": "2026-12-15",
       "coverage": "252 个历史日 · 22680 行",
       "source": "行业成分股行情与资金承载",
       "note": "行业主线数据已成功刷新",
@@ -48,8 +48,8 @@ window.DASHBOARD_STATUS = {
       "title": "ETF轮动",
       "href": "./index.html",
       "state": "current",
-      "data_as_of": "2026-12-14",
-      "coverage": "排名 65 只 · 实时报价 224 只",
+      "data_as_of": "2026-12-15",
+      "coverage": "排名 58 只 · 实时报价 219 只",
       "source": "ETF策略池与行情报价",
       "note": "策略首选与热榜保持双口径",
       "cadence": "交易时段与收盘"
@@ -93,9 +93,9 @@ window.DASHBOARD_STATUS = {
       "href": "./market_mode.html#news-panel",
       "state": "current",
       "data_as_of": "2026-12-15",
-      "coverage": "相关快讯 1365 条 · 源 2/3",
+      "coverage": "相关快讯 717 条 · 源 2/3",
       "source": "财联社 / 东方财富 / 新浪财经 7×24",
-      "note": "重大利空：商务部公告2026年第68号 公布将德国辛德豪瑟材料有限公司移出出口管制管控名单",
+      "note": "重要利空：港股成交不足2000亿 都怪美股“加时”？",
       "cadence": "早盘09:28、盘中、收盘后"
     }
   ]
