@@ -101,7 +101,7 @@ class FinancialCollectionTests(unittest.TestCase):
                 dividend.main()
             self.assertEqual(json.loads(output.read_text())["data_as_of"], "2026-10-22")
 
-    def test_latest_failed_attempt_is_visible_without_changing_snapshot_date(self):
+    def test_retired_financial_failure_is_recorded_separately_from_live_dashboard(self):
         with tempfile.TemporaryDirectory() as directory:
             outputs = Path(directory)
             (outputs / "growth_factor_snapshot.json").write_text(json.dumps({"data_as_of": "2026-10-27"}), encoding="utf-8")
@@ -110,9 +110,11 @@ class FinancialCollectionTests(unittest.TestCase):
             with mock.patch.object(status_builder, "OUTPUTS", outputs):
                 status_builder.main(now=now)
             report = json.loads((outputs / "dashboard_status.json").read_text(encoding="utf-8"))
-            module = next(item for item in report["modules"] if item["key"] == "growth")
-            self.assertEqual(module["state"], "error")
-            self.assertEqual(module["data_as_of"], "2026-10-27")
+            self.assertNotIn("growth", {item["key"] for item in report["modules"]})
+            attempts = json.loads((outputs / "financial_update_status.json").read_text(encoding="utf-8"))
+            self.assertEqual(attempts["growth"]["result"], "error")
+            old = json.loads((outputs / "growth_factor_snapshot.json").read_text(encoding="utf-8"))
+            self.assertEqual(old["data_as_of"], "2026-10-27")
 
 
 if __name__ == "__main__":

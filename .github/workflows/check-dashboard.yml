@@ -1,0 +1,35 @@
+name: Check published dashboard closes
+
+on:
+  schedule:
+    - cron: "51 10 * * 1-5" # Beijing 18:51
+    - cron: "47 14 * * 1-5" # Beijing 22:47
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: dashboard-close-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check dates, market coverage and public files
+        id: check
+        run: python scripts/verify_dashboard_pages.py --attempts 3
+      - name: Retry an out-of-sync Pages deployment
+        if: failure() && steps.check.outputs.redeploy == 'true'
+        run: gh workflow run deploy-pages.yml --ref main
+      - name: Retry an incomplete leader snapshot
+        if: failure() && steps.check.outputs.leader == 'true'
+        run: gh workflow run leader-dip-daily.yml --ref main

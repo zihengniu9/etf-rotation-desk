@@ -1,36 +1,39 @@
 window.DASHBOARD_STATUS = {
-  "version": "dashboard-status-v1",
-  "updated_at": "2026-12-15T11:38:53+08:00",
+  "version": "dashboard-status-v2",
+  "updated_at": "2026-12-15T12:25:54+08:00",
   "reference_date": "2026-12-14",
-  "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
+  "calendar_notice": "2027 年暂按国务院假期及周末排期，待交易所公告核对",
+  "reference_rule": "北京时间15:30切换收盘日，竞价、行情与披露数据分别核对",
   "summary": {
-    "current": 7,
+    "current": 6,
     "stale": 0,
     "missing": 0,
-    "error": 1
+    "error": 0
   },
   "modules": [
     {
-      "key": "review",
-      "title": "行情复盘",
-      "href": "./market_mode.html#daily-review",
-      "state": "current",
-      "data_as_of": "2026-12-14",
-      "coverage": "涨停板清单 12 只",
-      "source": "同花顺问财 · hithink-astock-selector",
-      "note": "最新完成交易日的收盘复盘",
-      "cadence": "每个交易日收盘"
-    },
-    {
-      "key": "short",
-      "title": "短线观察",
-      "href": "./shortterm_dashboard.html",
+      "key": "home",
+      "title": "行情模式",
+      "href": "./market_mode.html",
       "state": "current",
       "data_as_of": "2026-12-15",
-      "coverage": "梯队 8 只 · 因子候选 16 只",
-      "source": "短线 M/S/E/Q 本地生成器",
-      "note": "信号日期早于复盘日期时仅作历史快照",
-      "cadence": "每个交易日09:25与收盘"
+      "updated_at": "2026-12-15 11:37:35",
+      "expected_date": "2026-12-15",
+      "coverage": "资金数据 2026-12-14",
+      "cadence": "早盘、盘中与盘后；持仓按披露日",
+      "note": "早盘、盘中与盘后；持仓按披露日"
+    },
+    {
+      "key": "etf",
+      "title": "ETF 轮动",
+      "href": "./index.html",
+      "state": "current",
+      "data_as_of": "2026-12-15",
+      "updated_at": "2026-12-15 11:36:08",
+      "expected_date": "2026-12-15",
+      "coverage": "排名 65 只",
+      "cadence": "盘中每半小时、收盘后",
+      "note": "盘中每半小时、收盘后"
     },
     {
       "key": "industry",
@@ -38,65 +41,47 @@ window.DASHBOARD_STATUS = {
       "href": "./industry_mainline_dashboard.html",
       "state": "current",
       "data_as_of": "2026-12-15",
-      "coverage": "252 个历史日 · 22680 行",
-      "source": "行业成分股行情与资金承载",
-      "note": "行业主线数据已成功刷新",
-      "cadence": "每个交易日收盘"
+      "updated_at": "2026-12-15 11:36:22",
+      "expected_date": "2026-12-15",
+      "coverage": "行情 22680 行 · 热榜 99 只",
+      "cadence": "盘中每半小时、收盘后",
+      "note": "盘中每半小时、收盘后"
     },
     {
-      "key": "etf",
-      "title": "ETF轮动",
-      "href": "./index.html",
-      "state": "current",
-      "data_as_of": "2026-12-15",
-      "coverage": "排名 65 只 · 实时报价 223 只",
-      "source": "ETF策略池与行情报价",
-      "note": "策略首选与热榜保持双口径",
-      "cadence": "交易时段与收盘"
-    },
-    {
-      "key": "trend",
-      "title": "趋势因子",
-      "href": "./trend_engine.html",
+      "key": "leader",
+      "title": "短线观察",
+      "href": "./shortterm_dashboard.html",
       "state": "current",
       "data_as_of": "2026-12-14",
-      "coverage": "历史股票 3032 只 · 信号 2616 个",
-      "source": "同花顺问财 · hithink-astock-selector · 36个历史时点",
-      "note": "全主板趋势赚钱效应",
-      "cadence": "每个交易日收盘"
+      "updated_at": "2026-12-14 17:34:33",
+      "expected_date": "2026-12-14",
+      "coverage": "AKShare · 3016/3053 只",
+      "cadence": "GitHub 收盘后独立采集",
+      "note": "GitHub 收盘后独立采集"
     },
     {
-      "key": "growth",
-      "title": "成长因子",
-      "href": "./growth_factor.html",
-      "state": "current",
-      "data_as_of": "2026-12-14",
-      "coverage": "主板 1515 只 · 有效 1490 只",
-      "source": "同花顺问财财务查询 + 同花顺问财 news-search 历史资讯",
-      "note": "财务截面每日更新；历史资讯证据按已采集覆盖",
-      "cadence": "每日收盘；早盘自动补更"
-    },
-    {
-      "key": "dividend",
-      "title": "红利因子",
-      "href": "./dividend_factor.html",
-      "state": "error",
-      "data_as_of": "2026-12-07",
-      "coverage": "匹配 5033 只 · 有效 571 只",
-      "source": "同花顺问财 · hithink-astock-selector",
-      "note": "最近一次财务更新失败，保留原日期快照，等待自动重试",
-      "cadence": "每日收盘；早盘自动补更"
-    },
-    {
-      "key": "news",
-      "title": "消息面",
-      "href": "./market_mode.html#news-panel",
+      "key": "short",
+      "title": "短线因子",
+      "href": "./shortterm_factor_preview.html",
       "state": "current",
       "data_as_of": "2026-12-15",
-      "coverage": "相关快讯 1558 条 · 源 3/3",
-      "source": "财联社 / 东方财富 / 新浪财经 7×24",
-      "note": "重要利空：大摩：美股迎来第二次难得的买入机会 债市对美联储鹰派预期已见顶",
-      "cadence": "早盘09:28、盘中、收盘后"
+      "updated_at": "2026-12-15 09:28:55",
+      "expected_date": "2026-12-15",
+      "coverage": "竞价 · 候选 16 只",
+      "cadence": "09:28 采集竞价、收盘后重算",
+      "note": "09:28 采集竞价、收盘后重算"
+    },
+    {
+      "key": "review",
+      "title": "每日复盘",
+      "href": "./market_mode.html#daily-review",
+      "state": "current",
+      "data_as_of": "2026-12-14",
+      "updated_at": "2026-12-14 16:24:58",
+      "expected_date": "2026-12-14",
+      "coverage": "涨停清单 12 只",
+      "cadence": "交易日 16:20 起收盘复盘",
+      "note": "交易日 16:20 起收盘复盘"
     }
   ]
 };

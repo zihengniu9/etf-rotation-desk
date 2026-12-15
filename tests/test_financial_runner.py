@@ -10,35 +10,39 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @unittest.skipUnless(os.name == "nt", "Windows scheduler integration")
-class FinancialRunnerTests(unittest.TestCase):
-    def test_failed_growth_does_not_stop_dividend_or_relabel_old_data(self):
+class CloseRunnerTests(unittest.TestCase):
+    def test_partial_retry_keeps_independent_sources_and_skips_retired_steps(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            (root / "scripts").mkdir()
-            (root / "scripts" / "financial_data.py").write_text("import sys\nif '--needed' in sys.argv: print('yes')\n", encoding="utf-8")
             source = str(ROOT / "scripts" / "update_dashboard_daily.ps1").replace("'", "''")
-            python = sys.executable.replace("'", "''")
             script = f"""
 $ErrorActionPreference='Stop'
+$ShorttermRoot=(Get-Location).Path
+$Python='python.exe'
 $tokens=$null; $errors=$null
 $ast=[System.Management.Automation.Language.Parser]::ParseFile('{source}',[ref]$tokens,[ref]$errors)
-$function=$ast.FindAll({{param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Invoke-Financials'}},$true)[0]
+if ($errors.Count) {{ throw 'Invalid PowerShell' }}
+$function=$ast.FindAll({{param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Invoke-Close'}},$true)[0]
 Invoke-Expression $function.Extent.Text
-$Python='{python}'
 $script:StepResults=@{{}}
+$script:StepFailures=[System.Collections.Generic.List[string]]::new()
 $script:Calls=[System.Collections.Generic.List[string]]::new()
 function Write-RunLog([string]$Message) {{}}
+function Get-ClosePlan([string]$day) {{ 'review','short','news','watch' }}
 function Invoke-Step([string]$Label,[string]$File,[string[]]$Arguments,[int]$TimeoutSeconds) {{
   $script:Calls.Add($Label)
-  $script:StepResults[$Label]=$Label -ne 'growth current finance'
+  $script:StepResults[$Label]=$Label -ne 'latest market review'
 }}
-Invoke-Financials '2026-10-29'
+Invoke-Close '2026-10-29'
+if (!$script:StepFailures.Count) {{ throw 'Open gaps were ignored' }}
 ConvertTo-Json -InputObject @($script:Calls)
 """
-            result = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script], cwd=root, capture_output=True, text=True, timeout=30)
+            result = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
+                                    cwd=directory, capture_output=True, text=True, timeout=60,
+                                    creationflags=subprocess.CREATE_NO_WINDOW)
             self.assertEqual(result.returncode, 0, result.stderr)
-            calls = json.loads(result.stdout)
-            self.assertEqual(calls, ["growth current finance", "dividend quality", "dashboard status"])
+            self.assertEqual(json.loads(result.stdout), [
+                "latest market review", "short-term market", "news signal", "market watch",
+            ])
 
 
 if __name__ == "__main__":

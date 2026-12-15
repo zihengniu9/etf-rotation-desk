@@ -4,8 +4,7 @@ param(
   [string]$MorningTime = "09:28",
   [string[]]$IntradayTimes = @("09:30", "10:00", "10:30", "11:00", "11:30", "13:00", "13:30", "14:00", "14:30", "15:00"),
   [string]$CloseTime = "16:20",
-  [string[]]$FinancialTimes = @("09:05", "16:05"),
-  [switch]$FinancialOnly
+  [string[]]$RecoveryTimes = @("17:30", "19:30", "22:00")
 )
 
 Set-StrictMode -Version Latest
@@ -42,6 +41,7 @@ function Register-DashboardTask([string]$Name, [string]$Mode, [string[]]$Times) 
     $Mode
     '-ProjectRoot'
     ('"{0}"' -f $ProjectRoot)
+    '-Scheduled'
     '-Push'
   )
   if ($Python) { $argumentParts += @('-Python', ('"{0}"' -f $Python)) }
@@ -50,7 +50,8 @@ function Register-DashboardTask([string]$Name, [string]$Mode, [string[]]$Times) 
     $at = [datetime]::ParseExact($time, "HH:mm", [System.Globalization.CultureInfo]::InvariantCulture)
     New-ScheduledTaskTrigger -Weekly -WeeksInterval 1 -DaysOfWeek Monday,Tuesday,Wednesday,Thursday,Friday -At $at
   }
-  $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew `
+  $policy = if ($Mode -eq "Close") { "Queue" } else { "IgnoreNew" }
+  $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -MultipleInstances $policy `
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
     -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 5) `
     -ExecutionTimeLimit (New-TimeSpan -Hours 2)
@@ -58,18 +59,11 @@ function Register-DashboardTask([string]$Name, [string]$Mode, [string[]]$Times) 
     -Description "AI stock dashboard $Mode update; verifies tun, refreshes data, and pushes GitHub." -Force | Out-Null
 }
 
-if (-not $FinancialOnly) {
-  Register-DashboardTask "AI Stock Dashboard Morning" "Morning" @($MorningTime)
-  Register-DashboardTask "AI Stock Dashboard Intraday" "Intraday" $IntradayTimes
-  Register-DashboardTask "AI Stock Dashboard Close" "Close" @($CloseTime)
+Register-DashboardTask "AI Stock Dashboard Morning" "Morning" @($MorningTime)
+Register-DashboardTask "AI Stock Dashboard Intraday" "Intraday" $IntradayTimes
+Register-DashboardTask "AI Stock Dashboard Close" "Close" (@($CloseTime) + $RecoveryTimes)
+$legacy = Get-ScheduledTask -TaskPath "\" -TaskName "AI Stock Dashboard Financials" -ErrorAction SilentlyContinue
+if ($legacy -and $legacy.Actions.Arguments -match 'update_dashboard_daily\.ps1') {
+  $legacy | Disable-ScheduledTask | Out-Null
 }
-Register-DashboardTask "AI Stock Dashboard Financials" "Financials" $FinancialTimes
-
-Write-Host "Installed dashboard tasks:"
-if (-not $FinancialOnly) {
-  Write-Host "- Morning:  $MorningTime"
-  Write-Host "- Intraday: $($IntradayTimes -join ', ')"
-  Write-Host "- Close:    $CloseTime"
-}
-Write-Host "- Financials: $($FinancialTimes -join ', ')"
-Write-Host 'Each task verifies IWENCAI_API_KEY and tun before making HTTPS requests.'
+Write-Host "Installed windowless dashboard tasks: $MorningTime, $($IntradayTimes -join ', '), $CloseTime, recovery $($RecoveryTimes -join ', ')"

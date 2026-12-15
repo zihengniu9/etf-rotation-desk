@@ -29,7 +29,9 @@ for (const [time, expected] of [
   ["2026-10-08T07:29Z", "2026-09-30"],
   ["2026-10-08T07:30Z", "2026-10-08"],
   ["2026-10-11T12:00Z", "2026-10-09"],
-  ["2027-01-04T08:00Z", ""],
+  ["2027-01-04T08:00Z", "2027-01-04"],
+  ["2027-02-14T08:00Z", "2027-02-04"],
+  ["2028-01-04T08:00Z", ""],
 ]) assert.equal(completedDay(Date.parse(time)), expected, time);
 vm.runInContext(source("nextTradingDay", "shanghaiNow"), context);
 context.shanghaiNow = () => "2026-09-11 16:00";
@@ -53,7 +55,7 @@ for (const [now, blocked] of [["2026-09-13 23:59",false],["2026-09-14 09:34",fal
   assert.equal(freshness(close).blocked, blocked, now);
 }
 context.shanghaiNow = () => "2026-09-11 16:00";
-assert.ok(context.dataFreshness({asOf:"2026-12-31"}).timeIssue.includes("日历"));
+assert.ok(context.dataFreshness({asOf:"2027-12-31"}).timeIssue.includes("日历"));
 assert.ok(context.dataFreshness({asOf:"2026-09-14"}).timeIssue.includes("晚于"));
 const oldAuction = context.buildShortView(signal, null, factor);
 assert.equal(oldAuction.basis, "auction");

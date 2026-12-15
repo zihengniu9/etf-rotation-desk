@@ -346,6 +346,7 @@ def main() -> int:
     parser.add_argument("--factor-output", default="outputs/shortterm_factors.json")
     parser.add_argument("--factor-js", default="outputs/shortterm_factors.js")
     parser.add_argument("--trend-current", default="outputs/trend_current.csv.gz")
+    parser.add_argument("--require-market", action="store_true")
     parser.add_argument("--stock-roles", default="outputs/industry_stock_roles.json")
     parser.add_argument("--seal-history", default="outputs/daily_seal_history.json")
     parser.add_argument("--top", type=int, default=20)
@@ -356,6 +357,8 @@ def main() -> int:
     review_date = str(review.get("data_as_of") or "")
     if review_date != args.as_of:
         raise RuntimeError(f"close review date mismatch: review={review_date} expected={args.as_of}")
+    if (review.get("market_evidence") or {}).get("complete") is False:
+        raise RuntimeError("Incomplete review cannot replace the last valid short-term snapshot")
 
     market = review.get("market") or {}
     feedback = review.get("previous_limit_up_feedback") or {}
@@ -468,6 +471,10 @@ def main() -> int:
         item["rank_label"] = str(index)
 
     trend_rows = load_trend_rows(Path(args.trend_current), args.as_of)
+    if args.require_market:
+        roles = json.loads(Path(args.stock_roles).read_text(encoding="utf-8"))
+        if len(trend_rows) < 1000 or roles.get("data_as_of") != args.as_of or not roles.get("hot_industries"):
+            raise RuntimeError("Incomplete same-day main-board or stock heat data")
     leader_candidates, leader_coverage = build_leader_candidates(
         trend_rows,
         {str(item.get("code") or "") for item in leaders},

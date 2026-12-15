@@ -25,7 +25,13 @@ MARKET_HOLIDAYS = frozenset({
     "2026-06-19",
     "2026-09-25",
     "2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06", "2026-10-07",
+    # Provisional weekdays: 国办发明电〔2026〕10号. Reconcile with SSE/SZSE notices.
+    "2027-01-01", "2027-02-05", "2027-02-08", "2027-02-09", "2027-02-10",
+    "2027-02-11", "2027-02-12", "2027-04-05", "2027-05-03", "2027-05-04",
+    "2027-05-05", "2027-06-09", "2027-09-15", "2027-10-01", "2027-10-04",
+    "2027-10-05", "2027-10-06", "2027-10-07",
 })
+PROVISIONAL_YEARS = {2027}
 
 
 def is_trading_day(value: date) -> bool:
@@ -70,18 +76,19 @@ def news_file_state(news: dict, now: datetime) -> str:
     return "stale" if now - generated > timedelta(hours=24) else "current"
 
 
-def load_json(name: str) -> dict:
-    path = OUTPUTS / name
+def load_json(name: str, directory: Path | None = None) -> dict:
+    path = (directory or OUTPUTS) / name
     if not path.exists():
         return {}
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        return data if isinstance(data, dict) else {}
     except (OSError, json.JSONDecodeError):
         return {}
 
 
-def load_csv_first(name: str) -> dict[str, str]:
-    path = OUTPUTS / name
+def load_csv_first(name: str, directory: Path | None = None) -> dict[str, str]:
+    path = (directory or OUTPUTS) / name
     if not path.exists():
         return {}
     try:
@@ -150,127 +157,181 @@ def file_state(
     return "current"
 
 
+def calendar_notice(today: date) -> str:
+    last_year = max(int(day[:4]) for day in MARKET_HOLIDAYS)
+    if (date(last_year, 12, 31) - today).days <= 45:
+        return f"交易日历仅覆盖至 {last_year} 年底，请补齐次年休市安排"
+    if today.year in PROVISIONAL_YEARS or (today.month == 12 and today.year + 1 in PROVISIONAL_YEARS):
+        return "2027 年暂按国务院假期及周末排期，待交易所公告核对"
+    return ""
+
+
+def stamp(value: str | None) -> str:
+    try:
+        parsed = datetime.fromisoformat(str(value))
+    except ValueError:
+        return ""
+    if parsed.tzinfo:
+        parsed = parsed.astimezone(RUN_TZ)
+    return parsed.strftime("%Y-%m-%d %H:%M:%S")
+
+
+def watch_gaps(watch: dict, reference: str, *, as_of: date | None = None) -> list[str]:
+    gaps = []
+    as_of = as_of or date.fromisoformat(reference)
+    for key, label in (("flows", "ETF净流入"), ("valuation", "行业估值"), ("buybacks", "公司回购")):
+        part = watch.get(key) or {}
+        if (part.get("date") != reference or part.get("error") or not isinstance(part.get("rows"), list)
+                or (key == "valuation" and not part["rows"]) or part.get("valid") == 0):
+            gaps.append(label)
+    values = watch.get("holding_values") or {}
+    for key, label in (("social", "社保"), ("huijin", "汇金"), ("gold", "黄金"),
+                       ("vix", "VIX"), ("fed", "美联储日历"), ("lpr", "LPR")):
+        part = values.get(key) or watch.get(key) or {}
+        try:
+            age = (as_of - date.fromisoformat(str(part.get("date")))).days
+        except ValueError:
+            gaps.append(label)
+            continue
+        # Match the overseas disclosure windows in web/market_watch.js.
+        if (part.get("error") or age < 0 or (key == "gold" and age > 7) or (key == "vix" and age > 4)
+                or (key in ("fed", "lpr") and part["date"] < reference)):
+            gaps.append(label)
+    return gaps
+
+
+def build_health(now: datetime, flow: dict, directory: Path | None = None) -> dict:
+    today = now.date().isoformat()
+    reference = latest_completed_trading_day(now).isoformat()
+    trading = is_trading_day(now.date())
+    auction_day = today if trading and now.time() >= time(9, 35) else reference
+    quote_day = today if trading and now.time() >= time(10) else reference
+    factor = load_json("shortterm_factor_preview.json", directory)
+    signal = load_json("shortterm_signal.json", directory)
+    review = load_json("latest_market_review.json", directory)
+    leader = load_json("leader_dip.json", directory)
+    news = load_json("news_signal.json", directory)
+    watch = load_json("market_watch.json", directory)
+    etf = load_csv_first("etf_update_status.csv", directory)
+    industry = load_json("industry_update_status.json", directory)
+    roles = load_json("industry_stock_roles.json", directory)
+    hot = load_json("industry_stock_roles_status.json", directory)
+    modules = []
+
+    def add(key, title, href, day, updated, expected, coverage, cadence, problem="", requires_close=False):
+        day = iso_date(day)
+        timestamp = stamp(updated)
+        state = file_state(day, expected, exists=bool(day))
+        if not day:
+            problem = "未取得带日期的数据"
+        elif day > today or (day == today and not trading):
+            state, problem = "error", "数据日期异常"
+        elif problem:
+            state = "error"
+        elif day < expected:
+            problem = f"尚未更新到 {expected}"
+        elif requires_close and day == reference and (not timestamp.startswith(day) or timestamp[11:16] < "15:00"):
+            state, problem = "stale", "还不是收盘后的数据"
+        modules.append(dict(key=key, title=title, href="./" + href, state=state, data_as_of=day,
+                            updated_at=timestamp, expected_date=expected, coverage=coverage,
+                            cadence=cadence, note=problem or cadence))
+
+    gaps = watch_gaps(watch, reference, as_of=now.date())
+    news_state = news_file_state(news, now)
+    if news_state != "current":
+        gaps.append("快讯采集失败" if news_state == "error" else "快讯缺失或过期")
+    add("home", "行情模式", "market_mode.html", news.get("generated_at"), news.get("generated_at"),
+        auction_day, "资金数据 " + str((watch.get("flows") or {}).get("date") or "未接入"),
+        "早盘、盘中与盘后；持仓按披露日", "待更新：" + "、".join(gaps) if gaps else "", True)
+
+    valid_etf = str(etf.get("ranked_count", "")).isdigit() and int(etf["ranked_count"]) > 0
+    add("etf", "ETF 轮动", "index.html", etf.get("data_date"), etf.get("updated_at"), quote_day,
+        f"排名 {etf.get('ranked_count', '—')} 只", "盘中每半小时、收盘后",
+        "" if valid_etf else "排名数据缺失", True)
+
+    industry_day = flow.get("data_as_of")
+    issue = ""
+    if industry.get("status") != "success" or industry.get("data_as_of") != industry_day or not flow.get("rows"):
+        issue = "行业行情缺失或日期不一致"
+    elif (hot.get("status") != "success" or not hot.get("hot_rows") or not roles.get("industries")
+          or not roles.get("hot_industries")
+          or hot.get("data_as_of") != industry_day or roles.get("data_as_of") != industry_day):
+        issue = "个股热榜或行业角色缺失、日期不一致"
+    elif industry_day == reference and stamp(roles.get("updated_at")) < reference + " 15:00":
+        issue = "个股热榜缺少收盘快照"
+    add("industry", "行业主线", "industry_mainline_dashboard.html", industry_day, flow.get("updated_at"),
+        quote_day, f"行情 {len(flow.get('rows') or [])} 行 · 热榜 {hot.get('hot_rows', 0)} 只",
+        "盘中每半小时、收盘后", issue, True)
+
+    cov = leader.get("coverage") or {}
+    total, fresh = cov.get("valid_history") or 0, cov.get("updated_today") or 0
+    ld_signal = ((leader.get("strategies") or {}).get("main") or {}).get("signal") or {}
+    leader_ok = (leader.get("status") == "ok" and total > 0 and fresh >= total * .95
+                 and cov.get("hot_ranked_on_last_day") and cov.get("data_as_of") == leader.get("data_as_of")
+                 and ld_signal.get("data_as_of") == leader.get("data_as_of"))
+    add("leader", "短线观察", "shortterm_dashboard.html", leader.get("data_as_of"), leader.get("generated_at"),
+        reference, f"AKShare · {fresh}/{total} 只", "GitHub 收盘后独立采集",
+        "" if leader_ok else "行情覆盖不足 95%、热榜缺失或信号日期不一致")
+
+    phase = factor.get("phase")
+    issue = ""
+    if factor.get("status") != "ok" or not factor.get("market"):
+        issue = "因子生成失败或缺少市场数据"
+    elif factor.get("data_as_of") == reference:
+        if phase != "close" or factor.get("factor_as_of") != reference:
+            issue = "缺少盘后因子，竞价数据不能替代"
+        elif not (factor.get("pool") or {}).get("trend_scanned"):
+            issue = "缺少同日主板行情截面"
+    elif phase != "open" or signal.get("status") != "ok" or signal.get("date") != factor.get("data_as_of"):
+        issue = "竞价信号缺失或日期不一致"
+    add("short", "短线因子", "shortterm_factor_preview.html", factor.get("data_as_of"), factor.get("generated_at"),
+        auction_day, f"{'盘后' if phase == 'close' else '竞价'} · 候选 {len(factor.get('candidates') or [])} 只",
+        "09:28 采集竞价、收盘后重算", issue)
+    add("review", "每日复盘", "market_mode.html#daily-review", review.get("data_as_of"), review.get("updated_at"),
+        reference, f"涨停清单 {len(review.get('leader_board') or [])} 只", "交易日 16:20 起收盘复盘",
+        "" if review_is_complete(review) and review.get("market") and review.get("review") else "复盘取数不完整，需重新采集")
+
+    return {"version": "dashboard-status-v2", "updated_at": now.isoformat(timespec="seconds"),
+            "reference_date": reference, "calendar_notice": calendar_notice(now.date()),
+            "reference_rule": "北京时间15:30切换收盘日，竞价、行情与披露数据分别核对",
+            "summary": {s: sum(m["state"] == s for m in modules) for s in ("current", "stale", "missing", "error")},
+            "modules": modules}
+
+
+def close_plan(target: date) -> list[str]:
+    """Decide from source files, never from the success of a previous process."""
+    day = target.isoformat()
+    clock = datetime.now(RUN_TZ)
+    now = clock if clock.date() == target and clock.time() >= CLOSE_DATA_READY else datetime.combine(target, time.max, tzinfo=RUN_TZ)
+    flow = load_json("industry_flow.json")
+    health = build_health(now, flow)
+    views = {m["key"]: m for m in health["modules"]}
+    due = []
+    for key in ("review", "industry", "etf", "short"):
+        m = views[key]
+        if m["state"] != "current" or m["updated_at"] < day + " 16:20":
+            due.append(key)
+    if ("review" in due or "industry" in due) and "short" not in due:
+        due.append("short")
+    news = load_json("news_signal.json")
+    if news_file_state(news, now) != "current" or stamp(news.get("generated_at")) < day + " 16:20":
+        due.append("news")
+    watch = load_json("market_watch.json")
+    if watch_gaps(watch, day) or stamp(watch.get("generated_at")) < day + " 16:20":
+        due.append("watch")
+    return due
+
+
 def main(now: datetime | None = None) -> int:
     review = load_json("latest_market_review.json")
     short = load_json("shortterm_signal.json")
-    short_factor = load_json("shortterm_factor_preview.json")
     industry_flow = load_json("industry_flow.json")
     industry = load_json("industry_update_status.json")
-    etf = load_csv_first("etf_update_status.csv")
-    trend = load_json("trend_engine.json")
-    growth = load_json("growth_factor_snapshot.json")
-    dividend = load_json("dividend_factor_snapshot.json")
-    financial_attempts = load_json("financial_update_status.json")
-    news = load_json("news_signal.json")
     now = now or datetime.now(RUN_TZ)
     now = now.replace(tzinfo=RUN_TZ) if now.tzinfo is None else now.astimezone(RUN_TZ)
-    # 以“最新完成交易日”为基准：不再锚定复盘日期，避免一份失败或滞后的复盘把更新更快的模块判成过期。
-    reference = latest_completed_trading_day(now).isoformat()
-    review_complete = review_is_complete(review)
     industry_latest = build_latest_industry_snapshot(industry_flow)
-    short_signal_date = iso_date(short.get("date"))
-    short_factor_date = iso_date(short_factor.get("data_as_of"))
-    short_date = max((value for value in (short_signal_date, short_factor_date) if value), default=None)
-    short_basis = short_factor.get("basis") or short_factor.get("phase") or ""
-
-    definitions = [
-        {
-            "key": "review", "title": "行情复盘", "href": "./market_mode.html#daily-review",
-            "date": iso_date(review.get("data_as_of")), "exists": bool(review),
-            "source_status": "ok" if review_complete else "incomplete",
-            "coverage": f"涨停板清单 {len(review.get('leader_board') or [])} 只",
-            "source": review.get("source") or "同花顺问财",
-            "note": "最新完成交易日的收盘复盘" if review_complete else "复盘取数不完整（涨停、炸板或隔日反馈缺失），需重新采集",
-            "cadence": "每个交易日收盘", "max_lag_days": 0,
-        },
-        {
-            "key": "short", "title": "短线观察", "href": "./shortterm_dashboard.html",
-            "date": short_date, "exists": bool(short) or bool(short_factor), "source_status": short_factor.get("status") or short.get("status") or "",
-            "coverage": f"梯队 {len(short.get('ladder') or [])} 只 · 因子候选 {len(short_factor.get('candidates') or [])} 只",
-            "source": "短线 M/S/E/Q 本地生成器",
-            "note": "盘后因子已更新；09:25竞价信号独立保留" if short_basis in {"close_review", "close"} else "信号日期早于复盘日期时仅作历史快照",
-            "cadence": "每个交易日09:25与收盘", "max_lag_days": 0,
-        },
-        {
-            "key": "industry", "title": "行业主线", "href": "./industry_mainline_dashboard.html",
-            "date": iso_date(industry.get("data_as_of")), "exists": bool(industry), "source_status": industry.get("status") or "",
-            "coverage": f"{industry.get('history_days', '—')} 个历史日 · {industry.get('rows', '—')} 行",
-            "source": "行业成分股行情与资金承载",
-            "note": industry.get("message") or "行业主线独立于短线题材",
-            "cadence": "每个交易日收盘", "max_lag_days": 0,
-        },
-        {
-            "key": "etf", "title": "ETF轮动", "href": "./index.html",
-            "date": iso_date(etf.get("data_date")), "exists": bool(etf), "source_status": "ok" if etf else "",
-            "coverage": f"排名 {etf.get('ranked_count', '—')} 只 · 实时报价 {etf.get('realtime_quotes', '—')} 只",
-            "source": "ETF策略池与行情报价",
-            "note": "策略首选与热榜保持双口径",
-            "cadence": "交易时段与收盘", "max_lag_days": 0,
-        },
-        {
-            "key": "trend", "title": "趋势因子", "href": "./trend_engine.html",
-            "date": iso_date(trend.get("data_as_of")), "exists": bool(trend), "source_status": "ok",
-            "coverage": f"历史股票 {trend.get('stocks_with_history', '—')} 只 · 信号 {(trend.get('profit_effect') or {}).get('signals', '—')} 个",
-            "source": trend.get("source") or "同花顺问财日线",
-            "note": "全主板趋势赚钱效应",
-            "cadence": "每个交易日收盘", "max_lag_days": 0,
-        },
-        {
-            "key": "growth", "title": "成长因子", "href": "./growth_factor.html",
-            "date": iso_date(growth.get("data_as_of")), "exists": bool(growth), "source_status": "ok",
-            "coverage": f"主板 {(growth.get('universe') or {}).get('stocks_mainboard', '—')} 只 · 有效 {(growth.get('universe') or {}).get('stocks_financial_valid', '—')} 只",
-            "source": growth.get("source") or "问财财务与历史资讯",
-            "note": "财务截面每日更新；历史资讯证据按已采集覆盖",
-            "cadence": "每日收盘；早盘自动补更", "max_lag_days": 0,
-        },
-        {
-            "key": "dividend", "title": "红利因子", "href": "./dividend_factor.html",
-            "date": iso_date(dividend.get("data_as_of")), "exists": bool(dividend), "source_status": "ok",
-            "coverage": f"匹配 {(dividend.get('universe') or {}).get('matched', '—')} 只 · 有效 {(dividend.get('universe') or {}).get('valid', '—')} 只",
-            "source": dividend.get("source") or "同花顺问财",
-            "note": "当前截面已更新；PandaAI 历史回测待参数确认",
-            "cadence": "每日收盘；早盘自动补更", "max_lag_days": 5,
-        },
-        {
-            "key": "news", "title": "消息面", "href": "./market_mode.html#news-panel",
-            "date": iso_date(news.get("generated_at")), "exists": bool(news), "source_status": news.get("status") or "",
-            "coverage": f"相关快讯 {(news.get('counts') or {}).get('relevant', '—')} 条 · 源 {sum(1 for item in news.get('sources') or [] if item.get('status') == 'ok')}/{len(news.get('sources') or [])}",
-            "source": "财联社 / 东方财富 / 新浪财经 7×24",
-            "note": "；".join((news.get("gate") or {}).get("reasons") or []) or "消息面只阻断或提示进攻，不单独触发进攻",
-            "cadence": "早盘09:28、盘中、收盘后", "max_lag_days": 0,
-        },
-    ]
-
-    modules = []
-    for item in definitions:
-        attempt = financial_attempts.get(item["key"]) or {}
-        snapshot = {"growth": growth, "dividend": dividend}.get(item["key"], {})
-        if attempt.get("result") == "error" and str(attempt.get("target_date") or "") >= str(item["date"] or "") and str(attempt.get("updated_at") or "") >= str(snapshot.get("updated_at") or ""):
-            item["source_status"] = "error"
-            item["note"] = "最近一次财务更新失败，保留原日期快照，等待自动重试"
-        state = file_state(
-            item["date"], reference, exists=item["exists"], source_status=item["source_status"],
-            max_lag_days=int(item.get("max_lag_days", 0)),
-        )
-        if item["key"] == "news":
-            state = news_file_state(news, now)
-            if state == "stale":
-                item["note"] = "消息面超过24小时未更新，不参与模式判定"
-        modules.append({
-            "key": item["key"], "title": item["title"], "href": item["href"], "state": state,
-            "data_as_of": item["date"], "coverage": item["coverage"], "source": item["source"], "note": item["note"],
-            "cadence": item.get("cadence", ""),
-        })
-
-    counts = {state: sum(item["state"] == state for item in modules) for state in ("current", "stale", "missing", "error")}
-    payload = {
-        "version": "dashboard-status-v1",
-        "updated_at": now.isoformat(timespec="seconds"),
-        "reference_date": reference,
-        "reference_rule": "以交易日历上的最新完成交易日（15:30后计入当日）为新鲜度基准；早于基准日的模块判为过期，取数不完整的复盘判为失败",
-        "summary": counts,
-        "modules": modules,
-    }
+    payload = build_health(now, industry_flow)
+    reference, counts = payload["reference_date"], payload["summary"]
     serialized = json.dumps(payload, ensure_ascii=False, indent=2)
     (OUTPUTS / "dashboard_status.json").write_text(serialized + "\n", encoding="utf-8")
     (OUTPUTS / "dashboard_status.js").write_text("window.DASHBOARD_STATUS = " + serialized + ";\n", encoding="utf-8")
@@ -280,7 +341,6 @@ def main(now: datetime | None = None) -> int:
         (OUTPUTS / "industry_flow_latest.json").write_text(industry_latest_serialized + "\n", encoding="utf-8")
     write_global_snapshot("industry_flow_latest.js", industry_latest, "INDUSTRY_FLOW")
     write_local_industry(industry_flow, industry)
-    write_global_snapshot("trend_engine_snapshot.js", trend, "TREND_ENGINE_SNAPSHOT")
     write_global_snapshot("latest_market_review.js", review, "LATEST_MARKET_REVIEW")
     print(f"wrote=outputs/dashboard_status.json reference={reference} current={counts['current']} stale={counts['stale']}")
     return 0
@@ -289,7 +349,13 @@ def main(now: datetime | None = None) -> int:
 def cli(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build dashboard status or check the exchange trading calendar.")
     parser.add_argument("--check-trading-day", type=date.fromisoformat)
+    parser.add_argument("--close-plan", type=date.fromisoformat)
     args = parser.parse_args(argv)
+    if args.close_plan:
+        if collection_day_status(args.close_plan) != "trading":
+            parser.error("Close target is not a trading day")
+        print(",".join(close_plan(args.close_plan)))
+        return 0
     if args.check_trading_day is not None:
         try:
             print(collection_day_status(args.check_trading_day))

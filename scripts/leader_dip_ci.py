@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import glob
 import os
 import shutil
@@ -26,6 +27,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import pandas as pd  # noqa: E402
 
 import build_leader_dip as bld  # noqa: E402
+from build_dashboard_status import RUN_TZ, collection_day_status, latest_completed_trading_day  # noqa: E402
 from low_buy_selector import leader_dip as ld  # noqa: E402
 
 FILES = ("leader_dip.json", "leader_dip.js", "leader_dip_trades.csv")
@@ -63,6 +65,7 @@ def main() -> int:
     ap.add_argument("--out-dir", default=str(ROOT / "outputs"))
     ap.add_argument("--start", default="20251201")
     ap.add_argument("--min-coverage", type=float, default=0.95)
+    ap.add_argument("--expected-day")
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args()
 
@@ -91,8 +94,13 @@ def main() -> int:
     print(msg, flush=True)
     set_output(data_as_of=payload["data_as_of"], coverage=f"{ratio:.3f}")
 
-    if ratio < a.min_coverage:
-        print(f"::warning::当天行情覆盖不足 {a.min_coverage:.0%}，数据源可能还没更新完，本次不发布。{msg}")
+    now = datetime.now(RUN_TZ)
+    collection_day_status(now.date())
+    expected = a.expected_day or latest_completed_trading_day(now).isoformat()
+    if (ratio < a.min_coverage or payload["data_as_of"] != expected
+            or cov.get("data_as_of") != expected or not cov.get("hot_ranked_on_last_day")
+            or payload.get("status") != "ok"):
+        print(f"::warning::预期交易日 {expected}，行情或人气榜未达标，不覆盖原数据。{msg}")
         set_output(status="incomplete")
         shutil.rmtree(tmp, ignore_errors=True)
         return 0

@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import json
 import shutil
+from datetime import datetime
 from pathlib import Path
 
 from build_etf_local_fallback import build_payload, write_payload
+from build_dashboard_status import RUN_TZ, build_health, load_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +32,14 @@ def copy_outputs() -> None:
                 continue
             shutil.copy2(source, output_target / source.name)
     write_payload(output_target / "etf_local_data.js", build_payload(ROOT / "outputs"))
+    # Leader-dip updates arrive independently of the Windows collector.
+    original = load_json("dashboard_status.json", output_target)
+    health = build_health(datetime.now(RUN_TZ), load_json("industry_flow.json", output_target), output_target)
+    health["checked_at"] = health["updated_at"]
+    health["updated_at"] = original.get("updated_at")
+    serialized = json.dumps(health, ensure_ascii=False, indent=2)
+    (output_target / "dashboard_status.json").write_text(serialized + "\n", encoding="utf-8")
+    (output_target / "dashboard_status.js").write_text("window.DASHBOARD_STATUS = " + serialized + ";\n", encoding="utf-8")
 
 
 def main() -> int:

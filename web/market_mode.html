@@ -244,7 +244,7 @@
       <a class="dashboard-tab" href="./shortterm_factor_preview.html">短线因子</a>
       <a class="dashboard-tab" href="./market_mode.html?v=holdings-v2#daily-review">每日复盘</a>
     </nav>
-    <script src="./trading_calendar.js?v=20261215"></script>
+    <script src="./trading_calendar.js?v=20261215-calendar"></script>
     <script src="./dashboard_live.js?v=20261215-confetti"></script>
 
     <header class="topbar">
@@ -451,7 +451,7 @@
       var escapeHtml = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]; }); };
       var pct = function (v, digits) { return (v >= 0 ? "+" : "") + num(v).toFixed(digits == null ? 2 : digits) + "%"; };
 
-      var MODULE_LABELS = {news:"消息面",review:"复盘",short:"短线",industry:"行业",etf:"ETF"};
+      var MODULE_LABELS = {home:"行情模式",leader:"短线观察",news:"消息面",review:"复盘",short:"短线因子",industry:"行业",etf:"ETF"};
       var isLocalView = location.protocol === "file:" || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
       var fmtInt = function (v, suffix) { return v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? "—" : Math.round(Number(v)) + (suffix || ""); };
       var fmtRate = function (v) { return v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? "—" : (Number(v) * 100).toFixed(1) + "%"; };
@@ -647,8 +647,20 @@
         var health=snapshot.dashboardStatus||window.DASHBOARD_STATUS||null;
         if(!health||!Array.isArray(health.modules)) return null;
         var review=snapshot.latestReview||{}, reviewIncomplete=(review.market_evidence||{}).complete===false;
-        return health.modules.filter(function(item){return ["short","etf","industry","review","news"].includes(item.key);}).map(function(item){
+        const now = shanghaiNow(), today = now.slice(0,10), cal = window.TRADING_CALENDAR;
+        const closed = cal.completedDay(Date.parse(now.replace(" ","T")+":00+08:00"));
+        return health.modules.filter(function(item){return ["home","leader","short","etf","industry","review","news"].includes(item.key);}).map(function(item){
           var copy={}; Object.keys(item).forEach(function(key){copy[key]=item[key];});
+          if (health.version==="dashboard-status-v2" && copy.state==="current") {
+            const cutoff = {home:"09:35",short:"09:35",etf:"10:00",industry:"10:00"}[item.key];
+            const expected = cutoff && cal.isTradingDay(today) && now.slice(11,16)>=cutoff ? today : closed;
+            if (!expected || item.data_as_of < expected) {
+              copy.state="stale"; copy.note=expected?"尚未更新到 "+expected:"交易日历待补齐";
+            } else if (["industry","etf","short"].includes(item.key) && item.data_as_of===closed &&
+                       (!item.updated_at || item.updated_at < closed+" 15:00")) {
+              copy.state="stale"; copy.note="收盘数据待更新";
+            }
+          }
           if(item.key==="review"&&reviewIncomplete&&item.state==="current") { copy.state="error"; copy.note="复盘取数不完整（涨停、炸板或隔日反馈缺失），需重新采集"; }
           if(item.key==="news") { var news=newsView(snapshot.news||window.NEWS_SIGNAL); if(!news.applied&&item.state==="current") {copy.state=news.stale?"stale":"error";copy.note=news.reasons.join("；");} }
           return copy;
@@ -847,13 +859,15 @@
         $("data-health-title").textContent="行情基准日 "+(state.snapshot.asOf||health.reference_date||"—")+(state.analysis&&state.analysis.currentAllowed&&!state.analysis.degraded?" · 核心输入已对齐":" · 核心输入需复核");
         var degradedReason=freshness?(freshness.degraded||[]).join("；"):"";
         $("data-health-note").textContent=(issues?"过期 "+count("stale")+" · 缺失 "+count("missing")+" · 失败 "+count("error"):modules.length+" 个模块生成时已对齐")+(blocked?" · "+describeFreshness(freshness).join("；"):degradedReason?" · "+degradedReason:"");
+        if (health.calendar_notice) $("data-health-note").textContent+=" · "+health.calendar_notice;
         $("data-health-toggle").textContent=issues?"模块明细（"+issues+" 项需处理）":blocked||degradedReason?"模块明细（需复核）":"展开 "+modules.length+" 个模块明细";
         // 有问题时自动展开；全部正常时折叠成一行摘要，不强制收起用户已展开的明细。
         if(issues||blocked||degradedReason) more.open=true;
         var order={error:0,missing:1,stale:2,current:3};
         grid.innerHTML=modules.slice().sort(function(x,y){return (order[x.state]==null?4:order[x.state])-(order[y.state]==null?4:order[y.state]);}).map(function(item){
           var stateLabel=labels[item.state]||item.state||"未知";
-          return '<a class="data-health-card '+escapeHtml(item.state)+'" href="'+escapeHtml(item.href||"#")+'"><div class="data-health-top"><strong>'+escapeHtml(item.title)+'</strong><span class="fresh-state '+escapeHtml(item.state)+'">'+escapeHtml(stateLabel)+'</span></div><span class="data-health-date">'+escapeHtml(item.data_as_of||"无日期")+' · '+escapeHtml(item.coverage||"覆盖未知")+'</span><small>'+escapeHtml(item.note||item.source||"")+'</small></a>';
+          const updated=item.updated_at?" · "+(item.updated_at.startsWith(item.data_as_of)?item.updated_at.slice(11,16):item.updated_at.slice(5,16))+" 更新":"";
+          return '<a class="data-health-card '+escapeHtml(item.state)+'" href="'+escapeHtml(item.href||"#")+'"><div class="data-health-top"><strong>'+escapeHtml(item.title)+'</strong><span class="fresh-state '+escapeHtml(item.state)+'">'+escapeHtml(stateLabel)+'</span></div><span class="data-health-date">'+escapeHtml((item.data_as_of||"无日期")+updated)+'</span><span class="data-health-date">'+escapeHtml(item.coverage||"覆盖未知")+'</span><small>'+escapeHtml(item.note||item.source||"")+'</small></a>';
         }).join("");
       }
 

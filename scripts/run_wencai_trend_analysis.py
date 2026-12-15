@@ -57,6 +57,20 @@ def fetch_all(query_function, query: str, *, limit: int, timeout: int) -> dict[s
     return response
 
 
+def fetch_mainboard_snapshot(query_function, as_of: str, limit: int, timeout: int) -> pd.DataFrame:
+    day = datetime.fromisoformat(as_of).strftime("%Y年%m月%d日")
+    groups = [
+        ["所属同花顺行业", day+"前复权收盘价", day+"20日均线", day+"60日均线", day+"120日均线"],
+        [day+field for field in ("前20个交易日涨跌幅", "前60个交易日涨跌幅", "前120个交易日涨跌幅", "前60个交易日最高价")],
+        [day+field for field in ("量比", "成交额", "换手率")],
+    ]
+    responses = [fetch_all(query_function, "沪深主板非ST，"+"，".join(fields), limit=limit, timeout=timeout) for fields in groups]
+    normalized = normalize_wencai_response(merge_wencai_responses(*responses), as_of)
+    if normalized.empty or len(normalized) < 1000:
+        raise RuntimeError("Incomplete mainboard universe; previous snapshot kept intact")
+    return normalized
+
+
 def default_history_dates(as_of: str) -> list[str]:
     latest = pd.Timestamp(as_of) - pd.offsets.BDay(22)
     month_ends = pd.date_range(end=latest - pd.offsets.MonthBegin(1), periods=11, freq="BME")
@@ -161,16 +175,7 @@ def main() -> int:
         print(f"current_cache={current_cache} rows={len(current)}", flush=True)
     else:
         print(f"current_query={args.as_of}", flush=True)
-        day = datetime.fromisoformat(args.as_of).strftime("%Y年%m月%d日")
-        groups = [
-            ["所属同花顺行业", day+"前复权收盘价", day+"20日均线", day+"60日均线", day+"120日均线"],
-            [day+field for field in ("前20个交易日涨跌幅", "前60个交易日涨跌幅", "前120个交易日涨跌幅", "前60个交易日最高价")],
-            [day+field for field in ("量比", "成交额", "换手率")],
-        ]
-        responses = [fetch_all(query_function, "沪深主板非ST，"+"，".join(fields), limit=args.limit, timeout=args.timeout) for fields in groups]
-        normalized = normalize_wencai_response(merge_wencai_responses(*responses), args.as_of)
-        if normalized.empty or len(normalized) < 1000:
-            raise RuntimeError("Incomplete mainboard universe; previous trend snapshot kept intact")
+        normalized = fetch_mainboard_snapshot(query_function, args.as_of, args.limit, args.timeout)
         current = score_wencai_cross_section(normalized)
         if len(current) < len(normalized) / 2:
             raise RuntimeError(f"Missing mainboard features: valid={len(current)} scanned={len(normalized)}")

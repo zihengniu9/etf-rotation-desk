@@ -22,7 +22,9 @@ assert.equal(calendar.nextTradingDay("2026-09-30").date, "2026-10-08", "National
 assert.equal(calendar.nextTradingDay("2026-09-24").date, "2026-09-28", "Mid-Autumn Friday closure must be skipped");
 assert.equal(calendar.nextTradingDay("2026-02-13").date, "2026-02-24", "Spring Festival closure must be skipped");
 assert.equal(calendar.isTradingDay("2026-10-08"), true);
-assert.equal(calendar.nextTradingDay("2026-12-31").covered, false, "Uncovered years must be flagged");
+assert.equal(calendar.nextTradingDay("2026-12-31").covered, true);
+assert.equal(calendar.nextTradingDay("2027-02-04").date, "2027-02-15");
+assert.equal(calendar.nextTradingDay("2027-12-31").covered, false, "Uncovered years must be flagged");
 assert.equal(calendar.isTradingDay("invalid"), false);
 assert.equal(calendar.isTradingDay("2026-02-30"), false);
 assert.equal(calendar.nextTradingDay("2026-02-30").date, "");
@@ -35,7 +37,8 @@ const context = vm.createContext({
 });
 vm.runInContext(between("      function nextTradingDay(", "      function shanghaiNow("), context);
 assert.equal(context.nextTradingDay("2026-09-30"), "2026-10-08");
-assert.equal(context.nextTradingDay("2026-12-31"), "", "The page must not publish an unverified next-session date");
+assert.equal(context.nextTradingDay("2026-12-31"), "2027-01-04");
+assert.equal(context.nextTradingDay("2027-12-31"), "", "The page must not publish an uncovered next-session date");
 vm.runInContext(between("      var MODE_META = {", "      var state = {"), context);
 vm.runInContext(between("      function themeKey(", "      function buildShortView("), context);
 vm.runInContext(between("      function buildShortView(", "      function formatGeneratedAt("), context);

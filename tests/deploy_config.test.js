@@ -61,12 +61,15 @@ assert.ok(taskInstaller.includes('New-ScheduledTaskAction -Execute $PythonW'));
 assert.ok(taskInstaller.includes('"scripts\\run_dashboard_step.py"'));
 assert.ok(read("scripts/run_dashboard_step.py").includes("subprocess.CREATE_NO_WINDOW"));
 assert.ok(dailyRunner.includes('Refusing to mix live trading-session quotes with an earlier close'));
-assert.ok(taskInstaller.includes('"AI Stock Dashboard Financials"'));
-assert.ok(taskInstaller.includes('"09:05", "16:05"'));
-assert.ok(dailyRunner.includes('"Financials"'));
-const closeStart = dailyRunner.indexOf('function Invoke-Close(');
-assert.ok(dailyRunner.indexOf('Invoke-Financials $TargetDate', closeStart) < dailyRunner.indexOf('Invoke-Step "ETF rotation"', closeStart), "Financial updates must precede the long ETF stage");
-assert.ok(dailyRunner.includes('if ($script:StepResults["growth current finance"])'), "Failed collection must not relabel the old growth snapshot");
+assert.ok(taskInstaller.includes("Disable-ScheduledTask"));
+assert.doesNotMatch(dailyRunner, /Invoke-Financials|run_wencai_trend_analysis|update_growth_factor|update_dividend_factor/);
+assert.match(dailyRunner, /collect_shortterm_market\.py/);
+assert.match(dailyRunner, /--close-plan/);
+assert.match(taskInstaller, /-WakeToRun/);
+assert.match(taskInstaller, /"Queue"/);
+for (const time of ["17:30", "19:30", "22:00"]) assert.ok(taskInstaller.includes(time));
+assert.match(read(".github/workflows/deploy-pages.yml"), /verify_dashboard_pages\.py --dist dist/);
+assert.match(read(".github/workflows/check-dashboard.yml"), /schedule:/);
 for (const time of ["09:28", "10:00", "11:30", "14:00", "16:20"]) {
   assert.ok(taskInstaller.includes(time), `Windows task installer should include ${time}`);
 }
@@ -126,7 +129,7 @@ assert.strictEqual(buildScript.includes("dashboard_daily_update.log"), false, "S
 const statusBuilder = read("scripts/build_dashboard_status.py");
 assert.ok(statusBuilder.includes('"industry_flow_latest.json"'), "Status builder should create a compact latest-industry payload");
 assert.ok(statusBuilder.includes('"industry_flow_latest.js"'), "Status builder should create a file-protocol industry fallback");
-assert.ok(statusBuilder.includes('"trend_engine_snapshot.js"'), "Status builder should create a file-protocol trend fallback");
+assert.ok(!statusBuilder.includes('"trend_engine_snapshot.js"'), "Retired views should not run during a refresh");
 assert.ok(statusBuilder.includes('"shortterm_signal.js"'), "Status builder should keep the short-term file fallback synchronized");
 
 console.log("deploy config tests passed");

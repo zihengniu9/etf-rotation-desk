@@ -1,11 +1,12 @@
 param(
-  [ValidateSet("Morning", "Intraday", "Close", "Full", "Financials", "PublishOnly")]
+  [ValidateSet("Morning", "Intraday", "Close", "Full", "PublishOnly")]
   [string]$Mode = "Full",
   [string]$ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
   [string]$Python = "",
   [string]$ShorttermRoot = "C:\Users\69449\WorkBuddy\2026-08-22-20-19-58\dashboard",
   [string]$TunnelProxy = "http://127.0.0.1:7897",
   [switch]$LatestClose,
+  [switch]$Scheduled,
   [switch]$Push
 )
 
@@ -29,7 +30,9 @@ $script:StepResults = @{}
 
 function Write-RunLog([string]$Message) {
   $line = "[{0}] {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $Message
-  $line | Tee-Object -FilePath $LogPath -Append
+  Write-Output $line
+  try { [IO.File]::AppendAllText($LogPath, $line + [Environment]::NewLine, [Text.Encoding]::Unicode) }
+  catch { Write-Warning "Shared log busy; output retained in task log" }
 }
 
 function Get-RequiredEnvironment([string]$Name) {
@@ -40,14 +43,24 @@ function Get-RequiredEnvironment([string]$Name) {
 }
 
 function Invoke-Step([string]$Label, [string]$File, [string[]]$Arguments, [int]$TimeoutSeconds = 1200) {
-  Write-RunLog "START $Label"
+  if (!$script:MarketReady -and $Label -notin @("news signal", "market watch overseas", "dashboard status", "static site build")) {
+    $script:StepResults[$Label] = $false
+    Write-RunLog "SKIP $Label (market connection unavailable)"
+    return
+  }
   $stepLog = Join-Path $LogDir ("dashboard_step_" + ($Label -replace '[^a-zA-Z0-9]+', '_') + ".log")
-  try {
-    & $Python "scripts/run_dashboard_step.py" --log $stepLog --timeout $TimeoutSeconds -- $File @Arguments
-    $exitCode = $LASTEXITCODE
-  } catch {
-    $exitCode = 1
-    Write-RunLog "FAILED $Label launcher: $($_.Exception.Message); continuing other modules"
+  $attempts = if ($Label -eq "ETF rotation") { 1 } else { 2 }
+  foreach ($attempt in 1..$attempts) {
+    Write-RunLog "START $Label ($attempt/$attempts)"
+    try {
+      & $Python "scripts/run_dashboard_step.py" --log $stepLog --timeout $TimeoutSeconds -- $File @Arguments
+      $exitCode = $LASTEXITCODE
+    } catch {
+      $exitCode = 1
+      Write-RunLog "FAILED $Label launcher: $($_.Exception.Message); continuing other modules"
+    }
+    if ($exitCode -eq 0) { break }
+    if ($attempt -lt $attempts) { Start-Sleep -Seconds 10 }
   }
   $script:StepResults[$Label] = $exitCode -eq 0
   if ($exitCode -ne 0) {
@@ -85,12 +98,9 @@ function Get-HongKongDate {
 
 function Invoke-Morning([string]$TargetDate) {
   $signal = Join-Path $ShorttermRoot "signal_0925.py"
-  if (-not (Test-Path -LiteralPath $signal)) { throw "short-term signal generator not found: $signal" }
   Invoke-Step "short-term 09:25 signal" $Python @($signal, "--date", $TargetDate)
   Invoke-Step "news signal" $Python @("scripts/update_news_signal.py")
   Invoke-Step "market watch overseas" $Python @("scripts/update_market_watch.py", "--overseas") 180
-  Invoke-Step "dashboard status" $Python @("scripts/build_dashboard_status.py")
-  Invoke-Step "static site build" $Python @("scripts/build_static_site.py")
 }
 
 function Invoke-Intraday([string]$TargetDate) {
@@ -101,99 +111,60 @@ function Invoke-Intraday([string]$TargetDate) {
   Invoke-Step "industry mainline" $Python @("scripts/update_industry_data.py", "--refresh", "--as-of", $TargetDate)
   Invoke-Step "industry stock roles" $Python @("scripts/update_industry_stock_roles.py")
   Invoke-Step "news signal" $Python @("scripts/update_news_signal.py")
-  Invoke-Step "dashboard status" $Python @("scripts/build_dashboard_status.py")
-  Invoke-Step "static site build" $Python @("scripts/build_static_site.py")
 }
 
-function Invoke-Financials([string]$TargetDate) {
-  foreach ($module in @("growth", "dividend")) {
-    $needed = ((& $Python "scripts/financial_data.py" --needed $module --as-of $TargetDate) -join "").Trim()
-    if ($LASTEXITCODE -ne 0) { throw "Financial freshness check failed: $module" }
-    if ($needed -eq "no") { Write-RunLog "SKIP $module already updated to $TargetDate"; continue }
-    if ($module -eq "growth") {
-      Invoke-Step "growth current finance" $Python @("scripts/update_growth_factor.py", "--as-of", $TargetDate) -TimeoutSeconds 600
-      if ($script:StepResults["growth current finance"]) {
-        Invoke-Step "growth factor snapshot" $Python @("scripts/run_growth_factor_analysis.py", "--as-of", $TargetDate) -TimeoutSeconds 600
-      } else {
-        $script:StepResults["growth factor snapshot"] = $false
-        Write-RunLog "SKIP growth snapshot: current finance failed; old data must not be relabeled"
-      }
-      $succeeded = $script:StepResults["growth factor snapshot"]
-    } else {
-      Invoke-Step "dividend quality" $Python @("scripts/update_dividend_factor.py", "--as-of", $TargetDate) -TimeoutSeconds 600
-      $succeeded = $script:StepResults["dividend quality"]
-    }
-    $result = if ($succeeded) { "ok" } else { "error" }
-    & $Python "scripts/financial_data.py" --record $module --as-of $TargetDate --result $result
-    if ($LASTEXITCODE -ne 0) { Write-RunLog "WARN financial attempt record failed: $module" }
-  }
-  Invoke-Step "dashboard status" $Python @("scripts/build_dashboard_status.py")
+function Get-ClosePlan([string]$TargetDate) {
+  $due = ((& $Python "scripts/build_dashboard_status.py" --close-plan $TargetDate) -join "").Trim()
+  if ($LASTEXITCODE -ne 0) { throw "Cannot determine missing close inputs" }
+  if ($due) { $due.Split(",") }
 }
 
 function Invoke-Close([string]$TargetDate) {
-  Invoke-Financials $TargetDate
-  if ($Push) {
-    try { Push-Outputs $TargetDate "Financials" } catch {
-      $script:StepFailures.Add("financial checkpoint publication")
-      Write-RunLog "FAILED financial checkpoint publication; continuing other modules"
+  $due = @(Get-ClosePlan $TargetDate)
+  Write-RunLog "Close missing inputs: $($due -join ',')"
+  if (!$due.Count) { return }
+  if ($due -contains "review") {
+    Invoke-Step "latest market review" $Python @("scripts/update_latest_review.py", "--as-of", $TargetDate)
+  }
+  if ($due -contains "industry") {
+    Invoke-Step "industry mainline" $Python @("scripts/update_industry_data.py", "--refresh", "--as-of", $TargetDate)
+    Invoke-Step "industry stock roles" $Python @("scripts/update_industry_stock_roles.py")
+  }
+  if ($due -contains "short") {
+    $signalPath = Join-Path $ShorttermRoot ("signals\signal_" + $TargetDate.Replace("-", "") + ".json")
+    if (Test-Path -LiteralPath $signalPath) {
+      $status = (& $Python -c "import json,sys; print(json.load(open(sys.argv[1],encoding='utf-8')).get('status',''))" $signalPath)
+      if ($status -eq "ok") {
+        Invoke-Step "short-term close review" $Python @((Join-Path $ShorttermRoot "review_close.py"), "--date", $TargetDate, "--force")
+        Invoke-Step "short-term close factors" $Python @((Join-Path $ShorttermRoot "research\build_factors.py"), "--date", $TargetDate)
+      }
+    }
+    # Closing factors depend on a complete review, dated R60 data and the stock hot list.
+    # A missed auction must not prevent these independent closing inputs being collected.
+    Invoke-Step "short-term market" $Python @("scripts/collect_shortterm_market.py", "--as-of", $TargetDate) 420
+    if ($script:StepResults["short-term market"] -and
+        $script:StepResults["industry stock roles"] -ne $false -and
+        $script:StepResults["latest market review"] -ne $false) {
+      Invoke-Step "short-term close factor" $Python @(
+        "scripts/build_shortterm_close_factor.py", "--as-of", $TargetDate,
+        "--trend-current", "outputs/shortterm_market.csv.gz", "--require-market"
+      )
+      if ($script:StepResults["short-term close factor"]) {
+        Invoke-Step "short-term live snapshot" $Python @("scripts/build_shortterm_live.py")
+        Invoke-Step "short-term rule plan" $Python @("scripts/build_shortterm_plan.py")
+      }
     }
   }
-  $signal = Join-Path $ShorttermRoot "signal_0925.py"
-  $reviewClose = Join-Path $ShorttermRoot "review_close.py"
-  $buildFactors = Join-Path $ShorttermRoot "research\build_factors.py"
-  if (-not (Test-Path -LiteralPath $signal)) { throw "short-term signal generator not found: $signal" }
-  if (-not (Test-Path -LiteralPath $reviewClose)) { throw "short-term close reviewer not found: $reviewClose" }
-  if (-not (Test-Path -LiteralPath $buildFactors)) { throw "short-term factor builder not found: $buildFactors" }
-
-  # The factor builder requires the same-day 09:25 signal. A task installed
-  # after the morning trigger, a sleeping PC, or a missed run used to abort the
-  # entire close pipeline here. Try one same-day catch-up; if the provider no
-  # longer exposes auction fields after close, continue with close-only data.
-  $signalDate = $TargetDate.Replace("-", "")
-  $signalPath = Join-Path $ShorttermRoot "signals\signal_$signalDate.json"
-  if (-not (Test-Path -LiteralPath $signalPath)) {
-    Invoke-Step "short-term signal catch-up" $Python @($signal, "--date", $TargetDate)
+  if ($due -contains "news") { Invoke-Step "news signal" $Python @("scripts/update_news_signal.py") 180 }
+  if ($due -contains "watch") { Invoke-Step "market watch" $Python @("scripts/update_market_watch.py") 480 }
+  if ($due -contains "etf") {
+    Invoke-Step "ETF rotation" "powershell.exe" @(
+      "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/update_etf_data.ps1",
+      "-ProjectRoot", $ProjectRoot, "-Python", $Python, "-MaxAttempts", "3"
+    )
   }
-  $hasShorttermSignal = Test-Path -LiteralPath $signalPath
-  if ($hasShorttermSignal) {
-    # Windows PowerShell may decode UTF-8 JSON with the local code page. Read
-    # the status through Python so Chinese payloads cannot abort the close run.
-    $signalStatus = ((& $Python -c "import json,sys; print(json.load(open(sys.argv[1], encoding='utf-8')).get('status', ''))" $signalPath) -join "").Trim()
-    if ($LASTEXITCODE -eq 0) {
-      $hasShorttermSignal = $signalStatus -eq "ok"
-    } else {
-      $hasShorttermSignal = $false
-      Write-RunLog "WARN  same-day signal JSON could not be decoded; close-only modules will continue"
-    }
-  }
-  if (-not $hasShorttermSignal) {
-    Write-RunLog "WARN  same-day 09:25 signal unavailable; close-only modules will continue and auction-dependent factors will stay stale"
-  }
-
-  Invoke-Step "short-term close review" $Python @($reviewClose, "--date", $TargetDate, "--force")
-  if ($hasShorttermSignal) {
-    Invoke-Step "short-term close factors" $Python @($buildFactors, "--date", $TargetDate)
-  } else {
-    Write-RunLog "SKIP  short-term close factors (missing same-day 09:25 signal)"
-  }
-  Invoke-Step "latest market review" $Python @("scripts/update_latest_review.py", "--as-of", $TargetDate)
-  Invoke-Step "trend current cross-section" $Python @(
-    "scripts/run_wencai_trend_analysis.py", "--as-of", $TargetDate,
-    "--history-input", "outputs/trend_history.csv.gz"
-  )
-  Invoke-Step "short-term close factor" $Python @("scripts/build_shortterm_close_factor.py", "--as-of", $TargetDate)
-  Invoke-Step "industry mainline" $Python @("scripts/update_industry_data.py", "--refresh", "--as-of", $TargetDate)
-  Invoke-Step "industry stock roles" $Python @("scripts/update_industry_stock_roles.py")
-  Invoke-Step "ETF rotation" "powershell.exe" @(
-    "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/update_etf_data.ps1",
-    "-ProjectRoot", $ProjectRoot, "-Python", $Python, "-MaxAttempts", "3"
-  )
-  Invoke-Step "short-term live snapshot" $Python @("scripts/build_shortterm_live.py")
-  Invoke-Step "short-term rule plan" $Python @("scripts/build_shortterm_plan.py")
-  Invoke-Step "news signal" $Python @("scripts/update_news_signal.py")
-  Invoke-Step "market watch" $Python @("scripts/update_market_watch.py") 480
-  Invoke-Step "dashboard status" $Python @("scripts/build_dashboard_status.py")
-  Invoke-Step "static site build" $Python @("scripts/build_static_site.py")
+  $remaining = @(Get-ClosePlan $TargetDate)
+  if ($remaining.Count) { $script:StepFailures.Add("Missing close inputs: $($remaining -join ',')") }
 }
 
 function Push-Outputs([string]$TargetDate, [string]$RunMode) {
@@ -219,9 +190,10 @@ $lockName = "Local\AIStockDashboard-" + [BitConverter]::ToString($lockHash).Repl
 $runMutex = [System.Threading.Mutex]::new($false, $lockName)
 $ownsMutex = $false
 try {
-  try { $ownsMutex = $runMutex.WaitOne(0) } catch [System.Threading.AbandonedMutexException] { $ownsMutex = $true }
+  $wait = if ($Mode -eq "Close") { 1800 } else { 360 }
+  try { $ownsMutex = $runMutex.WaitOne([TimeSpan]::FromSeconds($wait)) } catch [System.Threading.AbandonedMutexException] { $ownsMutex = $true }
   if (-not $ownsMutex) {
-    Write-RunLog "SKIP another dashboard update is running"
+    Write-Warning "Another dashboard update still running; scheduler will retry"
     exit 75
   }
   Write-RunLog "dashboard update mode=$Mode"
@@ -252,26 +224,44 @@ try {
     exit 0
   }
   if ($calendarStatus -ne "trading") { throw "Unexpected trading calendar status: $calendarStatus" }
-  Get-RequiredEnvironment "IWENCAI_API_KEY"
-  $baseUrl = [Environment]::GetEnvironmentVariable("IWENCAI_BASE_URL", "Process")
-  if (-not $baseUrl) { $baseUrl = [Environment]::GetEnvironmentVariable("IWENCAI_BASE_URL", "User") }
-  if (-not $baseUrl) { $baseUrl = "https://openapi.iwencai.com" }
-  $env:IWENCAI_BASE_URL = $baseUrl
+  $nowCN = [TimeZoneInfo]::ConvertTimeFromUtc([DateTime]::UtcNow, [TimeZoneInfo]::FindSystemTimeZoneById("China Standard Time"))
+  $minutes = $nowCN.Hour * 60 + $nowCN.Minute
+  if ($Scheduled -and (($Mode -eq "Close" -and $minutes -lt 980) -or
+      ($Mode -eq "Morning" -and ($minutes -lt 565 -or $minutes -ge 930)) -or
+      ($Mode -eq "Intraday" -and ($minutes -lt 570 -or $minutes -ge 930)))) {
+    Write-RunLog "SKIP missed trigger outside its session"
+    exit 0
+  }
   $env:HTTPS_PROXY = $TunnelProxy
   $env:HTTP_PROXY = $TunnelProxy
   $env:PYTHONPATH = Join-Path $ProjectRoot "src"
   $env:PYTHONIOENCODING = "utf-8"
   $env:PYTHONUTF8 = "1"
-  Test-Tunnel
-
-  if ($Mode -eq "Financials") {
-    $financialDate = ((& $Python "scripts/financial_data.py") -join "").Trim()
-    if ($LASTEXITCODE -ne 0) { throw "Financial target date check failed" }
-    Invoke-Financials $financialDate
+  if ($Mode -eq "Close" -and @(Get-ClosePlan $targetDate).Count -eq 0) {
+    Write-RunLog "No missing close data; check unpublished work only"
+    if ($Push) { Push-Outputs $targetDate $Mode }
+    exit 0
+  }
+  $baseUrl = [Environment]::GetEnvironmentVariable("IWENCAI_BASE_URL", "Process")
+  if (-not $baseUrl) { $baseUrl = [Environment]::GetEnvironmentVariable("IWENCAI_BASE_URL", "User") }
+  if (-not $baseUrl) { $baseUrl = "https://openapi.iwencai.com" }
+  $env:IWENCAI_BASE_URL = $baseUrl
+  $script:MarketReady = $false
+  try {
+    Get-RequiredEnvironment "IWENCAI_API_KEY"
+    foreach ($attempt in 1..3) {
+      try { Test-Tunnel; $script:MarketReady = $true; break }
+      catch { if ($attempt -eq 3) { throw }; Start-Sleep -Seconds 10 }
+    }
+  } catch {
+    $script:StepFailures.Add("Market connection unavailable")
+    Write-RunLog "FAILED market prerequisite: $($_.Exception.Message); continuing independent sources"
   }
   if ($Mode -in @("Morning", "Full")) { Invoke-Morning $targetDate }
   if ($Mode -eq "Intraday") { Invoke-Intraday $targetDate }
   if ($Mode -in @("Close", "Full")) { Invoke-Close $targetDate }
+  Invoke-Step "dashboard status" $Python @("scripts/build_dashboard_status.py")
+  Invoke-Step "static site build" $Python @("scripts/build_static_site.py")
   if ($Push) { Push-Outputs $targetDate $Mode }
   if ($StepFailures.Count -gt 0) {
     $failureSummary = $StepFailures -join "; "

@@ -9,6 +9,8 @@ outputs/*.log
 outputs/*.tmp
 outputs/industry_local_data.js
 outputs/local-preview/
+outputs/scheduler-backup-*/
+outputs/shortterm_market.csv.gz
 temp_download/
 outputs/growth_backtest_panel.csv.gz
 outputs/growth_rightside_panel.csv.gz

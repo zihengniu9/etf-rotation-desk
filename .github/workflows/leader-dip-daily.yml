@@ -43,11 +43,12 @@ jobs:
       - name: Already published today?
         id: check
         run: |
-          today=$(date +%F)
-          cur=$(python3 -c "import json;print(json.load(open('outputs/leader_dip.json',encoding='utf-8'))['data_as_of'])" 2>/dev/null || echo none)
-          echo "线上数据日期 $cur，今天 $today"
-          if [ "$cur" = "$today" ] && [ "${{ inputs.force }}" != "true" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "今天已经发布过，跳过"
+          target=$(python3 -c "from scripts.build_dashboard_status import RUN_TZ, collection_day_status, latest_completed_trading_day, datetime; now=datetime.now(RUN_TZ); collection_day_status(now.date()); print(latest_completed_trading_day(now))")
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+          cur=$(python3 -c "from scripts.build_dashboard_status import RUN_TZ, build_health, datetime; m=next(x for x in build_health(datetime.now(RUN_TZ), {})['modules'] if x['key']=='leader'); print(m['data_as_of'] if m['state']=='current' else 'incomplete')")
+          echo "短线观察 $cur，应有收盘日 $target"
+          if [ "$cur" = "$target" ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "已核对收盘日与行情覆盖，跳过"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
@@ -76,7 +77,7 @@ jobs:
         run: |
           for i in 1 2 3 4 5 6 7 8; do
             : > /tmp/ci_out
-            GITHUB_OUTPUT=/tmp/ci_out python -u scripts/leader_dip_ci.py
+            GITHUB_OUTPUT=/tmp/ci_out python -u scripts/leader_dip_ci.py --expected-day "${{ steps.check.outputs.target }}" || echo "status=failed" >> /tmp/ci_out
             cat /tmp/ci_out
             if grep -q '^status=ok' /tmp/ci_out; then break; fi
             hm=$(date +%H%M)
@@ -84,6 +85,7 @@ jobs:
             echo "第 $i 次：数据源还没更新完，15 分钟后重试"; sleep 900
           done
           cat /tmp/ci_out >> "$GITHUB_OUTPUT"
+          grep -q '^status=ok' /tmp/ci_out || { echo "::error::收盘日与热榜未通过核验"; exit 1; }
 
       - name: Save market data cache
         if: always() && steps.check.outputs.skip != 'true' && hashFiles('data/leader_dip/_universe.csv') != ''

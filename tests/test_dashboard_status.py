@@ -33,8 +33,13 @@ class TradingCalendarTests(unittest.TestCase):
         for day in ("2026-10-01", "2026-10-02", "2026-10-03", "2026-10-07"):
             self.assertEqual(collection_day_status(date.fromisoformat(day)), "closed")
         self.assertEqual(collection_day_status(date.fromisoformat("2026-10-08")), "trading")
+        self.assertEqual(collection_day_status(date.fromisoformat("2027-01-04")), "trading")
+        self.assertEqual(collection_day_status(date.fromisoformat("2027-02-12")), "closed")
+        self.assertEqual(collection_day_status(date.fromisoformat("2027-02-14")), "closed")
+        self.assertIn("待交易所", status_builder.calendar_notice(date(2026, 12, 15)))
+        self.assertIn("补齐次年", status_builder.calendar_notice(date(2027, 12, 15)))
         with self.assertRaises(ValueError):
-            collection_day_status(date.fromisoformat("2027-01-04"))
+            collection_day_status(date.fromisoformat("2028-01-04"))
 
     def test_calendar_cli_does_not_write_snapshots(self):
         with mock.patch.object(status_builder, "main") as build, mock.patch("sys.stdout", new_callable=io.StringIO) as out:
@@ -123,8 +128,9 @@ class DashboardStatusTests(unittest.TestCase):
         states = {item["key"]: item["state"] for item in payload["modules"]}
         self.assertEqual(payload["reference_date"], day)
         self.assertEqual(states.pop("review"), "error")
-        self.assertEqual(set(states.values()), {"current"}, "Fresher modules must not be marked stale by a lagging review")
-        self.assertEqual(payload["summary"]["error"], 1)
+        self.assertEqual(set(states), {"home", "etf", "industry", "leader", "short"})
+        self.assertEqual(states["leader"], "missing", "Auction signals cannot replace the independent leader feed")
+        self.assertNotEqual(states["short"], "current", "A date alone is not evidence of a valid closing factor")
 
     def test_news_module_reports_failed_collection(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -133,7 +139,7 @@ class DashboardStatusTests(unittest.TestCase):
             with mock.patch.object(status_builder, "OUTPUTS", outputs):
                 status_builder.main(now=at("2026-09-30T16:32"))
             payload = json.loads((outputs / "dashboard_status.json").read_text(encoding="utf-8"))
-        news = next(item for item in payload["modules"] if item["key"] == "news")
+        news = next(item for item in payload["modules"] if item["key"] == "home")
         self.assertEqual(news["state"], "error")
         self.assertIn("采集失败", news["note"])
 
