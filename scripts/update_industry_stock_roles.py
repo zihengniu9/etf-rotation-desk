@@ -171,7 +171,7 @@ def load_mainline_industries(path: Path, limit: int = 6) -> tuple[str | None, li
     return latest_date, [industry for _, industry in sorted(scored, reverse=True)[:limit]]
 
 
-def query_iwencai(query: str, limit: int = 80, *, require_all: bool = False) -> list[dict[str, Any]]:
+def query_iwencai(query: str, limit: int = 80) -> list[dict[str, Any]]:
     api_key = os.environ.get("IWENCAI_API_KEY", "")
     if not api_key:
         return []
@@ -195,12 +195,9 @@ def query_iwencai(query: str, limit: int = 80, *, require_all: bool = False) -> 
         "X-Claw-Trace-Id": secrets.token_hex(32),
     }
     request = urllib.request.Request(API_URL, data=body, headers=headers, method="POST")
-    with urllib.request.urlopen(request, timeout=75 if require_all else 30) as response:
+    with urllib.request.urlopen(request, timeout=30) as response:
         payload = json.loads(response.read().decode("utf-8"))
-    rows = payload.get("datas", []) if isinstance(payload, dict) else []
-    if require_all and (not rows or int(payload.get("code_count") or 0) != len(rows)):
-        raise ValueError("Incomplete or truncated stock heat response")
-    return rows
+    return payload.get("datas", []) if isinstance(payload, dict) else []
 
 
 def dated_stock_rows(rows: list[dict], day: str) -> list[dict]:
@@ -220,11 +217,20 @@ def dated_stock_rows(rows: list[dict], day: str) -> list[dict]:
 
 
 def dated_universe(day: str) -> list[dict]:
+    if __package__:
+        from .update_latest_review import load_query_function, require_market_access
+    else:
+        from update_latest_review import load_query_function, require_market_access
+    require_market_access()
     label = datetime.strptime(day, "%Y-%m-%d").strftime("%Y年%m月%d日")
     query = f"A股股票{label}同花顺热度排名 所属同花顺行业 {label}收盘价 {label}涨跌幅 {label}成交额 {label}换手率"
-    rows = query_iwencai(query, 6000, require_all=True)
+    response = load_query_function()(query=query, page="1", limit="6000",
+                                     api_key=os.environ["IWENCAI_API_KEY"], timeout=75)
+    rows = response.get("datas") or []
+    if not rows or int(response.get("code_count") or 0) != len(rows):
+        raise ValueError("Incomplete or truncated stock heat response")
     stocks = dated_stock_rows(rows, day)
-    print(f"source=同花顺问财 pool=A股 day={day} scanned={len(rows)} valid={len(stocks)}")
+    print(f"source=hithink-astock-selector pool=A股 day={day} scanned={len(rows)} valid={len(stocks)}")
     if (len(stocks) < max(4500, len(rows) * .95)
             or len({row["股票代码"] for row in stocks}) != len(stocks)):
         raise ValueError("Incomplete, duplicate or stale dated stock heat universe")
@@ -349,7 +355,7 @@ def main(argv: list[str] | None = None) -> int:
     hot_rows: list[dict[str, Any]] = []
     hot_stats: dict[str, dict[str, Any]] = {}
     universe = None
-    if args.dated_universe:
+    if args.dated_universe or (os.getenv("IWENCAI_API_KEY") and not args.raw_input):
         if args.raw_input or not data_as_of:
             parser.error("A dated industry snapshot is required, without raw overrides")
         universe = dated_universe(data_as_of)
