@@ -3,11 +3,8 @@ name: Update leader dip data
 # 龙头低吸（短线观察页）每日收盘后自动更新：AKShare 日线 + 东方财富人气榜 → outputs/leader_dip.*
 # 行情缓存放在 Actions cache 里；没有缓存时自动全量下载。
 # 腾讯日线收盘后分批更新，当天行情覆盖不足 95% 时每 15 分钟重试，最多 8 次。
-# GitHub 的定时触发在高峰期会延迟甚至丢失，所以由 Mac 每个工作日 16:40 往 leader-dip-trigger 分支推一个空提交来准时触发；
-# 下面的定时只是 Mac 没开机时的兜底。
+# 多次云端排期覆盖延迟触发，盘后巡检也会在发现缺口时调用此工作流。
 on:
-  push:
-    branches: [leader-dip-trigger]
   schedule:
     - cron: "40 8 * * 1-5"    # 北京时间 16:40
     - cron: "25 10 * * 1-5"   # 北京时间 18:25
@@ -15,6 +12,10 @@ on:
     - cron: "5 16 * * 1-5"    # 北京时间 00:05（次日，兜底）
   workflow_dispatch:
     inputs:
+      verify_only:
+        description: "实采验证，不更新缓存、不发布"
+        type: boolean
+        default: false
       force:
         description: "即使今天已发布也重新生成"
         type: boolean
@@ -47,7 +48,7 @@ jobs:
           echo "target=$target" >> "$GITHUB_OUTPUT"
           cur=$(python3 -c "from scripts.build_dashboard_status import RUN_TZ, build_health, datetime; m=next(x for x in build_health(datetime.now(RUN_TZ), {})['modules'] if x['key']=='leader'); print(m['data_as_of'] if m['state']=='current' else 'incomplete')")
           echo "短线观察 $cur，应有收盘日 $target"
-          if [ "$cur" = "$target" ] && [ "${{ inputs.force }}" != "true" ]; then
+          if [ "$cur" = "$target" ] && [ "${{ inputs.force }}" != "true" ] && [ "${{ inputs.verify_only }}" != "true" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"; echo "已核对收盘日与行情覆盖，跳过"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
@@ -88,7 +89,7 @@ jobs:
           grep -q '^status=ok' /tmp/ci_out || { echo "::error::收盘日与热榜未通过核验"; exit 1; }
 
       - name: Save market data cache
-        if: always() && steps.check.outputs.skip != 'true' && hashFiles('data/leader_dip/_universe.csv') != ''
+        if: always() && !inputs.verify_only && steps.check.outputs.skip != 'true' && hashFiles('data/leader_dip/_universe.csv') != ''
         uses: actions/cache/save@v4
         with:
           path: data/leader_dip
@@ -96,7 +97,7 @@ jobs:
 
       - name: Commit and push
         id: push
-        if: steps.build.outputs.status == 'ok'
+        if: steps.build.outputs.status == 'ok' && !inputs.verify_only
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
