@@ -95,6 +95,16 @@ class RecoveryTests(unittest.TestCase):
         self.save("news_signal", dict(status="ok", generated_at=DAY + "T22:15:00+08:00"))
         self.assertEqual(self.due(), set())
 
+    def test_announcements_can_arrive_before_the_close_but_quotes_cannot(self):
+        watch = health.load_json("market_watch.json")
+        trade_date = date(2026, 12, 15)
+        watch["buybacks"]["date"] = trade_date.isoformat()
+        self.assertEqual(health.watch_gaps(watch, DAY, as_of=trade_date), [])
+        watch["valuation"]["date"] = trade_date.isoformat()
+        self.assertEqual(health.watch_gaps(watch, DAY, as_of=trade_date), ["行业估值"])
+        watch["buybacks"]["date"] = "2026-12-16"
+        self.assertIn("公司回购", health.watch_gaps(watch, DAY, as_of=trade_date))
+
     def test_release_detects_stale_content_even_if_http_succeeds(self):
         filename = "news_signal.json"
         with patch.object(verify, "urlopen") as fetch:

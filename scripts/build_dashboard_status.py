@@ -181,7 +181,9 @@ def watch_gaps(watch: dict, reference: str, *, as_of: date | None = None) -> lis
     as_of = as_of or date.fromisoformat(reference)
     for key, label in (("flows", "ETF净流入"), ("valuation", "行业估值"), ("buybacks", "公司回购")):
         part = watch.get(key) or {}
-        if (part.get("date") != reference or part.get("error") or not isinstance(part.get("rows"), list)
+        # Announcements can be published before the next A-share close.
+        accepted = {reference, as_of.isoformat()} if key == "buybacks" else {reference}
+        if (part.get("date") not in accepted or part.get("error") or not isinstance(part.get("rows"), list)
                 or (key == "valuation" and not part["rows"]) or part.get("valid") == 0):
             gaps.append(label)
     values = watch.get("holding_values") or {}

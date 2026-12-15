@@ -10,6 +10,15 @@ SPEC.loader.exec_module(MODULE)
 
 
 class IndustryStockRolesTests(unittest.TestCase):
+    def test_historical_rank_ignores_undated_latest_values_and_stale_rows(self):
+        raw = {"股票代码": "600001", "股票简称": "样本", "所属同花顺行业": "行业",
+               "最新价": 99, "最新涨跌幅": 30, "个股热度[20261214]": 500,
+               "个股热度排名[20261214]": 1, "收盘价[20261214]": 12, "涨跌幅[20261214]": -2,
+               "成交额[20261214]": 100000, "换手率[20261214]": 8}
+        result = MODULE.normalize_hot_rows(MODULE.dated_stock_rows([raw], "2026-12-14"))
+        self.assertEqual((result[0]["price"], result[0]["change"]), (12, -2))
+        self.assertEqual(MODULE.dated_stock_rows([raw], "2026-12-15"), [])
+
     def test_normalize_dated_market_columns(self):
         rows = MODULE.normalize_stock_rows(
             [
