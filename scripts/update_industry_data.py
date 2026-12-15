@@ -8,6 +8,11 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
+if __package__:
+    from .market_access import require_market_access
+else:
+    from market_access import require_market_access
+
 
 RUN_TZ = ZoneInfo("Asia/Hong_Kong")
 OUTPUT_COLUMNS = [
@@ -198,8 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     attempted_at = datetime.now(RUN_TZ).isoformat(timespec="seconds")
 
     if args.refresh:
-        if not __import__("os").environ.get("HTTPS_PROXY"):
-            raise RuntimeError("HTTPS_PROXY is not configured; refusing direct network access")
+        require_market_access()
         if args.as_of:
             as_of = date.fromisoformat(args.as_of).isoformat()
         else:

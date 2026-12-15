@@ -44,6 +44,5 @@ jobs:
           node tests/market_news.test.js
           python scripts/build_static_site.py
 
-# Market-data collection intentionally runs on the user's Windows machine.
-# The project requires an authenticated local tun tunnel before every Wencai
-# request; GitHub-hosted runners cannot satisfy that local trust boundary.
+# No data credentials here. The private collector runs on GitHub-hosted runners;
+# local collection still requires an authenticated local tun tunnel.

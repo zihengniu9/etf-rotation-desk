@@ -10,13 +10,21 @@ from pathlib import Path
 from statistics import mean, median
 from zoneinfo import ZoneInfo
 
+try:
+    from market_access import require_market_access
+    from build_dashboard_status import is_trading_day
+except ModuleNotFoundError:
+    from scripts.market_access import require_market_access
+    from scripts.build_dashboard_status import is_trading_day
+
 
 RUN_TZ = ZoneInfo("Asia/Hong_Kong")
 DATE_RE = re.compile(r"\[(\d{8})\]")
 
 
 def load_query_function():
-    script = Path(r"D:\Codex\CLI\skills\hithink-astock-selector\scripts\cli.py")
+    selector = os.getenv("IWENCAI_SELECTOR_SKILL_DIR") or r"D:\Codex\CLI\skills\hithink-astock-selector"
+    script = Path(selector) / "scripts" / "cli.py"
     if not script.exists():
         raise FileNotFoundError("hithink-astock-selector/scripts/cli.py not found")
     spec = importlib.util.spec_from_file_location("hithink_astock_selector_cli", script)
@@ -54,7 +62,7 @@ def date_text(value: date) -> str:
 
 def previous_business_day(value: date) -> date:
     value -= timedelta(days=1)
-    while value.weekday() >= 5:
+    while not is_trading_day(value):
         value -= timedelta(days=1)
     return value
 
@@ -62,8 +70,7 @@ def previous_business_day(value: date) -> date:
 def query_rows(query_function, query: str, *, limit: int = 100) -> list[dict]:
     if not os.environ.get("IWENCAI_API_KEY"):
         raise RuntimeError("IWENCAI_API_KEY is not configured")
-    if not os.environ.get("HTTPS_PROXY"):
-        raise RuntimeError("HTTPS_PROXY is not configured; refusing direct network access")
+    require_market_access()
     response = query_function(
         query=query,
         page="1",
@@ -73,7 +80,7 @@ def query_rows(query_function, query: str, *, limit: int = 100) -> list[dict]:
         timeout=60,
     )
     if "datas" not in response:
-        raise RuntimeError(f"Wencai response has no datas: {response}")
+        raise RuntimeError("Wencai response has no data rows")
     return list(response.get("datas") or [])
 
 
@@ -92,8 +99,9 @@ def query_stock_rows(query_function, query: str, flag, *, filter_universe: bool 
     ``(prefixes, date_key)``. With ``filter_universe`` the query may return ST /
     北交所 rows (simplified wording), which are dropped locally instead of failing.
     """
-    if not os.environ.get("IWENCAI_API_KEY") or not os.environ.get("HTTPS_PROXY"):
-        raise RuntimeError("Wencai credentials and authenticated tunnel are required")
+    if not os.environ.get("IWENCAI_API_KEY"):
+        raise RuntimeError("Wencai credentials are required")
+    require_market_access()
     if isinstance(flag, str):
         match = re.fullmatch(r"(.+)\[(\d{8})\]", flag)
         prefixes, date_key = ((match.group(1),), match.group(2)) if match else ((flag,), "")
