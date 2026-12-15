@@ -62,43 +62,14 @@ routing is:
 
 ## Dashboard automation
 
-All market-data collection runs on the local Windows machine because the
-project requires an authenticated tun tunnel. GitHub-hosted runners only
-validate and deploy the generated static files; they never collect Wencai
-market data.
+Collection runs on GitHub-hosted Linux runners, not on the Windows desktop.
+The private collector owns the auction, market, industry, review and closing
+jobs. This repository runs the independent leader-dip workflow, serves the
+six views, and verifies public files after deployment and each trading evening.
 
-Before installing the tasks, configure these **user-level** environment
-variables without writing the API key into the repository:
-
-```powershell
-[Environment]::SetEnvironmentVariable('IWENCAI_BASE_URL', 'https://openapi.iwencai.com', 'User')
-[Environment]::SetEnvironmentVariable('IWENCAI_API_KEY', '<your-api-key>', 'User')
-```
-
-Start the tun proxy expected at `http://127.0.0.1:7897`, then install the
-unified weekday tasks:
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\install_dashboard_tasks.ps1
-```
-
-The installer creates three tasks:
-
-- `09:28` morning short-term signal;
-- `10:00`, `11:30`, and `14:00` intraday ETF/industry refreshes;
-- `16:20` close review plus short-term, trend, dividend, ETF, and industry
-  snapshots.
-
-Every run verifies the tun endpoint through HTTPS first, makes one initial
-network attempt, rebuilds dashboard status and the static bundle, commits only
-generated `outputs/` changes, merges remote changes in an isolated temporary
-clone, and pushes to GitHub. Failed publication leaves the collector checkout
-intact. Use `-Mode PublishOnly -Push` to retry saved data without collecting again.
-Run a complete update manually with:
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\update_dashboard_daily.ps1 -Mode Full -Push
-```
+See [deployment and recovery](docs/deployment.md) for scheduling, credential
+boundaries, verification and emergency Windows fallback. Do not run both
+collectors against the same outputs.
 
 For online deployment, enable GitHub Pages with the GitHub Actions source.
 `.github/workflows/validate-dashboard.yml` checks the factor and dashboard
