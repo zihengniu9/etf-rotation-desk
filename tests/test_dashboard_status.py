@@ -64,6 +64,25 @@ class TradingCalendarTests(unittest.TestCase):
 
 
 class DashboardStatusTests(unittest.TestCase):
+    def test_local_industry_preserves_history_and_last_good_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(status_builder, "OUTPUTS", Path(tmp)):
+            flow = {"data_as_of": "2026-10-09", "rows": [{"date": "2026-10-08"}, {"date": "2026-10-09"}]}
+            roles = {"data_as_of": "2026-10-09", "industries": {"医药": {}}}
+            status = {"status": "success"}
+            (Path(tmp) / "industry_stock_roles.json").write_text(json.dumps(roles), encoding="utf-8")
+            target = Path(tmp) / "industry_local_data.js"
+            status_builder.write_local_industry(flow, status)
+            original = target.read_text(encoding="utf-8")
+            self.assertTrue(original.startswith("window.INDUSTRY_LOCAL = "))
+            snapshot = json.loads(original.split(" = ", 1)[1].rstrip(";\n"))
+            self.assertEqual(snapshot, {"flow": flow, "status": status, "roles": roles})
+            status_builder.write_local_industry({}, {})
+            with mock.patch.object(Path, "write_text", side_effect=OSError("disk full")):
+                with self.assertRaises(OSError):
+                    status_builder.write_local_industry(flow, {})
+            self.assertEqual(target.read_text(encoding="utf-8"), original)
+            self.assertFalse(target.with_suffix(".tmp").exists())
+
     def test_news_freshness_uses_elapsed_hours_not_calendar_dates(self):
         now = at("2026-10-19T09:00")
         self.assertEqual(news_file_state({"status": "ok", "generated_at": "2026-10-18T16:00:00+08:00"}, now), "current")

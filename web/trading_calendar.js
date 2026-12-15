@@ -50,7 +50,15 @@
     return { date: next, covered: covered };
   }
 
+  function completedDay(now = Date.now()) {
+    const cn = new Date(now + 8 * 3600000);
+    if (cn.toISOString().slice(11,16) < "15:30") cn.setUTCDate(cn.getUTCDate() - 1);
+    while (isCovered(toIso(cn)) && !isTradingDay(toIso(cn))) cn.setUTCDate(cn.getUTCDate() - 1);
+    return isCovered(toIso(cn)) ? toIso(cn) : "";
+  }
+
   scope.TRADING_CALENDAR = {
+    completedDay: completedDay,
     holidays: HOLIDAYS,
     isTradingDay: isTradingDay,
     nextTradingDay: nextTradingDay,

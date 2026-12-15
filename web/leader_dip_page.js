@@ -26,12 +26,19 @@
   function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
 
   function loadData() {
+    if (window.DashboardLive.local) {
+      if (!state.data && window.LEADER_DIP_DATA) return Promise.resolve(window.LEADER_DIP_DATA);
+      return window.DashboardLive.read("leader_dip","LEADER_DIP_DATA");
+    }
     var url = "../outputs/leader_dip.json?ts=" + Date.now();
     return fetch(url, { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("leader_dip.json " + r.status);
       return r.json();
     }).catch(function (err) {
-      if (window.LEADER_DIP_DATA) return window.LEADER_DIP_DATA;   // file:// 打开时的兜底
+      if (!state.data && window.LEADER_DIP_DATA) {
+        showFresh("联网读取失败，使用页面快照。",true);
+        return window.LEADER_DIP_DATA;
+      }
       throw err;
     });
   }
@@ -48,9 +55,8 @@
     $("source-dot").className = "dot ready";
     $("ld-generated").textContent = "生成于 " + String(d.generated_at || "—").replace("T", " ").slice(0, 16);
     if (d.data_as_of) {
-      var lag = daysBetween(new Date(d.data_as_of + "T00:00:00+08:00"), new Date());
-      if (lag > 4) {
-        showFresh("数据已经 " + lag + " 天没有更新（数据日期 " + d.data_as_of + "）。请在 Mac 上收盘后运行每日更新，再查看信号。", false);
+      if (d.data_as_of < TRADING_CALENDAR.completedDay()) {
+        showFresh("收盘数据停在 " + d.data_as_of + "，下方只展示历史结果。", false);
         $("ld-date").className = "pill up";
       }
     }
@@ -98,7 +104,8 @@
     var box = $("ld-verdict-box");
     box.className = "decision" + (s.can_open_next_day ? "" : " hold");
     $("ld-verdict-for").textContent = "基于 " + (s.data_as_of || "—") + " 收盘 · 用于下一交易日";
-    $("ld-verdict").textContent = s.can_open_next_day ? "可以开仓" : "不开仓";
+    $("ld-verdict").textContent = !s.data_as_of || typeof s.can_open_next_day !== "boolean" ? "待确认" :
+      s.data_as_of < TRADING_CALENDAR.completedDay() ? "历史信号" : s.can_open_next_day ? "可以开仓" : "不开仓";
     var why = s.can_open_next_day
       ? "近 " + s.ice_window + " 个交易日内出现过冰点，处在低吸窗口内。"
       : (s.retreat_blocked ? "退潮过滤触发。" : "近 " + s.ice_window + " 个交易日没有冰点，等待情绪冰点。");
@@ -247,8 +254,8 @@
   }
 
   function bind() {
-    $("ld-search").addEventListener("input", function (e) { state.query = e.target.value; renderTrades(state.data); });
-    $("ld-clear").addEventListener("click", function () { state.stock = null; state.query = ""; $("ld-search").value = ""; renderTrades(state.data); });
+    $("ld-search").addEventListener("input", function (e) { state.query = e.target.value; if (state.data) renderTrades(state.data); });
+    $("ld-clear").addEventListener("click", function () { state.stock = null; state.query = ""; $("ld-search").value = ""; if (state.data) renderTrades(state.data); });
     var pick = function (e) {
       var tr = e.target.closest("tr[data-code]");
       if (!tr) return;
@@ -262,23 +269,36 @@
     $("ld-effects").addEventListener("keydown", pick);
   }
 
-  function start() {
-    loadData().then(function (d) {
+  function refresh() {
+    return loadData().then(function (d) {
       if (!d || d.version !== "leader-dip-v2" || !d.strategies || !d.strategies.main) {
         throw new Error("数据格式不符合 leader-dip-v2");
+      }
+      if (state.data && (d.data_as_of < state.data.data_as_of || d.generated_at < state.data.generated_at))
+        throw new Error("快照日期倒退");
+      if (state.data) {
+        $("ld-fresh").className = "alert";
+        $("ld-date").className = "pill";
       }
       state.data = d;
       renderHeader(d);
       renderStrip(d);
       $("ld-assume").innerHTML = (d.assumptions || []).concat([d.disclaimer || ""]).filter(Boolean)
         .map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
-      bind();
       renderAll();
+      return true;
     }).catch(function (err) {
-      showFresh("龙头低吸数据未接入：" + err.message + "。需要先在 Mac 上运行 scripts/build_leader_dip.py 生成 outputs/leader_dip.json。", true);
+      showFresh(state.data ? "刷新失败，保留上次有效快照。" : "龙头低吸数据未接入：" + err.message, true);
+      if (state.data) return false;
       $("ld-leaders").innerHTML = '<tr><td colspan="9"><div class="empty">数据缺失，不显示信号。</div></td></tr>';
       $("ld-verdict").textContent = "数据缺失";
+      return false;
     });
+  }
+  function start() {
+    bind();
+    refresh().then(DashboardLive.checked);
+    DashboardLive.watch(refresh);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

@@ -33,11 +33,11 @@ assert.ok(html.includes('class="chart-column"'));
 assert.ok(html.includes('class="chart-column"') && html.indexOf('class="curve-banner"') > html.indexOf('class="chart-column"'));
 assert.ok(html.indexOf('class="curve-banner"') < html.indexOf('class="backtest-stats"'));
 assert.ok(html.indexOf('class="backtest-stats"') < html.indexOf('class="chart-shell"'));
-assert.ok(html.includes('./styles.css?v=20260810-hot-card-stable'));
+assert.ok(html.includes('./styles.css?v=20261215-live'));
 assert.strictEqual(html.includes('<h2>ETF 模拟交易</h2>'), false);
 assert.strictEqual(html.includes('增强自适应 · 近一年'), false);
 assert.ok(html.includes('../outputs/etf_local_data.js?v=20260831-etf-curve-fix'));
-assert.ok(html.includes('./app.js?v=20260826-local-fallback'));
+assert.ok(html.includes('./app.js?v=20261215-live'));
 assert.ok(html.includes('class="trade-header"'));
 assert.ok(html.indexOf('class="trade-header"') < html.indexOf('id="bt-trades"'));
 assert.strictEqual(html.includes('id="data-status"'), false);
@@ -125,6 +125,7 @@ assert.strictEqual(dashboard.formatTradeWeight({ value: "0.5", equity_after: "1.
 assert.strictEqual(dashboard.formatTradeReturn({ action: "SELL", realized_return: "0.125" }), "+12.50%");
 assert.strictEqual(dashboard.formatTradeReturn({ action: "BUY", realized_return: "0.125" }), "--");
 assert.strictEqual(dashboard.formatUpdateTime([{ updated_at: "2026-07-03T15:30:00" }]), "2026-07-03 15:30:00");
+assert.strictEqual(dashboard.formatUpdateTime([]), "更新时间待确认");
 assert.strictEqual(
   dashboard.selectDisplayPick([{ code: "511880", name: "货币ETF", mode: "defense" }], [{ code: "588200", name: "芯片ETF" }]).code,
   "511880",
@@ -210,6 +211,8 @@ assert.ok(areaPath.startsWith("M 5.0,45.0 L"));
 assert.ok(areaPath.endsWith("95.0,45.0 Z"));
 
 const layout = dashboard.buildChartLayout(720, 360);
+const narrowPlot = dashboard.buildChartLayout(330, 264).plot;
+assert.ok(narrowPlot.top >= 32 && narrowPlot.width >= 200 && narrowPlot.height >= 180);
 assert.ok(layout.axis.left < layout.plot.left);
 assert.ok(layout.plot.right < layout.axis.right);
 assert.ok(layout.plot.bottom < layout.timeAxis.y);

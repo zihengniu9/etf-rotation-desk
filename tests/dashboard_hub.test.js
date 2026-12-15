@@ -26,7 +26,7 @@ for (const fallback of ["shortterm_signal.js", "industry_flow_latest.js", "etf_l
 }
 assert.ok(market.includes('fetchJson("../outputs/industry_flow_latest.json")'));
 assert.ok(market.includes("hydrateFileFallback();"));
-assert.ok(market.includes("outputs 快照 · 收盘数据"));
+assert.ok(market.includes("核心数据已对齐"));
 assert.ok(market.includes('fetchJson("../outputs/latest_market_review.json")'));
 assert.ok(market.includes('id="data-health-grid"'));
 assert.ok(market.includes('数据覆盖与新鲜度'));
@@ -67,7 +67,8 @@ for (const page of ["index.html", "market_mode.html", "industry_mainline_dashboa
   const html = fs.readFileSync(path.join(root, page), "utf8");
   assert.equal((html.match(/class="dashboard-tab(?: active)?"/g)||[]).length, 6);
   assert.doesNotMatch(html, /href="\.\/(growth_factor|dividend_factor|trend_engine)\.html"/);
-  assert.ok(html.includes("red_theme.css?v=20261214-six"), `stale shared theme cache key: ${page}`);
+  assert.ok(html.includes("red_theme.css?v=20261215-live"), `stale shared theme cache key: ${page}`);
+  assert.ok(html.includes('src="./dashboard_live.js?'), `missing live refresh: ${page}`);
 }
 assert.ok(etfAlias.includes('window.location.replace("./index.html")'));
 

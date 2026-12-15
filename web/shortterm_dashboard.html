@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>短线观察 · 龙头低吸</title>
-  <link rel="stylesheet" href="./red_theme.css?v=20261214-six">
+  <link rel="stylesheet" href="./red_theme.css?v=20261215-live">
   <style>
     :root { color-scheme: light; --ink:#17202b; --muted:#667386; --line:rgb(68 84 105 / .16); --red:#c82835; --red-soft:#fff3f4; --surface:#fff; }
     * { box-sizing:border-box; }
@@ -66,7 +66,9 @@
     .panel h3 { margin:0 0 10px; }
     .assume { margin:0; padding-left:18px; } .assume li { margin:0 0 8px; color:var(--muted); font-size:11.5px; line-height:1.6; }
     .table-panel + .table-panel { margin-top:12px; }
+    .detail-layout > * { min-width:0; }
     .detail-layout.even { grid-template-columns:1fr 1fr; } .detail-layout.wide-left { grid-template-columns:1.35fr .65fr; }
+    .detail-layout > .table-panel + .table-panel { margin-top:0; }
     .detail-layout table { min-width:620px; }
     @media (max-width:1050px) { .anchor .stat-grid.six, .stat-grid.six { grid-template-columns:repeat(3,1fr); } .detail-layout.even, .detail-layout.wide-left { grid-template-columns:1fr; } }
     @media (max-width:620px) { .anchor .stat-grid.six, .stat-grid.six { grid-template-columns:1fr 1fr; } .toolbar input { width:100%; } .detail-layout table, .table-panel table { min-width:560px; } }
@@ -82,6 +84,8 @@
       <a class="dashboard-tab" href="./shortterm_factor_preview.html">短线因子</a>
       <a class="dashboard-tab" href="./market_mode.html?v=holdings-v2#daily-review">每日复盘</a>
     </nav>
+    <script src="./trading_calendar.js?v=20261215"></script>
+    <script src="./dashboard_live.js?v=20261215"></script>
     <header class="topbar"><div><p class="eyebrow">LEADER DIP-BUY RESEARCH</p><h1>短线观察</h1><p class="subtitle">情绪冰点后，低吸“热度 + 高度”综合靠前的龙头。所有判断都基于前一交易日收盘数据，用于下一个交易日。</p></div><div class="data-state"><span class="pill"><i class="dot" id="source-dot"></i><span id="ld-source-pill">数据来源 AKShare · 非问财</span></span><span class="pill" id="ld-date">数据日期 —</span><span class="pill" id="ld-generated">生成于 —</span></div></header>
     <div class="alert" id="ld-fresh" role="alert"></div>
 
@@ -125,7 +129,7 @@
     <footer class="footer"><strong>研究边界：</strong>本页是龙头低吸策略的研究与回测工具，不构成投资建议。数据来自 AKShare（腾讯日线、东方财富人气榜），不是同花顺问财；数据日期、股票池范围和来源以页面状态为准。</footer>
   </main>
   <script src="../outputs/leader_dip.js"></script>
-  <script src="./leader_dip_page.js?v=20261127-v2"></script>
+  <script src="./leader_dip_page.js?v=20261215-live"></script>
   <script src="./dashboard_nav.js?v=20261214-value2"></script>
 </body>
 </html>

@@ -23,6 +23,14 @@ const context = vm.createContext({
 });
 vm.runInContext(source("buildShortView", "formatGeneratedAt"), context);
 vm.runInContext(fs.readFileSync(path.join(root, "web/trading_calendar.js"), "utf8"), context);
+const {completedDay} = context.window.TRADING_CALENDAR;
+for (const [time, expected] of [
+  ["2026-10-01T04:00Z", "2026-09-30"],
+  ["2026-10-08T07:29Z", "2026-09-30"],
+  ["2026-10-08T07:30Z", "2026-10-08"],
+  ["2026-10-11T12:00Z", "2026-10-09"],
+  ["2027-01-04T08:00Z", ""],
+]) assert.equal(completedDay(Date.parse(time)), expected, time);
 vm.runInContext(source("nextTradingDay", "shanghaiNow"), context);
 context.shanghaiNow = () => "2026-09-11 16:00";
 vm.runInContext(source("themeKey", "buildShortView"), context);
@@ -65,6 +73,11 @@ assert.equal(lagged.ecoDate, "2026-09-10");
 const laggedFresh = context.dataFreshness({asOf: "2026-09-11", short: lagged, dataDates: {short: lagged.data_as_of, industry: "2026-09-11", etf: "2026-09-11"}, dashboardStatus: health});
 assert.equal(laggedFresh.blocked, false);
 assert.ok(laggedFresh.degraded.some(item => item.includes("09-10")), "Lagged eco data must be flagged");
+context.shanghaiNow = () => "2026-09-11 09:40";
+const morning = context.dataFreshness({asOf: "2026-09-11", short: lagged, dataDates: {
+  short: lagged.data_as_of, industry: "2026-09-11", etf: "2026-09-11"}, dashboardStatus: health});
+assert.deepEqual([...morning.degraded], [], "Yesterday's close is current during the morning auction cycle");
+context.shanghaiNow = () => "2026-09-11 16:00";
 const failedReview = context.dataFreshness({asOf: "2026-09-11", short: close, dataDates: {short: close.data_as_of, industry: "2026-09-11", etf: "2026-09-11"}, dashboardStatus: {modules: health.modules.concat([{key: "review", title: "行情复盘", state: "error", data_as_of: "2026-09-11"}])}});
 assert.equal(failedReview.blocked, false);
 assert.equal(failedReview.degraded.length, 1, "A failed module must be reported as degraded");

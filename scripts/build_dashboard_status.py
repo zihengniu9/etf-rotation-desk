@@ -98,6 +98,18 @@ def write_global_snapshot(name: str, payload: dict, global_name: str) -> None:
     (OUTPUTS / name).write_text(f"window.{global_name} = {serialized};\n", encoding="utf-8")
 
 
+def write_local_industry(flow: dict, status: dict) -> None:
+    # Browsers deny file:// JSON fetches. Keep the full history local, never in the Pages bundle.
+    if not flow.get("rows") or not flow.get("data_as_of"):
+        return
+    snapshot = {"flow": flow, "status": status, "roles": load_json("industry_stock_roles.json")}
+    serialized = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    target = OUTPUTS / "industry_local_data.js"
+    temp = target.with_suffix(".tmp")
+    temp.write_text(f"window.INDUSTRY_LOCAL = {serialized};\n", encoding="utf-8")
+    temp.replace(target)
+
+
 def build_latest_industry_snapshot(payload: dict) -> dict:
     if not payload:
         return {}
@@ -267,6 +279,7 @@ def main(now: datetime | None = None) -> int:
         industry_latest_serialized = json.dumps(industry_latest, ensure_ascii=False, separators=(",", ":"))
         (OUTPUTS / "industry_flow_latest.json").write_text(industry_latest_serialized + "\n", encoding="utf-8")
     write_global_snapshot("industry_flow_latest.js", industry_latest, "INDUSTRY_FLOW")
+    write_local_industry(industry_flow, industry)
     write_global_snapshot("trend_engine_snapshot.js", trend, "TREND_ENGINE_SNAPSHOT")
     write_global_snapshot("latest_market_review.js", review, "LATEST_MARKET_REVIEW")
     print(f"wrote=outputs/dashboard_status.json reference={reference} current={counts['current']} stale={counts['stale']}")

@@ -25,7 +25,7 @@ def copy_outputs() -> None:
     output_target.mkdir(parents=True, exist_ok=True)
     for pattern in ("*.csv", "*.json", "*.js"):
         for source in sorted((ROOT / "outputs").glob(pattern)):
-            if any(source.match(retired) for retired in RETIRED):
+            if source.name == "industry_local_data.js" or any(source.match(retired) for retired in RETIRED):
                 continue
             shutil.copy2(source, output_target / source.name)
     write_payload(output_target / "etf_local_data.js", build_payload(ROOT / "outputs"))

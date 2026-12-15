@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ETF 轮动看板</title>
-    <link rel="stylesheet" href="./styles.css?v=20260810-hot-card-stable" />
-    <link rel="stylesheet" href="./red_theme.css?v=20261214-six" />
+    <link rel="stylesheet" href="./styles.css?v=20261215-live" />
+    <link rel="stylesheet" href="./red_theme.css?v=20261215-live" />
   </head>
   <body>
     <main class="shell">
@@ -17,11 +17,14 @@
         <a class="dashboard-tab" href="./shortterm_factor_preview.html">短线因子</a>
         <a class="dashboard-tab" href="./market_mode.html?v=holdings-v2#daily-review">每日复盘</a>
       </nav>
+      <script src="./trading_calendar.js?v=20261215"></script>
+      <script src="./dashboard_live.js?v=20261215"></script>
       <header class="topbar">
         <div>
           <p class="eyebrow">ETF Rotation Desk</p>
           <h1>ETF 轮动</h1>
         </div>
+        <div class="data-state"><span class="pill" id="etf-updated">行情日期待确认</span></div>
       </header>
 
       <section class="panel backtest-panel">
@@ -31,7 +34,7 @@
               <div>
                 <span>SIMULATED PORTFOLIO</span>
                 <h2>ETF模拟组合收益曲线</h2>
-                <p class="curve-meta">模拟组合 · 收盘价回测 · 按交易日更新</p>
+                <p class="curve-meta" id="bt-reading">模拟组合 · 收盘价回测 · 按交易日更新</p>
               </div>
               <div class="period-tabs" id="bt-period-tabs" aria-label="收益区间">
                 <button type="button" data-period="week" aria-pressed="false">周收益</button>
@@ -59,7 +62,7 @@
               </div>
             </div>
             <div class="chart-shell">
-              <svg id="backtest-chart" viewBox="0 0 720 360" role="img" aria-label="近一年增强自适应模拟交易净值曲线"></svg>
+              <svg id="backtest-chart" viewBox="0 0 720 360" tabindex="0" role="img" aria-label="模拟组合净值曲线" aria-describedby="bt-reading"></svg>
             </div>
           </div>
           <div class="backtest-lists">
@@ -171,7 +174,7 @@
     </main>
 
   <script src="../outputs/etf_local_data.js?v=20260831-etf-curve-fix"></script>
-  <script src="./app.js?v=20260826-local-fallback"></script>
+  <script src="./app.js?v=20261215-live"></script>
     <script src="./dashboard_nav.js?v=20261214-value2"></script>
   </body>
 </html>

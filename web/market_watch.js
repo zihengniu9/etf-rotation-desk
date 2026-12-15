@@ -34,10 +34,11 @@
   }
   let data = readSnapshot(window.MARKET_WATCH || {}), news = window.NEWS_SIGNAL, asOf = "";
   let allFunds = false, tab = "alerts", filter = "", sort = "", query = "", limit = 8;
-  let refreshFailed = false;
+  let refreshFailed = false, renderedMarket = "", renderedNews = "";
 
   function drawFlows() {
     const snap = data.flows;
+    const expanded = new Set(Array.from(byId("watch-flows").querySelectorAll("details[open] summary b"), el => el.textContent));
     const rows = (snap?.rows || []).filter(r => allFunds || r.thematic).slice(0,5);
     byId("watch-flows").innerHTML = `
       <div class="mw-row"><h3>ETF 主力净流入</h3>
@@ -47,7 +48,7 @@
         </div>
       </div>
       ${note(stamp(snap, snap?.date < asOf) + (snap?.rows ? ` · 问财 · ${allFunds ? "全部有效" : "主题、行业及策略"} ${fmt(allFunds ? snap.valid : snap.thematic_count)} 只` : ""))}
-      ${rows.map((r,i) => `<details class="mw-flow">
+      ${rows.map((r,i) => `<details class="mw-flow"${expanded.has(r.theme) ? " open" : ""}>
         <summary>
           <span class="mw-rank">${i+1}</span><b>${esc(r.theme)}</b><small>${r.funds.length} 只</small>
           <span class="mw-track"><i style="width:${100*r.net/rows[0].net}%"></i></span>
@@ -413,23 +414,33 @@
 
   function render(feed, day) {
     news = feed || window.NEWS_SIGNAL;
-    asOf = day;
-    const now = today();
-    const calendar = window.TRADING_CALENDAR;
-    if (calendar?.isCovered(now)) {
-      const cutoff = new Date(Date.now()+8*3600000);
-      if (cutoff.toISOString().slice(11,16) < "15:30") cutoff.setUTCDate(cutoff.getUTCDate()-1);
-      while (!calendar.isTradingDay(cutoff.toISOString().slice(0,10))) cutoff.setUTCDate(cutoff.getUTCDate()-1);
-      asOf = [asOf,cutoff.toISOString().slice(0,10)].sort().pop();
+    asOf = window.TRADING_CALENDAR?.completedDay() || day;
+    if (location.protocol === "file:" && window.MARKET_WATCH?.generated_at > (data.generated_at || "")) {
+      data = readSnapshot(window.MARKET_WATCH);
     }
     const failed = Object.values(data).filter(m => m?.error).length;
     byId("watch-status").textContent = refreshFailed ? "联网刷新失败 · 保留快照" :
       !data.generated_at ? "未找到资金快照" : failed ? `${failed} 项更新失败` :
         "采集 " + data.generated_at.slice(0,16).replace("T"," ");
-    drawFlows();
-    drawGlobal();
-    drawTabs();
-    drawDetail();
+    const marketKey = [data.generated_at,asOf,today()].join("|");
+    const newsKey = [news?.generated_at,news?.status,Date.now() - Date.parse(news?.generated_at) > 86400000].join("|");
+    const marketChanged = marketKey !== renderedMarket;
+    if (marketChanged) {
+      drawFlows();
+      drawGlobal();
+    }
+    if (marketChanged || renderedNews !== newsKey) {
+      const search = byId("mw-query");
+      const selection = search && document.activeElement === search ? [search.selectionStart,search.selectionEnd] : null;
+      drawTabs();
+      if (marketChanged || tab === "alerts") drawDetail();
+      if (selection && byId("mw-query")) {
+        byId("mw-query").focus({preventScroll:true});
+        byId("mw-query").setSelectionRange(...selection);
+      }
+    }
+    renderedMarket = marketKey;
+    renderedNews = newsKey;
   }
 
   async function refresh() {

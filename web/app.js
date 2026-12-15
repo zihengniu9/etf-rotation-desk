@@ -356,12 +356,12 @@
   }
 
   function buildChartLayout(width, height) {
-    const leftAxisWidth = 58;
-    const rightAxisWidth = 72;
+    const leftAxisWidth = width < 500 ? 46 : 58;
+    const rightAxisWidth = width < 500 ? 62 : 72;
     const bottomAxisHeight = 28;
     const plot = {
       left: leftAxisWidth,
-      top: 10,
+      top: width < 500 ? 44 : 10,
       right: width - rightAxisWidth,
       bottom: height - bottomAxisHeight,
     };
@@ -626,6 +626,11 @@
   }
 
   async function loadCsv(path, cacheBust = Date.now()) {
+    if (globalScope.DashboardLive?.local) {
+      const rows = loadLocalFallbackRows(path);
+      if (!rows) throw new Error("本地快照缺少 " + path);
+      return rows;
+    }
     try {
       const response = await fetch(withCacheBust(path, cacheBust), { cache: "no-store" });
       if (!response.ok) throw new Error(`${path} ${response.status}`);
@@ -659,7 +664,7 @@
     const status = Array.isArray(statusRows) && statusRows.length ? statusRows[0] : {};
     const updatedAt = String(status.updated_at || "").trim();
     if (updatedAt) return updatedAt.replace("T", " ");
-    return new Date().toLocaleString("zh-CN", { hour12: false });
+    return "更新时间待确认";
   }
 
   function renderMetrics(rankRows, poolRows, statusRows = []) {
@@ -668,6 +673,11 @@
     setText("ranked-count", String(metrics.rankedCount));
     setText("top-theme", metrics.topTheme);
     setText("updated-at", formatUpdateTime(statusRows));
+    const status = statusRows[0];
+    const date = status?.data_date;
+    const live = status?.price_mode === "realtime_quote";
+    const stamp = live && status.updated_at?.startsWith(date) ? " " + status.updated_at.slice(11,16) : "";
+    setText("etf-updated", date ? (live ? "盘中快照 · " : "行情数据 · ") + date + stamp : "行情日期待确认");
   }
 
   function selectDisplayPick(pickRows, rankRows) {
@@ -727,12 +737,19 @@
   function renderBacktestChart(curveRows, tradeRows = [], options = {}) {
     const svg = document.getElementById("backtest-chart");
     if (!svg) return;
+    svg.onpointermove = svg.onpointerdown = svg.onpointerleave = svg.onpointercancel = svg.onkeydown = svg.onblur = null;
+    const caption = "模拟组合 · 收盘价回测";
+    const lastDate = curveRows.at(-1)?.date;
+    const summary = lastDate ? caption + " · " + lastDate : caption;
+    setText("bt-reading", summary);
     if (!curveRows.length) {
-      svg.innerHTML = `<text x="360" y="112" text-anchor="middle" class="chart-empty">暂无回测数据</text>`;
+      svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" class="chart-empty">暂无回测数据</text>`;
       return;
     }
-    const width = 720;
-    const height = 360;
+    const renderedWidth = svg.clientWidth || 720;
+    const width = Math.max(330, renderedWidth);
+    const height = (svg.clientHeight || 360) * width / renderedWidth;
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     const layout = buildChartLayout(width, height);
     const { plot } = layout;
     const axisScale = buildEquityAxisScale(curveRows);
@@ -764,7 +781,7 @@
            <text x="${layout.axis.right}" y="${tick.y.toFixed(1)}" class="chart-y-label chart-y-label-right">${tick.returnLabel}</text>`,
       )
       .join("");
-    const dateTickRows = buildDateTicks(curveRows, 6);
+    const dateTickRows = buildDateTicks(curveRows, width < 500 ? 3 : 6);
     const verticalGrids = "";
     const dateTicks = dateTickRows
       .map((tick, index, ticks) => {
@@ -784,8 +801,8 @@
         return `<circle cx="${marker.x.toFixed(1)}" cy="${marker.y.toFixed(1)}" r="4.6" class="chart-marker ${className}"><title>${escapeHtml(title)}</title></circle>`;
       })
       .join("");
-    const legendX = plot.left + 10;
-    const legendY = plot.top + 10;
+    const legendX = width < 500 ? (width - 192) / 2 : plot.left + 10;
+    const legendY = width < 500 ? 1 : plot.top + 10;
     const chartLegend = `
       <g class="chart-legend" transform="translate(${legendX}, ${legendY})">
         <rect x="0" y="0" width="192" height="30" rx="5" class="chart-legend-bg"></rect>
@@ -817,7 +834,40 @@
       ${dateTicks}
       ${yTickLabels}
       <rect x="${pillX}" y="${pillY.toFixed(1)}" width="${pillWidth}" height="${pillHeight}" rx="3" class="chart-price-pill"></rect>
-      <text x="${pillX + pillWidth / 2}" y="${(pillY + 15).toFixed(1)}" text-anchor="middle" class="chart-price-text">${formatNetValue(latest.equity)}</text>`;
+      <text x="${pillX + pillWidth / 2}" y="${(pillY + 15).toFixed(1)}" text-anchor="middle" class="chart-price-text">${formatNetValue(latest.equity)}</text>
+      <g class="bt-cursor" visibility="hidden" pointer-events="none">
+        <line y1="${plot.top}" y2="${plot.bottom}" stroke="#566981" stroke-dasharray="4 3"/>
+        <circle r="5" fill="#c82536" stroke="white" stroke-width="2"/>
+      </g>`;
+    const cursor = svg.querySelector(".bt-cursor");
+    let selected = curveRows.length - 1;
+    function inspect(index) {
+      selected = Math.max(0, Math.min(curveRows.length - 1, index));
+      const row = curveRows[selected], point = parsedPoints[selected];
+      cursor.setAttribute("transform", `translate(${point.x},0)`);
+      cursor.querySelector("circle").setAttribute("cy", point.y);
+      cursor.setAttribute("visibility", "visible");
+      setText("bt-reading", `${row.date} · 净值 ${formatNetValue(row.equity)} · 仓位 ${formatPercent(row.exposure)}`);
+    }
+    function reset() {
+      selected = curveRows.length - 1;
+      cursor.setAttribute("visibility", "hidden");
+      setText("bt-reading", summary);
+    }
+    svg.onpointerdown = svg.onpointermove = event => {
+      const matrix = svg.getScreenCTM();
+      if (!matrix) return;
+      const {x} = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+      inspect(Math.round((x - plot.left) / plot.width * (curveRows.length - 1)));
+    };
+    svg.onpointerleave = event => { if (event.pointerType !== "touch") reset(); };
+    svg.onpointercancel = svg.onblur = reset;
+    svg.onkeydown = event => {
+      if (event.key === "Escape") return reset();
+      if (!["ArrowLeft","ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      inspect(selected + (event.key === "ArrowRight" ? 1 : -1));
+    };
   }
 
   function buildCashPosition(curveRows) {
@@ -997,6 +1047,7 @@
     input.oninput = () => {
       render(rows.filter((row) => matchesSearch(row, input.value)));
     };
+    if (input.value) input.oninput();
   }
 
   function escapeHtml(value) {
@@ -1027,7 +1078,9 @@
 
   async function refreshDashboard() {
     const cacheBust = Date.now();
+    const live = globalScope.DashboardLive;
     try {
+      if (live?.local) await live.read("etf_local_data", "ETF_LOCAL_DATA");
       const [pickRows, rankRows, poolRows, curveRows, tradeRows, positionRows, hotRows, statusRows] = await Promise.all([
         loadCsv(DATA_FILES.pick, cacheBust),
         loadCsv(DATA_FILES.rank, cacheBust),
@@ -1051,8 +1104,10 @@
       bindSearch("rank-search", topRankRows, renderRankTable);
       bindSearch("pool-search", poolRows, renderPoolTable);
       clearDashboardLoadError();
+      live?.checked(true);
       return true;
     } catch (error) {
+      live?.checked(false);
       showDashboardLoadError(error);
       return false;
     }
@@ -1075,7 +1130,7 @@
     if (autoRefreshBound) return;
     autoRefreshBound = true;
     globalScope.setInterval(() => {
-      if (isTradingRefreshWindow(new Date())) requestDashboardRefresh();
+      if (!document.hidden) requestDashboardRefresh();
     }, AUTO_REFRESH_INTERVAL_MS);
     globalScope.addEventListener("focus", () => requestDashboardRefresh());
     document.addEventListener("visibilitychange", () => {
@@ -1086,6 +1141,10 @@
   async function boot() {
     await requestDashboardRefresh({ force: true });
     bindAutoRefresh();
+    const chart = document.getElementById("backtest-chart");
+    if (chart && globalScope.ResizeObserver) {
+      new ResizeObserver(() => renderSelectedBacktestPeriod()).observe(chart);
+    }
   }
 
   const api = {

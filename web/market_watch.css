@@ -5,6 +5,28 @@
 .shell .meta-strip { margin:12px 0 4px; }
 .execution-details { position:relative; z-index:1; }
 .short-focus { position:relative; z-index:1; }
+.short-focus:has(#short-breadth:not([hidden])) { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(315px,1fr); gap:24px; }
+#short-breadth { min-width:0; padding-left:24px; border-left:1px solid var(--line); font-size:12px; color:var(--text-2); font-variant-numeric:tabular-nums; }
+.breadth-header, .breadth-dates { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 10px; }
+.breadth-header > b { font-size:14px; color:var(--text); }
+.breadth-header span b { margin-left:6px; color:var(--up); }
+.breadth-header span b + b { color:var(--down); }
+.breadth-plot { display:flex; margin:6px 0; height:90px; cursor:crosshair; touch-action:pan-y pinch-zoom; position:relative; }
+.breadth-plot::before { position:absolute; inset:50% 0 auto; content:""; height:1px; background:var(--line); }
+.breadth-plot > div { flex:1; display:grid; grid-template-rows:1fr 1fr; justify-items:center; }
+.breadth-plot i { width:60%; max-width:14px; background:var(--up); align-self:end; opacity:.7; border-radius:2px 2px 0 0; }
+.breadth-plot i + i { align-self:start; background:var(--down); border-radius:0 0 2px 2px; }
+.breadth-plot .selected { background:#64748b14; }
+.breadth-plot .selected i { opacity:1; }
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes breadth-open { from { transform:scaleY(0); } }
+  .breadth-plot > div { animation:breadth-open .36s ease-out; }
+}
+@media (max-width:1000px) {
+  .short-focus:has(#short-breadth:not([hidden])) { grid-template-columns:minmax(0,1fr); gap:12px; }
+  #short-breadth { padding:0 0 10px; border-left:none; border-bottom:1px solid var(--line); }
+  .breadth-plot { height:72px; }
+}
 .short-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .short-head .mode-kicker { margin:0 0 6px; }
 #short-focus-title { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0; font-size:25px; letter-spacing:0; }

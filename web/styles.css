@@ -4621,10 +4621,16 @@ th {
     min-height: 320px;
   }
 
-  #backtest-chart {
+  .shell .chart-shell {
+    min-height: 0;
+    height: 264px;
+    flex: 0 0 264px;
+  }
+
+  .shell #backtest-chart {
     display: block;
-    height: auto;
-    aspect-ratio: 2 / 1;
+    height: 264px;
+    aspect-ratio: auto;
   }
 
   .backtest-stats {
