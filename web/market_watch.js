@@ -35,6 +35,7 @@
   let data = readSnapshot(window.MARKET_WATCH || {}), news = window.NEWS_SIGNAL, asOf = "";
   let allFunds = false, tab = "alerts", filter = "", sort = "", query = "", limit = 8;
   let refreshFailed = false, renderedMarket = "", renderedNews = "";
+  const vixKey = feed => [feed.vix?.date, feed.vix?.value, feed.vix?.change, feed.vix?.error].join("|");
 
   function drawFlows() {
     const snap = data.flows;
@@ -422,7 +423,7 @@
     byId("watch-status").textContent = refreshFailed ? "联网刷新失败 · 保留快照" :
       !data.generated_at ? "未找到资金快照" : failed ? `${failed} 项更新失败` :
         "采集 " + data.generated_at.slice(0,16).replace("T"," ");
-    const marketKey = [data.generated_at,asOf,today()].join("|");
+    const marketKey = [data.generated_at,asOf,today(),vixKey(data)].join("|");
     const newsKey = [news?.generated_at,news?.status,Date.now() - Date.parse(news?.generated_at) > 86400000].join("|");
     const marketChanged = marketKey !== renderedMarket;
     if (marketChanged) {
@@ -449,7 +450,8 @@
       if (!res.ok) throw new Error("Unavailable");
       const next = await res.json();
       if (!next.generated_at || next.generated_at < (data.generated_at || "")) throw new Error("Older snapshot");
-      if (!refreshFailed && next.generated_at === data.generated_at) return;
+      if ((next.vix?.date || "") < (data.vix?.date || "")) next.vix = data.vix;
+      if (!refreshFailed && next.generated_at === data.generated_at && vixKey(next) === vixKey(data)) return;
       data = readSnapshot(next);
       refreshFailed = false;
     } catch {

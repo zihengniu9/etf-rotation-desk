@@ -177,9 +177,13 @@ def series(points, cutoff, days=750):
 
 
 def vix(day):
-    response = get("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv")
+    response = get("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+                   headers={"Cache-Control": "no-cache"})
     rows = csv.DictReader(response.content.decode("utf-8-sig").splitlines())
-    return series(((datetime.strptime(r["DATE"], "%m/%d/%Y").date(), number(r["CLOSE"])) for r in rows), day)
+    result = series(((datetime.strptime(r["DATE"], "%m/%d/%Y").date(), number(r["CLOSE"])) for r in rows), day)
+    if len(result["history"]) < 450:
+        raise ValueError("Incomplete Cboe close history")
+    return result
 
 
 def gold(day, previous=None):
@@ -287,20 +291,43 @@ def web_snapshot(snapshot):
     return payload
 
 
+def write_snapshot(payload):
+    data = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    for path, text in ((OUTPUT, data), (OUTPUT.with_suffix(".js"), f"window.MARKET_WATCH = {data};")):
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_text(text + "\n", encoding="utf-8")
+        tmp.replace(path)
+
+
+def refresh_vix(previous, day):
+    if not previous.get("generated_at"):
+        raise ValueError("A complete market snapshot is required before a VIX-only update")
+    old = previous.get("vix") or {}
+    latest = vix(day)
+    if latest["date"] < old.get("date", ""):
+        raise ValueError("Cboe returned an older close")
+    print(f"VIX: {latest['date']} close={latest['value']} change={latest['change']:+}")
+    if not old.get("error") and all(latest[k] == old.get(k) for k in ("date", "value", "change")):
+        return False
+    # Do not advance the timestamp of unrelated Chinese market data.
+    write_snapshot({**previous, "vix": latest})
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser()
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--overseas", action="store_true")
     modes.add_argument("--holders-only", action="store_true")
+    modes.add_argument("--vix-only", action="store_true")
     args = parser.parse_args()
     previous = json.loads(OUTPUT.read_text(encoding="utf-8-sig")) if OUTPUT.exists() else {}
+    if args.vix_only:
+        refresh_vix(previous, datetime.now(RUN_TZ).date())
+        return 0
     previous.update(previous.pop("holding_values", {}))
     payload = update(datetime.now(RUN_TZ), previous, args.overseas, args.holders_only)
-    data = json.dumps(web_snapshot(payload), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
-    for path, text in ((OUTPUT, data), (OUTPUT.with_suffix(".js"), f"window.MARKET_WATCH = {data};")):
-        tmp = path.with_suffix(path.suffix + ".tmp")
-        tmp.write_text(text + "\n", encoding="utf-8")
-        tmp.replace(path)
+    write_snapshot(web_snapshot(payload))
     targets = {"social", "huijin", "gold"} if args.holders_only else set(payload) - {"generated_at"}
     if args.overseas:
         targets = {"vix", "gold", "fed", "lpr"}

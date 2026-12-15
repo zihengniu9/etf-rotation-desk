@@ -14,6 +14,23 @@ DAY = date(2026, 12, 14)
 
 
 class MarketWatchTests(unittest.TestCase):
+    def test_vix_rechecks_after_morning_collection_without_redating_other_data(self):
+        previous = {"generated_at": "2026-12-15T09:30:55+08:00", "flows": {"date": "2026-12-14"},
+                    "vix": {"date": "2026-12-11", "value": 23.25, "change": -2.98}}
+        latest = {"date": "2026-12-14", "value": 24.61, "change": 1.36}
+        with patch.object(watch, "write_snapshot") as save, patch.object(watch, "vix", return_value=latest):
+            self.assertTrue(watch.refresh_vix(previous, DAY))
+            save.assert_called_once_with({**previous, "vix": latest})
+            self.assertFalse(watch.refresh_vix({**previous, "vix": latest}, DAY))
+            self.assertEqual(save.call_count, 1)
+
+    def test_vix_regression_preserves_newer_close(self):
+        previous = {"generated_at": "2026-12-15T09:30:55+08:00", "vix": {"date": "2026-12-14"}}
+        with patch.object(watch, "write_snapshot") as save, patch.object(watch, "vix", return_value={"date": "2026-12-11"}):
+            with self.assertRaisesRegex(ValueError, "older close"):
+                watch.refresh_vix(previous, DAY)
+            save.assert_not_called()
+
     def test_value_payload_never_exposes_amounts_to_cached_quantity_pages(self):
         values = {"social": {"currency": "CNY"}, "huijin": {"currency": "CNY"},
                   "gold": {"currency": "USD"}}

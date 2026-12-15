@@ -1,0 +1,45 @@
+name: Update Cboe VIX close
+
+on:
+  # Beijing 10:47, 12:17, 15:17 and 20:17, including Chinese holidays.
+  schedule:
+    - cron: "47 2 * * *"
+    - cron: "17 4,7,12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: vix-close
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -q requests lxml
+      - name: Check Cboe and publish only a newer or corrected close
+        id: vix
+        run: |
+          python scripts/update_market_watch.py --vix-only
+          git add -- outputs/market_watch.js outputs/market_watch.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Refresh Cboe VIX close"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "updated=true" >> "$GITHUB_OUTPUT"
+      - name: Deploy the updated snapshot
+        if: steps.vix.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --ref main
