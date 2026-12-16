@@ -64778,5 +64778,355 @@
         "新能源发电"
       ]
     }
+  ],
+  "20261216": [
+    {
+      "name": "首开股份",
+      "code": "600376.SH",
+      "boards": 3,
+      "amount": null,
+      "concepts": [
+        "房地产",
+        "住宅开发"
+      ]
+    },
+    {
+      "name": "广宇集团",
+      "code": "002133.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "房地产",
+        "住宅开发"
+      ]
+    },
+    {
+      "name": "电科芯片",
+      "code": "600877.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "半导体",
+        "模拟芯片设计"
+      ]
+    },
+    {
+      "name": "铁流股份",
+      "code": "603926.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车零部件",
+        "底盘与发动机系统"
+      ]
+    },
+    {
+      "name": "兆威机电",
+      "code": "003021.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电机",
+        "电机Ⅲ"
+      ]
+    },
+    {
+      "name": "千里科技",
+      "code": "601777.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车整车",
+        "乘用车"
+      ]
+    },
+    {
+      "name": "国光电器",
+      "code": "002045.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "消费电子",
+        "品牌消费电子"
+      ]
+    },
+    {
+      "name": "华控赛格",
+      "code": "000068.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "环保",
+        "环境治理",
+        "综合环境治理"
+      ]
+    },
+    {
+      "name": "金圆股份",
+      "code": "000546.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "环保",
+        "环境治理",
+        "固废治理"
+      ]
+    },
+    {
+      "name": "睿能科技",
+      "code": "603933.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "自动化设备",
+        "工控设备"
+      ]
+    },
+    {
+      "name": "思特奇",
+      "code": "300608.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "垂直应用软件"
+      ]
+    },
+    {
+      "name": "公元股份",
+      "code": "002641.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "建筑材料",
+        "管材"
+      ]
+    },
+    {
+      "name": "龙溪股份",
+      "code": "600592.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "通用设备",
+        "金属制品"
+      ]
+    },
+    {
+      "name": "卡莱特",
+      "code": "301391.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "计算机设备",
+        "其他计算机设备"
+      ]
+    },
+    {
+      "name": "森特股份",
+      "code": "603098.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "建筑装饰",
+        "专业工程"
+      ]
+    },
+    {
+      "name": "新坐标",
+      "code": "603040.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车零部件",
+        "底盘与发动机系统"
+      ]
+    },
+    {
+      "name": "智度股份",
+      "code": "000676.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "传媒",
+        "文化传媒",
+        "广告营销"
+      ]
+    },
+    {
+      "name": "天融信",
+      "code": "002212.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "横向通用软件"
+      ]
+    },
+    {
+      "name": "航锦科技",
+      "code": "000818.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学原料",
+        "氯碱"
+      ]
+    },
+    {
+      "name": "永杉锂业",
+      "code": "603399.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "有色金属",
+        "能源金属",
+        "锂"
+      ]
+    },
+    {
+      "name": "璞源材料",
+      "code": "603196.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "纺织服饰",
+        "服装家纺",
+        "服装"
+      ]
+    },
+    {
+      "name": "鸣志电器",
+      "code": "603728.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电机",
+        "电机Ⅲ"
+      ]
+    },
+    {
+      "name": "汇源通信",
+      "code": "000586.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "通信",
+        "通信设备",
+        "通信线缆及配套"
+      ]
+    },
+    {
+      "name": "京运通",
+      "code": "601908.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "公用事业",
+        "电力",
+        "新能源发电"
+      ]
+    },
+    {
+      "name": "天奇股份",
+      "code": "002009.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "专用设备",
+        "其他专用设备"
+      ]
+    },
+    {
+      "name": "青山纸业",
+      "code": "600103.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "轻工制造",
+        "造纸",
+        "造纸Ⅲ"
+      ]
+    },
+    {
+      "name": "维宏股份",
+      "code": "300508.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "计算机设备",
+        "其他计算机设备"
+      ]
+    },
+    {
+      "name": "宜宾纸业",
+      "code": "600793.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "轻工制造",
+        "造纸",
+        "造纸Ⅲ"
+      ]
+    },
+    {
+      "name": "雷赛智能",
+      "code": "002979.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "自动化设备",
+        "机器人"
+      ]
+    },
+    {
+      "name": "二六三",
+      "code": "002467.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "通信",
+        "通信服务",
+        "通信应用增值服务"
+      ]
+    },
+    {
+      "name": "远程股份",
+      "code": "002692.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电网设备",
+        "线缆部件及其他"
+      ]
+    },
+    {
+      "name": "双环传动",
+      "code": "002472.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车零部件",
+        "底盘与发动机系统"
+      ]
+    }
   ]
 }
