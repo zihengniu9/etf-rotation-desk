@@ -43,7 +43,18 @@ jobs:
 
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      # 上传的 artifact 偶尔还查不到就开始部署，会报 No artifacts named "github-pages"；等一下再试一次
+      - name: Wait before retrying a failed deployment
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Retry deployment
+        id: redeploy
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       - name: Verify published snapshots against this deployment
-        run: python scripts/verify_dashboard_pages.py --dist dist --url "${{ steps.deployment.outputs.page_url }}"
+        run: python scripts/verify_dashboard_pages.py --dist dist --url "${{ steps.deployment.outputs.page_url || steps.redeploy.outputs.page_url }}"
