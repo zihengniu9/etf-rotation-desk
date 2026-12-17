@@ -1,25 +1,113 @@
 {
   "version": "latest-review-v1",
-  "updated_at": "2026-12-16T20:35:26+08:00",
-  "data_as_of": "2026-12-16",
+  "updated_at": "2026-12-17T16:21:27+08:00",
+  "data_as_of": "2026-12-17",
   "source": "同花顺问财 · hithink-astock-selector",
   "market": {
     "index_change": null,
-    "limit_up": 32,
-    "limit_down": 25,
-    "failed_rate": 0.3962,
-    "failed_count": 21,
-    "touched_limit_up": 53,
-    "max_boards": 3,
-    "board_rows": 32,
-    "board_break_rate": 0.5625
+    "limit_up": 47,
+    "limit_down": 8,
+    "failed_rate": 0.3649,
+    "failed_count": 27,
+    "touched_limit_up": 74,
+    "max_boards": 4,
+    "board_rows": 47,
+    "board_break_rate": 0.4681
   },
   "market_evidence": {
     "complete": true,
     "anomalies": [],
     "universe": "沪深A股（非ST，含创业板与科创板）",
-    "data_as_of": "2026-12-16",
+    "data_as_of": "2026-12-17",
     "limit_up_codes": [
+      "000573.SZ",
+      "000586.SZ",
+      "000678.SZ",
+      "000881.SZ",
+      "001208.SZ",
+      "001229.SZ",
+      "001317.SZ",
+      "001382.SZ",
+      "002045.SZ",
+      "002197.SZ",
+      "002235.SZ",
+      "002268.SZ",
+      "002368.SZ",
+      "002467.SZ",
+      "002583.SZ",
+      "002660.SZ",
+      "002724.SZ",
+      "002881.SZ",
+      "002888.SZ",
+      "002935.SZ",
+      "002968.SZ",
+      "002969.SZ",
+      "003030.SZ",
+      "300608.SZ",
+      "300638.SZ",
+      "301210.SZ",
+      "301602.SZ",
+      "600201.SH",
+      "600376.SH",
+      "600381.SH",
+      "600444.SH",
+      "600468.SH",
+      "600654.SH",
+      "600776.SH",
+      "600785.SH",
+      "600850.SH",
+      "600877.SH",
+      "601777.SH",
+      "603009.SH",
+      "603051.SH",
+      "603169.SH",
+      "603266.SH",
+      "603335.SH",
+      "603400.SH",
+      "603578.SH",
+      "603728.SH",
+      "603758.SH"
+    ],
+    "limit_down_codes": [
+      "000656.SZ",
+      "000890.SZ",
+      "000926.SZ",
+      "002506.SZ",
+      "002642.SZ",
+      "002685.SZ",
+      "600797.SH",
+      "603183.SH"
+    ],
+    "opened_codes": [
+      "000546.SZ",
+      "000710.SZ",
+      "000818.SZ",
+      "001201.SZ",
+      "002369.SZ",
+      "002426.SZ",
+      "002432.SZ",
+      "002641.SZ",
+      "002708.SZ",
+      "002905.SZ",
+      "300369.SZ",
+      "301383.SZ",
+      "600335.SH",
+      "600706.SH",
+      "603037.SH",
+      "603080.SH",
+      "603232.SH",
+      "603319.SH",
+      "603516.SH",
+      "603626.SH",
+      "603893.SH",
+      "603933.SH",
+      "603997.SH",
+      "605208.SH",
+      "605258.SH",
+      "688210.SH",
+      "688651.SH"
+    ],
+    "feedback_codes": [
       "000068.SZ",
       "000546.SZ",
       "000586.SZ",
@@ -53,297 +141,207 @@
       "603926.SH",
       "603933.SH"
     ],
-    "limit_down_codes": [
-      "000158.SZ",
-      "000521.SZ",
-      "000525.SZ",
-      "000530.SZ",
-      "000656.SZ",
-      "000721.SZ",
-      "000759.SZ",
-      "000888.SZ",
-      "000890.SZ",
-      "002015.SZ",
-      "002506.SZ",
-      "002642.SZ",
-      "002685.SZ",
-      "002771.SZ",
-      "600173.SH",
-      "600396.SH",
-      "600467.SH",
-      "600712.SH",
-      "601086.SH",
-      "603137.SH",
-      "603191.SH",
-      "603629.SH",
-      "603657.SH",
-      "605255.SH",
-      "605577.SH"
-    ],
-    "opened_codes": [
-      "000823.SZ",
-      "001212.SZ",
-      "002058.SZ",
-      "002213.SZ",
-      "002406.SZ",
-      "002576.SZ",
-      "002579.SZ",
-      "002728.SZ",
-      "002888.SZ",
-      "301629.SZ",
-      "600130.SH",
-      "600280.SH",
-      "600719.SH",
-      "603160.SH",
-      "603163.SH",
-      "603232.SH",
-      "603337.SH",
-      "603400.SH",
-      "603690.SH",
-      "605058.SH",
-      "688360.SH"
-    ],
-    "feedback_codes": [
-      "000559.SZ",
-      "000572.SZ",
-      "000593.SZ",
-      "000890.SZ",
-      "001212.SZ",
-      "001259.SZ",
-      "002031.SZ",
-      "002058.SZ",
-      "002077.SZ",
-      "002133.SZ",
-      "002364.SZ",
-      "002480.SZ",
-      "002576.SZ",
-      "002674.SZ",
-      "003021.SZ",
-      "300278.SZ",
-      "301502.SZ",
-      "301513.SZ",
-      "600171.SH",
-      "600375.SH",
-      "600376.SH",
-      "600403.SH",
-      "600641.SH",
-      "600658.SH",
-      "600712.SH",
-      "600719.SH",
-      "600854.SH",
-      "600877.SH",
-      "600903.SH",
-      "601127.SH",
-      "603119.SH",
-      "603135.SH",
-      "603200.SH",
-      "603203.SH",
-      "603316.SH",
-      "603400.SH",
-      "603637.SH",
-      "603926.SH",
-      "605488.SH",
-      "605555.SH"
-    ],
     "failed_rate_definition": "收盘未封住的曾涨停股票数 / 当日触及涨停股票总数；不等于封板股票的盘中开板比例"
   },
   "previous_limit_up_feedback": {
-    "count": 40,
-    "expected_count": 40,
+    "count": 32,
+    "expected_count": 32,
     "missing_codes": [],
-    "avg_return": 0.436,
-    "median_return": -1.087,
-    "positive_ratio": 0.45,
-    "signal_date": "2026-12-15",
-    "evaluation_date": "2026-12-16"
+    "avg_return": 2.843,
+    "median_return": 1.489,
+    "positive_ratio": 0.594,
+    "signal_date": "2026-12-16",
+    "evaluation_date": "2026-12-17"
   },
   "leader_board": [
     {
       "code": "600376.SH",
       "name": "首开股份",
-      "boards": 3,
+      "boards": 4,
       "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:25:01",
+      "break_count": 2,
+      "final_time": "2026-12-17 10:26:04",
       "theme": [
         "房地产",
         "住宅开发"
       ],
-      "reason": "间接持股宇树+公司债融资+房地产开发+北京国资",
-      "recent_days": 3,
-      "recent_board_count": 3
-    },
-    {
-      "code": "002133.SZ",
-      "name": "广宇集团",
-      "boards": 2,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:30:00",
-      "theme": [
-        "房地产",
-        "住宅开发"
-      ],
-      "reason": "银发康养+外骨骼机器人+股份回购",
-      "recent_days": 2,
-      "recent_board_count": 2
+      "reason": "人形机器人+间接持股宇树+北京国资",
+      "recent_days": 4,
+      "recent_board_count": 4
     },
     {
       "code": "600877.SH",
       "name": "电科芯片",
-      "boards": 2,
+      "boards": 3,
       "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:51:14",
+      "break_count": 1,
+      "final_time": "2026-12-17 09:38:16",
       "theme": [
         "电子",
         "半导体",
         "模拟芯片设计"
       ],
       "reason": "硅基模拟芯片+卫星通信+北斗导航+中电科",
-      "recent_days": 2,
-      "recent_board_count": 2
+      "recent_days": 3,
+      "recent_board_count": 3
     },
     {
-      "code": "603926.SH",
-      "name": "铁流股份",
+      "code": "000586.SZ",
+      "name": "汇源通信",
       "boards": 2,
       "change": null,
-      "break_count": 1,
-      "final_time": "2026-12-16 10:47:06",
+      "break_count": 0,
+      "final_time": "2026-12-17 09:25:00",
       "theme": [
-        "汽车",
-        "汽车零部件",
-        "底盘与发动机系统"
+        "通信",
+        "通信设备",
+        "通信线缆及配套"
       ],
-      "reason": "机器人零部件+电机轴+三季报净利增长",
-      "recent_days": 2,
-      "recent_board_count": 2
-    },
-    {
-      "code": "003021.SZ",
-      "name": "兆威机电",
-      "boards": 2,
-      "change": null,
-      "break_count": 1,
-      "final_time": "2026-12-16 11:16:09",
-      "theme": [
-        "电力设备",
-        "电机",
-        "电机Ⅲ"
-      ],
-      "reason": "灵巧手+人形机器人+微型传动",
+      "reason": "光通信+电力光缆+在线监测",
       "recent_days": 2,
       "recent_board_count": 2
     },
     {
       "code": "601777.SH",
       "name": "千里科技",
-      "boards": 1,
+      "boards": 2,
       "change": null,
       "break_count": 0,
-      "final_time": "2026-12-16 09:25:01",
+      "final_time": "2026-12-17 09:25:00",
       "theme": [
         "汽车",
         "汽车整车",
         "乘用车"
       ],
-      "reason": "智能驾驶+汽车整车+摩托车",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "002045.SZ",
-      "name": "国光电器",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:30:00",
-      "theme": [
-        "电子",
-        "消费电子",
-        "品牌消费电子"
-      ],
-      "reason": "AI眼镜+声学模组+股权激励",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "000068.SZ",
-      "name": "华控赛格",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:35:42",
-      "theme": [
-        "环保",
-        "环境治理",
-        "综合环境治理"
-      ],
-      "reason": "锂电负极+海绵城市+子公司完成清算注销+山西国资",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "000546.SZ",
-      "name": "金圆股份",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:50:12",
-      "theme": [
-        "环保",
-        "环境治理",
-        "固废治理"
-      ],
-      "reason": "盐湖提锂+锂矿布局+固废资源化",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "603933.SH",
-      "name": "睿能科技",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:54:30",
-      "theme": [
-        "机械设备",
-        "自动化设备",
-        "工控设备"
-      ],
-      "reason": "人形机器人+并购重组+工业自动化+IC分销",
-      "recent_days": null,
-      "recent_board_count": null
+      "reason": "JEPA+智能驾驶+政府补助+摩托车",
+      "recent_days": 2,
+      "recent_board_count": 2
     },
     {
       "code": "300608.SZ",
       "name": "思特奇",
-      "boards": 1,
+      "boards": 2,
       "change": null,
       "break_count": 0,
-      "final_time": "2026-12-16 09:54:36",
+      "final_time": "2026-12-17 09:30:21",
       "theme": [
         "计算机",
         "软件开发",
         "垂直应用软件"
       ],
-      "reason": "算力调度+AI大模型+运营商AI",
+      "reason": "参股考拉悠然（JEPA概念）+算力调度+AI大模型",
+      "recent_days": 2,
+      "recent_board_count": 2
+    },
+    {
+      "code": "002045.SZ",
+      "name": "国光电器",
+      "boards": 2,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 09:30:24",
+      "theme": [
+        "电子",
+        "消费电子",
+        "品牌消费电子"
+      ],
+      "reason": "AI眼镜+端侧AI+股权激励",
+      "recent_days": 2,
+      "recent_board_count": 2
+    },
+    {
+      "code": "002467.SZ",
+      "name": "二六三",
+      "boards": 2,
+      "change": null,
+      "break_count": 1,
+      "final_time": "2026-12-17 13:27:12",
+      "theme": [
+        "通信",
+        "通信服务",
+        "通信应用增值服务"
+      ],
+      "reason": "网络安全+数据中心+海缆业务+数字人",
+      "recent_days": 8,
+      "recent_board_count": 6
+    },
+    {
+      "code": "603728.SH",
+      "name": "鸣志电器",
+      "boards": 2,
+      "change": null,
+      "break_count": 10,
+      "final_time": "2026-12-17 10:06:02",
+      "theme": [
+        "电力设备",
+        "电机",
+        "电机Ⅲ"
+      ],
+      "reason": "人形机器人+空心杯电机+运动控制",
+      "recent_days": 2,
+      "recent_board_count": 2
+    },
+    {
+      "code": "603758.SH",
+      "name": "秦安股份",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 09:31:07",
+      "theme": [
+        "汽车",
+        "汽车零部件",
+        "底盘与发动机系统"
+      ],
+      "reason": "投资墨现科技+汽车零部件+真空镀膜",
       "recent_days": null,
       "recent_board_count": null
     },
     {
-      "code": "002641.SZ",
-      "name": "公元股份",
+      "code": "002888.SZ",
+      "name": "惠威科技",
       "boards": 1,
       "change": null,
       "break_count": 0,
-      "final_time": "2026-12-16 13:00:06",
+      "final_time": "2026-12-17 09:31:21",
       "theme": [
-        "建筑材料",
-        "管材"
+        "电子",
+        "消费电子",
+        "品牌消费电子"
       ],
-      "reason": "地下管网+塑料管道+俄乌重建",
+      "reason": "智能音箱+华为HiPlay+星闪",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "603266.SH",
+      "name": "天龙股份",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 09:31:56",
+      "theme": [
+        "汽车",
+        "汽车零部件",
+        "车身附件及饰件"
+      ],
+      "reason": "人形机器人+4D毫米波雷达+汽车零部件",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "002969.SZ",
+      "name": "嘉美包装",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 09:35:21",
+      "theme": [
+        "轻工制造",
+        "包装印刷",
+        "包装"
+      ],
+      "reason": "实控人俞浩（追觅）+金属包装+饮料灌装",
       "recent_days": null,
       "recent_board_count": null
     }
@@ -352,544 +350,785 @@
     {
       "code": "600376.SH",
       "name": "首开股份",
-      "boards": 3,
+      "boards": 4,
       "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:25:01",
+      "break_count": 2,
+      "final_time": "2026-12-17 10:26:04",
       "theme": [
         "房地产",
         "住宅开发"
       ],
-      "reason": "间接持股宇树+公司债融资+房地产开发+北京国资",
-      "recent_days": 3,
-      "recent_board_count": 3
-    },
-    {
-      "code": "002133.SZ",
-      "name": "广宇集团",
-      "boards": 2,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:30:00",
-      "theme": [
-        "房地产",
-        "住宅开发"
-      ],
-      "reason": "银发康养+外骨骼机器人+股份回购",
-      "recent_days": 2,
-      "recent_board_count": 2
+      "reason": "人形机器人+间接持股宇树+北京国资",
+      "recent_days": 4,
+      "recent_board_count": 4
     },
     {
       "code": "600877.SH",
       "name": "电科芯片",
-      "boards": 2,
+      "boards": 3,
       "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:51:14",
+      "break_count": 1,
+      "final_time": "2026-12-17 09:38:16",
       "theme": [
         "电子",
         "半导体",
         "模拟芯片设计"
       ],
       "reason": "硅基模拟芯片+卫星通信+北斗导航+中电科",
-      "recent_days": 2,
-      "recent_board_count": 2
-    },
-    {
-      "code": "603926.SH",
-      "name": "铁流股份",
-      "boards": 2,
-      "change": null,
-      "break_count": 1,
-      "final_time": "2026-12-16 10:47:06",
-      "theme": [
-        "汽车",
-        "汽车零部件",
-        "底盘与发动机系统"
-      ],
-      "reason": "机器人零部件+电机轴+三季报净利增长",
-      "recent_days": 2,
-      "recent_board_count": 2
-    },
-    {
-      "code": "003021.SZ",
-      "name": "兆威机电",
-      "boards": 2,
-      "change": null,
-      "break_count": 1,
-      "final_time": "2026-12-16 11:16:09",
-      "theme": [
-        "电力设备",
-        "电机",
-        "电机Ⅲ"
-      ],
-      "reason": "灵巧手+人形机器人+微型传动",
-      "recent_days": 2,
-      "recent_board_count": 2
-    },
-    {
-      "code": "601777.SH",
-      "name": "千里科技",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:25:01",
-      "theme": [
-        "汽车",
-        "汽车整车",
-        "乘用车"
-      ],
-      "reason": "智能驾驶+汽车整车+摩托车",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "002045.SZ",
-      "name": "国光电器",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:30:00",
-      "theme": [
-        "电子",
-        "消费电子",
-        "品牌消费电子"
-      ],
-      "reason": "AI眼镜+声学模组+股权激励",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "000068.SZ",
-      "name": "华控赛格",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:35:42",
-      "theme": [
-        "环保",
-        "环境治理",
-        "综合环境治理"
-      ],
-      "reason": "锂电负极+海绵城市+子公司完成清算注销+山西国资",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "000546.SZ",
-      "name": "金圆股份",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:50:12",
-      "theme": [
-        "环保",
-        "环境治理",
-        "固废治理"
-      ],
-      "reason": "盐湖提锂+锂矿布局+固废资源化",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "603933.SH",
-      "name": "睿能科技",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:54:30",
-      "theme": [
-        "机械设备",
-        "自动化设备",
-        "工控设备"
-      ],
-      "reason": "人形机器人+并购重组+工业自动化+IC分销",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "300608.SZ",
-      "name": "思特奇",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 09:54:36",
-      "theme": [
-        "计算机",
-        "软件开发",
-        "垂直应用软件"
-      ],
-      "reason": "算力调度+AI大模型+运营商AI",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "002641.SZ",
-      "name": "公元股份",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 13:00:06",
-      "theme": [
-        "建筑材料",
-        "管材"
-      ],
-      "reason": "地下管网+塑料管道+俄乌重建",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "600592.SH",
-      "name": "龙溪股份",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 13:01:19",
-      "theme": [
-        "机械设备",
-        "通用设备",
-        "金属制品"
-      ],
-      "reason": "人形机器人+关节轴承+智元+国企改革",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "301391.SZ",
-      "name": "卡莱特",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 13:19:57",
-      "theme": [
-        "计算机",
-        "计算机设备",
-        "其他计算机设备"
-      ],
-      "reason": "华为昇腾+AI算力调度+LED显示控制",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "603098.SH",
-      "name": "森特股份",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 14:32:08",
-      "theme": [
-        "建筑装饰",
-        "专业工程"
-      ],
-      "reason": "BIPV+光储充一体化+募投项目终止",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "603040.SH",
-      "name": "新坐标",
-      "boards": 1,
-      "change": null,
-      "break_count": 0,
-      "final_time": "2026-12-16 14:48:51",
-      "theme": [
-        "汽车",
-        "汽车零部件",
-        "底盘与发动机系统"
-      ],
-      "reason": "机器人丝杠+冷精密成形+汽车零部件",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "000676.SZ",
-      "name": "智度股份",
-      "boards": 1,
-      "change": null,
-      "break_count": 1,
-      "final_time": "2026-12-16 09:38:30",
-      "theme": [
-        "传媒",
-        "文化传媒",
-        "广告营销"
-      ],
-      "reason": "数字营销+鲸鸿动能+三季报增长",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "002212.SZ",
-      "name": "天融信",
-      "boards": 1,
-      "change": null,
-      "break_count": 1,
-      "final_time": "2026-12-16 09:46:45",
-      "theme": [
-        "计算机",
-        "软件开发",
-        "横向通用软件"
-      ],
-      "reason": "AI安全+超融合中标+华为昇腾",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "000818.SZ",
-      "name": "航锦科技",
-      "boards": 1,
-      "change": null,
-      "break_count": 1,
-      "final_time": "2026-12-16 09:49:03",
-      "theme": [
-        "基础化工",
-        "化学原料",
-        "氯碱"
-      ],
-      "reason": "算力服务+英伟达合作+国企",
-      "recent_days": 4,
+      "recent_days": 3,
       "recent_board_count": 3
-    },
-    {
-      "code": "603399.SH",
-      "name": "永杉锂业",
-      "boards": 1,
-      "change": null,
-      "break_count": 1,
-      "final_time": "2026-12-16 10:03:04",
-      "theme": [
-        "有色金属",
-        "能源金属",
-        "锂"
-      ],
-      "reason": "锂盐+固态电池+定增过会",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "603196.SH",
-      "name": "璞源材料",
-      "boards": 1,
-      "change": null,
-      "break_count": 1,
-      "final_time": "2026-12-16 10:38:47",
-      "theme": [
-        "纺织服饰",
-        "服装家纺",
-        "服装"
-      ],
-      "reason": "锂电池粘结剂+PAA粘结剂+产能扩张+服装",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "603728.SH",
-      "name": "鸣志电器",
-      "boards": 1,
-      "change": null,
-      "break_count": 1,
-      "final_time": "2026-12-16 10:47:05",
-      "theme": [
-        "电力设备",
-        "电机",
-        "电机Ⅲ"
-      ],
-      "reason": "人形机器人+空心杯电机+运动控制",
-      "recent_days": null,
-      "recent_board_count": null
     },
     {
       "code": "000586.SZ",
       "name": "汇源通信",
-      "boards": 1,
+      "boards": 2,
       "change": null,
-      "break_count": 1,
-      "final_time": "2026-12-16 11:05:30",
+      "break_count": 0,
+      "final_time": "2026-12-17 09:25:00",
       "theme": [
         "通信",
         "通信设备",
         "通信线缆及配套"
       ],
       "reason": "光通信+电力光缆+在线监测",
-      "recent_days": null,
-      "recent_board_count": null
+      "recent_days": 2,
+      "recent_board_count": 2
     },
     {
-      "code": "601908.SH",
-      "name": "京运通",
-      "boards": 1,
+      "code": "601777.SH",
+      "name": "千里科技",
+      "boards": 2,
       "change": null,
-      "break_count": 1,
-      "final_time": "2026-12-16 13:21:04",
+      "break_count": 0,
+      "final_time": "2026-12-17 09:25:00",
       "theme": [
-        "公用事业",
-        "电力",
-        "新能源发电"
+        "汽车",
+        "汽车整车",
+        "乘用车"
       ],
-      "reason": "多晶硅涨价+半导体设备+光伏设备",
-      "recent_days": null,
-      "recent_board_count": null
+      "reason": "JEPA+智能驾驶+政府补助+摩托车",
+      "recent_days": 2,
+      "recent_board_count": 2
     },
     {
-      "code": "002009.SZ",
-      "name": "天奇股份",
-      "boards": 1,
+      "code": "300608.SZ",
+      "name": "思特奇",
+      "boards": 2,
       "change": null,
-      "break_count": 1,
-      "final_time": "2026-12-16 13:34:42",
-      "theme": [
-        "机械设备",
-        "专用设备",
-        "其他专用设备"
-      ],
-      "reason": "人形机器人+具身智能数据+锂电回收",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "600103.SH",
-      "name": "青山纸业",
-      "boards": 1,
-      "change": null,
-      "break_count": 1,
-      "final_time": "2026-12-16 13:43:02",
-      "theme": [
-        "轻工制造",
-        "造纸",
-        "造纸Ⅲ"
-      ],
-      "reason": "光模块+竹浆纸+福建国资",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "300508.SZ",
-      "name": "维宏股份",
-      "boards": 1,
-      "change": null,
-      "break_count": 2,
-      "final_time": "2026-12-16 14:04:03",
+      "break_count": 0,
+      "final_time": "2026-12-17 09:30:21",
       "theme": [
         "计算机",
-        "计算机设备",
-        "其他计算机设备"
+        "软件开发",
+        "垂直应用软件"
       ],
-      "reason": "人形机器人+灵巧手电机+数控系统",
-      "recent_days": null,
-      "recent_board_count": null
+      "reason": "参股考拉悠然（JEPA概念）+算力调度+AI大模型",
+      "recent_days": 2,
+      "recent_board_count": 2
     },
     {
-      "code": "600793.SH",
-      "name": "宜宾纸业",
-      "boards": 1,
+      "code": "002045.SZ",
+      "name": "国光电器",
+      "boards": 2,
       "change": null,
-      "break_count": 3,
-      "final_time": "2026-12-16 13:21:36",
+      "break_count": 0,
+      "final_time": "2026-12-17 09:30:24",
       "theme": [
-        "轻工制造",
-        "造纸",
-        "造纸Ⅲ"
+        "电子",
+        "消费电子",
+        "品牌消费电子"
       ],
-      "reason": "政府补助+醋酸纤维素+竹浆造纸+宜宾国资",
-      "recent_days": null,
-      "recent_board_count": null
-    },
-    {
-      "code": "002979.SZ",
-      "name": "雷赛智能",
-      "boards": 1,
-      "change": null,
-      "break_count": 3,
-      "final_time": "2026-12-16 14:23:48",
-      "theme": [
-        "机械设备",
-        "自动化设备",
-        "机器人"
-      ],
-      "reason": "人形机器人+伺服系统+定增",
-      "recent_days": null,
-      "recent_board_count": null
+      "reason": "AI眼镜+端侧AI+股权激励",
+      "recent_days": 2,
+      "recent_board_count": 2
     },
     {
       "code": "002467.SZ",
       "name": "二六三",
-      "boards": 1,
+      "boards": 2,
       "change": null,
-      "break_count": 3,
-      "final_time": "2026-12-16 14:33:21",
+      "break_count": 1,
+      "final_time": "2026-12-17 13:27:12",
       "theme": [
         "通信",
         "通信服务",
         "通信应用增值服务"
       ],
-      "reason": "网络安全+海缆业务+数据中心+股权激励",
-      "recent_days": 7,
-      "recent_board_count": 5
+      "reason": "网络安全+数据中心+海缆业务+数字人",
+      "recent_days": 8,
+      "recent_board_count": 6
     },
     {
-      "code": "002692.SZ",
-      "name": "远程股份",
-      "boards": 1,
+      "code": "603728.SH",
+      "name": "鸣志电器",
+      "boards": 2,
       "change": null,
-      "break_count": 5,
-      "final_time": "2026-12-16 13:52:18",
+      "break_count": 10,
+      "final_time": "2026-12-17 10:06:02",
       "theme": [
         "电力设备",
-        "电网设备",
-        "线缆部件及其他"
+        "电机",
+        "电机Ⅲ"
       ],
-      "reason": "电线电缆+收购中复碳芯+无锡国资",
-      "recent_days": null,
-      "recent_board_count": null
+      "reason": "人形机器人+空心杯电机+运动控制",
+      "recent_days": 2,
+      "recent_board_count": 2
     },
     {
-      "code": "002472.SZ",
-      "name": "双环传动",
+      "code": "603758.SH",
+      "name": "秦安股份",
       "boards": 1,
       "change": null,
-      "break_count": 18,
-      "final_time": "2026-12-16 14:38:21",
+      "break_count": 0,
+      "final_time": "2026-12-17 09:31:07",
       "theme": [
         "汽车",
         "汽车零部件",
         "底盘与发动机系统"
       ],
-      "reason": "机器人减速器+人形机器人+新能源齿轮",
+      "reason": "投资墨现科技+汽车零部件+真空镀膜",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "002888.SZ",
+      "name": "惠威科技",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 09:31:21",
+      "theme": [
+        "电子",
+        "消费电子",
+        "品牌消费电子"
+      ],
+      "reason": "智能音箱+华为HiPlay+星闪",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "603266.SH",
+      "name": "天龙股份",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 09:31:56",
+      "theme": [
+        "汽车",
+        "汽车零部件",
+        "车身附件及饰件"
+      ],
+      "reason": "人形机器人+4D毫米波雷达+汽车零部件",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "002969.SZ",
+      "name": "嘉美包装",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 09:35:21",
+      "theme": [
+        "轻工制造",
+        "包装印刷",
+        "包装"
+      ],
+      "reason": "实控人俞浩（追觅）+金属包装+饮料灌装",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "603578.SH",
+      "name": "三星新材",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 09:35:43",
+      "theme": [
+        "家用电器",
+        "白色家电",
+        "家电零部件"
+      ],
+      "reason": "光伏玻璃关停+低温储藏玻璃门体+超卖反弹",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "600654.SH",
+      "name": "中安科",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 09:50:39",
+      "theme": [
+        "社会服务",
+        "其他社会服务",
+        "专业服务"
+      ],
+      "reason": "网络安全+安保安防+AI算力",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "002660.SZ",
+      "name": "茂硕电源",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 09:51:15",
+      "theme": [
+        "电子",
+        "消费电子",
+        "消费电子零部件及组装"
+      ],
+      "reason": "机器人电源+LED驱动电源+消费电子+济南国资",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "600850.SH",
+      "name": "电科数字",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 09:54:37",
+      "theme": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ],
+      "reason": "华为昇腾+数字新基建+网络安全+国企改革",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "002583.SZ",
+      "name": "海能达",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 10:01:39",
+      "theme": [
+        "通信",
+        "通信设备",
+        "通信网络设备及器件"
+      ],
+      "reason": "量子科技+应急通信+AI专网+机器人",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "301602.SZ",
+      "name": "超研股份",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 10:05:45",
+      "theme": [
+        "医药生物",
+        "医疗器械",
+        "医疗设备"
+      ],
+      "reason": "手术机器人+AI医疗+超声设备",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "002268.SZ",
+      "name": "电科网安",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 10:08:09",
+      "theme": [
+        "计算机",
+        "计算机设备",
+        "其他计算机设备"
+      ],
+      "reason": "量子科技+抗量子密码+网络安全+央企背景",
+      "recent_days": 11,
+      "recent_board_count": 6
+    },
+    {
+      "code": "002368.SZ",
+      "name": "太极股份",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 10:22:03",
+      "theme": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ],
+      "reason": "算力网+数据安全+国资云+数据要素",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "000678.SZ",
+      "name": "襄阳轴承",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 10:38:30",
+      "theme": [
+        "汽车",
+        "汽车零部件",
+        "底盘与发动机系统"
+      ],
+      "reason": "机器人轴承+汽车轴承+湖北国资",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "301210.SZ",
+      "name": "金杨精密",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 13:01:21",
+      "theme": [
+        "电力设备",
+        "电池",
+        "锂电池"
+      ],
+      "reason": "人形机器人+六维力传感器+回购",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "600444.SH",
+      "name": "国机通用",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 13:01:40",
+      "theme": [
+        "机械设备",
+        "专用设备",
+        "其他专用设备"
+      ],
+      "reason": "机器人概念+可控核聚变+流体机械",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "600381.SH",
+      "name": "青海春天",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 13:07:11",
+      "theme": [
+        "食品饮料",
+        "食品加工制造",
+        "其他食品"
+      ],
+      "reason": "白酒+听花酒+股份协议转让+摘帽",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "002724.SZ",
+      "name": "海洋王",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 13:24:06",
+      "theme": [
+        "电子",
+        "光学光电子",
+        "LED"
+      ],
+      "reason": "专业照明+海洋工程照明+珠海航展+“羊”字辈",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "001229.SZ",
+      "name": "魅视科技",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 13:29:48",
+      "theme": [
+        "计算机",
+        "计算机设备",
+        "其他计算机设备"
+      ],
+      "reason": "算力服务+商业航天+AI视觉",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "001317.SZ",
+      "name": "三羊马",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 13:37:18",
+      "theme": [
+        "交通运输",
+        "物流",
+        "物流Ⅲ"
+      ],
+      "reason": "汽车物流+“羊”字辈+三季报扭亏",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "003030.SZ",
+      "name": "祖名股份",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 14:47:33",
+      "theme": [
+        "农林牧渔",
+        "农产品加工",
+        "其他农产品加工"
+      ],
+      "reason": "协议转让+人造肉+豆制品",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "603400.SH",
+      "name": "华之杰",
+      "boards": 1,
+      "change": null,
+      "break_count": 0,
+      "final_time": "2026-12-17 14:51:42",
+      "theme": [
+        "机械设备",
+        "通用设备",
+        "其他通用设备"
+      ],
+      "reason": "人形机器人+机器人关节模组+拟并购+液冷服务器",
+      "recent_days": 3,
+      "recent_board_count": 2
+    },
+    {
+      "code": "001382.SZ",
+      "name": "新亚电缆",
+      "boards": 1,
+      "change": null,
+      "break_count": 1,
+      "final_time": "2026-12-17 10:09:24",
+      "theme": [
+        "电力设备",
+        "电网设备",
+        "线缆部件及其他"
+      ],
+      "reason": "机器人电缆+电网设备+架空导线",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "002881.SZ",
+      "name": "美格智能",
+      "boards": 1,
+      "change": null,
+      "break_count": 1,
+      "final_time": "2026-12-17 10:11:54",
+      "theme": [
+        "通信",
+        "通信设备",
+        "通信终端及配件"
+      ],
+      "reason": "端侧AI+人形机器人+高算力模组",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "600785.SH",
+      "name": "新华百货",
+      "boards": 1,
+      "change": null,
+      "break_count": 1,
+      "final_time": "2026-12-17 10:52:09",
+      "theme": [
+        "商贸零售",
+        "零售",
+        "百货零售"
+      ],
+      "reason": "零售+促消费政策+股东大会",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "002935.SZ",
+      "name": "天奥电子",
+      "boards": 1,
+      "change": null,
+      "break_count": 1,
+      "final_time": "2026-12-17 10:53:36",
+      "theme": [
+        "国防军工",
+        "军工电子",
+        "军工电子Ⅲ"
+      ],
+      "reason": "芯片原子钟+量子科技+商业航天+央企",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "603169.SH",
+      "name": "兰石重装",
+      "boards": 1,
+      "change": null,
+      "break_count": 1,
+      "final_time": "2026-12-17 11:07:25",
+      "theme": [
+        "机械设备",
+        "专用设备",
+        "能源及重型设备"
+      ],
+      "reason": "机器人+核能装备+甘肃国资",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "603335.SH",
+      "name": "迪生力",
+      "boards": 1,
+      "change": null,
+      "break_count": 1,
+      "final_time": "2026-12-17 11:23:17",
+      "theme": [
+        "汽车",
+        "汽车零部件",
+        "轮胎轮毂"
+      ],
+      "reason": "存储芯片+汽车轮毂+解除质押",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "600201.SH",
+      "name": "生物股份",
+      "boards": 1,
+      "change": null,
+      "break_count": 1,
+      "final_time": "2026-12-17 13:25:17",
+      "theme": [
+        "农林牧渔",
+        "养殖业",
+        "动物保健"
+      ],
+      "reason": "猫三联疫苗+非洲猪瘟疫苗+宠物经济",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "002197.SZ",
+      "name": "证通电子",
+      "boards": 1,
+      "change": null,
+      "break_count": 1,
+      "final_time": "2026-12-17 13:48:51",
+      "theme": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ],
+      "reason": "IDC及云计算+算力租赁+金融支付安全",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "000881.SZ",
+      "name": "中广核技",
+      "boards": 1,
+      "change": null,
+      "break_count": 1,
+      "final_time": "2026-12-17 14:42:24",
+      "theme": [
+        "基础化工",
+        "化学制品",
+        "其他化学制品"
+      ],
+      "reason": "核电材料+质子治疗+中广核旗下+央企",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "603009.SH",
+      "name": "北特科技",
+      "boards": 1,
+      "change": null,
+      "break_count": 2,
+      "final_time": "2026-12-17 10:05:55",
+      "theme": [
+        "汽车",
+        "汽车零部件",
+        "底盘与发动机系统"
+      ],
+      "reason": "人形机器人丝杠+昆山基地投产+汽车零部件",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "603051.SH",
+      "name": "鹿山新材",
+      "boards": 1,
+      "change": null,
+      "break_count": 2,
+      "final_time": "2026-12-17 10:26:34",
+      "theme": [
+        "基础化工",
+        "化学制品",
+        "其他化学制品"
+      ],
+      "reason": "电子皮肤+人形机器人+回购",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "002968.SZ",
+      "name": "新大正",
+      "boards": 1,
+      "change": null,
+      "break_count": 2,
+      "final_time": "2026-12-17 11:04:06",
+      "theme": [
+        "房地产",
+        "房地产服务"
+      ],
+      "reason": "公建物业+拟并购嘉信立恒+IFM转型",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "600776.SH",
+      "name": "东方通信",
+      "boards": 1,
+      "change": null,
+      "break_count": 2,
+      "final_time": "2026-12-17 11:29:36",
+      "theme": [
+        "通信",
+        "通信设备",
+        "其他通信设备"
+      ],
+      "reason": "网络安全+专网通信+卫星互联网",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "600468.SH",
+      "name": "百利电气",
+      "boards": 1,
+      "change": null,
+      "break_count": 2,
+      "final_time": "2026-12-17 13:52:50",
+      "theme": [
+        "电力设备",
+        "电网设备",
+        "输变电设备"
+      ],
+      "reason": "可控核聚变+超导+电网设备",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "001208.SZ",
+      "name": "华菱线缆",
+      "boards": 1,
+      "change": null,
+      "break_count": 3,
+      "final_time": "2026-12-17 14:48:24",
+      "theme": [
+        "电力设备",
+        "电网设备",
+        "线缆部件及其他"
+      ],
+      "reason": "拟收购鑫诠脑+特种柔性电路+人形机器人",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "300638.SZ",
+      "name": "广和通",
+      "boards": 1,
+      "change": null,
+      "break_count": 11,
+      "final_time": "2026-12-17 11:15:03",
+      "theme": [
+        "通信",
+        "通信设备",
+        "通信终端及配件"
+      ],
+      "reason": "端侧AI+机器人+AI基金备案",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "002235.SZ",
+      "name": "安妮股份",
+      "boards": 1,
+      "change": null,
+      "break_count": 12,
+      "final_time": "2026-12-17 13:47:27",
+      "theme": [
+        "轻工制造",
+        "造纸",
+        "造纸Ⅲ"
+      ],
+      "reason": "彩票印制+数据确权+防伪溯源+控制权变更",
+      "recent_days": null,
+      "recent_board_count": null
+    },
+    {
+      "code": "000573.SZ",
+      "name": "粤宏远A",
+      "boards": 1,
+      "change": null,
+      "break_count": 34,
+      "final_time": "2026-12-17 13:07:09",
+      "theme": [
+        "房地产",
+        "住宅开发"
+      ],
+      "reason": "人形机器人+精密传动+股权收购完成+房地产",
       "recent_days": null,
       "recent_board_count": null
     }
   ],
   "theme_rank": [
     {
-      "theme": "机械设备",
-      "count": 4
-    },
-    {
       "theme": "汽车",
-      "count": 4
+      "count": 6
     },
     {
       "theme": "计算机",
-      "count": 4
+      "count": 6
     },
     {
-      "theme": "底盘与发动机系统",
-      "count": 3
+      "theme": "通信",
+      "count": 6
     },
     {
       "theme": "汽车零部件",
-      "count": 3
+      "count": 5
     },
     {
       "theme": "电力设备",
+      "count": 5
+    },
+    {
+      "theme": "电子",
+      "count": 5
+    },
+    {
+      "theme": "通信设备",
+      "count": 5
+    },
+    {
+      "theme": "IT服务",
       "count": 3
-    },
-    {
-      "theme": "住宅开发",
-      "count": 2
-    },
-    {
-      "theme": "其他计算机设备",
-      "count": 2
     }
   ],
   "review": {
@@ -913,31 +1152,31 @@
     "note": "这是收盘复盘快照，不等于次日自动交易指令。"
   },
   "queries": [
-    "2026年12月16日沪深A股 非ST 涨停股票 股票简称 股票代码 所属同花顺行业 连续涨停天数 涨停开板次数 涨停原因 近10日涨停次数 几天几板",
-    "2026年12月16日沪深A股 非ST 跌停 股票代码 股票简称",
-    "2026年12月16日沪深A股 非ST 曾涨停 股票代码 股票简称",
-    "2026年12月15日沪深A股 非ST 涨停股票 2026年12月16日涨跌幅"
+    "2026年12月17日沪深A股 非ST 涨停股票 股票简称 股票代码 所属同花顺行业 连续涨停天数 涨停开板次数 涨停原因 近10日涨停次数 几天几板",
+    "2026年12月17日沪深A股 非ST 跌停 股票代码 股票简称",
+    "2026年12月17日沪深A股 非ST 曾涨停 股票代码 股票简称",
+    "2026年12月16日沪深A股 非ST 涨停股票 2026年12月17日涨跌幅"
   ],
   "query_attempts": [
     {
       "label": "涨停",
-      "query": "2026年12月16日沪深A股 非ST 涨停股票 股票简称 股票代码 所属同花顺行业 连续涨停天数 涨停开板次数 涨停原因 近10日涨停次数 几天几板",
-      "rows": 32
+      "query": "2026年12月17日沪深A股 非ST 涨停股票 股票简称 股票代码 所属同花顺行业 连续涨停天数 涨停开板次数 涨停原因 近10日涨停次数 几天几板",
+      "rows": 47
     },
     {
       "label": "跌停",
-      "query": "2026年12月16日沪深A股 非ST 跌停 股票代码 股票简称",
-      "rows": 25
+      "query": "2026年12月17日沪深A股 非ST 跌停 股票代码 股票简称",
+      "rows": 8
     },
     {
       "label": "曾涨停",
-      "query": "2026年12月16日沪深A股 非ST 曾涨停 股票代码 股票简称",
-      "rows": 21
+      "query": "2026年12月17日沪深A股 非ST 曾涨停 股票代码 股票简称",
+      "rows": 27
     },
     {
       "label": "隔日反馈",
-      "query": "2026年12月15日沪深A股 非ST 涨停股票 2026年12月16日涨跌幅",
-      "rows": 40
+      "query": "2026年12月16日沪深A股 非ST 涨停股票 2026年12月17日涨跌幅",
+      "rows": 32
     }
   ]
 }
