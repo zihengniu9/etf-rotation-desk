@@ -1,27 +1,27 @@
 {
   "version": "dashboard-status-v2",
-  "updated_at": "2026-12-18T19:14:08+08:00",
+  "updated_at": "2026-12-18T21:35:59+08:00",
   "reference_date": "2026-12-18",
   "calendar_notice": "2027 年暂按国务院假期及周末排期，待交易所公告核对",
   "reference_rule": "北京时间15:30切换收盘日，竞价、行情与披露数据分别核对",
   "summary": {
-    "current": 5,
+    "current": 6,
     "stale": 0,
     "missing": 0,
-    "error": 1
+    "error": 0
   },
   "modules": [
     {
       "key": "home",
       "title": "行情模式",
       "href": "./market_mode.html",
-      "state": "error",
+      "state": "current",
       "data_as_of": "2026-12-18",
       "updated_at": "2026-12-18 19:13:23",
       "expected_date": "2026-12-18",
-      "coverage": "资金数据 2026-12-17",
+      "coverage": "资金数据 2026-12-18",
       "cadence": "早盘、盘中与盘后；持仓按披露日",
-      "note": "待更新：ETF净流入、行业估值、公司回购"
+      "note": "早盘、盘中与盘后；持仓按披露日"
     },
     {
       "key": "etf",
