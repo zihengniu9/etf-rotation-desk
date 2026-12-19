@@ -56,6 +56,33 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(self.due(), set())
         self.assertEqual(verify.audit(datetime.fromisoformat(CLOSE), self.directory), [])
 
+    def test_weekend_refresh_keeps_friday_quotes_and_actual_collection_times(self):
+        friday = "2026-12-18"
+        saturday = "2026-12-19T09:10:00+08:00"
+        now = datetime.fromisoformat(saturday)
+        watch = health.load_json("market_watch.json")
+        for key in ("flows", "valuation", "buybacks", "fed", "lpr", "vix"):
+            watch[key]["date"] = friday
+        watch["holding_values"]["gold"]["date"] = friday
+        self.save("market_watch", dict(watch, generated_at=saturday))
+        self.save("news_signal", dict(status="ok", generated_at=saturday))
+        for key in ("industry_update_status", "industry_stock_roles_status", "industry_stock_roles"):
+            self.save(key, dict(health.load_json(key + ".json"), data_as_of=friday, updated_at=saturday))
+        flow = dict(data_as_of=friday, rows=[{"date": friday}], updated_at=saturday)
+        (self.directory / "etf_update_status.csv").write_text(
+            f"data_date,updated_at,ranked_count\n{friday},{saturday},65\n", encoding="utf-8")
+        views = {m["key"]: m for m in health.build_health(now, flow)["modules"]}
+        for key in ("home", "etf", "industry"):
+            self.assertEqual(views[key]["state"], "current")
+            self.assertEqual(views[key]["data_as_of"], friday)
+            self.assertEqual(views[key]["updated_at"], "2026-12-19 09:10:00")
+
+        self.save("news_signal", dict(status="ok", generated_at=friday + "T08:00:00+08:00"))
+        flow["updated_at"] = "2026-12-20T12:00:00+08:00"
+        views = {m["key"]: m for m in health.build_health(now, flow)["modules"]}
+        self.assertEqual(views["home"]["state"], "error")
+        self.assertEqual(views["industry"]["state"], "error")
+
     def test_repair_only_missing_sources_and_their_dependents(self):
         self.etf(DAY + " 14:36:00")
         self.assertEqual(self.due(), {"etf"})

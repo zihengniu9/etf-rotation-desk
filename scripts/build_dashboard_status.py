@@ -232,7 +232,9 @@ def build_health(now: datetime, flow: dict, directory: Path | None = None) -> di
             state = "error"
         elif day < expected:
             problem = f"尚未更新到 {expected}"
-        elif requires_close and day == reference and (not timestamp.startswith(day) or timestamp[11:16] < "15:00"):
+        elif requires_close and timestamp > stamp(now + timedelta(minutes=5)):
+            state, problem = "error", "采集时间异常"
+        elif requires_close and day == reference and timestamp < day + " 15:00:00":
             state, problem = "stale", "还不是收盘后的数据"
         modules.append(dict(key=key, title=title, href="./" + href, state=state, data_as_of=day,
                             updated_at=timestamp, expected_date=expected, coverage=coverage,
@@ -242,7 +244,9 @@ def build_health(now: datetime, flow: dict, directory: Path | None = None) -> di
     news_state = news_file_state(news, now)
     if news_state != "current":
         gaps.append("快讯采集失败" if news_state == "error" else "快讯缺失或过期")
-    add("home", "行情模式", "market_mode.html", news.get("generated_at"), news.get("generated_at"),
+    # Weekend news can be fresh without creating a new A-share session.
+    home_day = news.get("generated_at") if trading else (watch.get("flows") or {}).get("date")
+    add("home", "行情模式", "market_mode.html", home_day, news.get("generated_at"),
         auction_day, "资金数据 " + str((watch.get("flows") or {}).get("date") or "未接入"),
         "早盘、盘中与盘后；持仓按披露日", "待更新：" + "、".join(gaps) if gaps else "", True)
 
