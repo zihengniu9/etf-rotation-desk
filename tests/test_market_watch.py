@@ -7,22 +7,124 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import update_market_watch as watch
-from low_buy_selector.market_watch import buybacks, etf_flows, holdings, industry_valuations, report_periods
+from low_buy_selector.market_watch import (buybacks, daily_basket, etf_flows, holder_observations, holdings, industry_valuations,
+                                          price_basket, report_periods)
 from low_buy_selector.news_signal import NewsItem, macro_alerts
 
 DAY = date(2026, 12, 14)
 
 
 class MarketWatchTests(unittest.TestCase):
+    def test_stock_trails_do_not_change_deltas_or_use_later_notices(self):
+        day = date(2026, 12, 19)
+        anchor = date(2026, 9, 30)
+        base = dict(SECURITY_CODE="600001", SECURITY_NAME_ABBR="甲", END_DATE=anchor.isoformat(),
+                    NOTICE_DATE="2026-10-27", SHARES_TYPE="A股", HOLDER_NAME="组合一", HOLD_NUM=100)
+        latest = dict(base, END_DATE="2026-12-08", NOTICE_DATE="2026-12-10", HOLD_NUM=130)
+        report = holder_observations([base, latest], anchor, day)
+        older = dict(base, END_DATE="2016-12-31", NOTICE_DATE="2017-04-19", HOLD_NUM=50)
+        delayed = dict(base, END_DATE="2026-08-31", NOTICE_DATE="2026-12-17")
+        with patch.object(watch, "shareholder_rows", return_value=[
+                older, dict(older, SHARES_TYPE="H股"), dict(older, HOLDER_NAME="组合二"),
+                delayed, base, latest]) as fetch:
+            watch.register_trails(report, True, day)
+        self.assertEqual(fetch.call_args.args[0], "2016-12-19")
+        self.assertEqual(report["rows"][0]["trail"], [["2016-12-31", 50]])
+        self.assertEqual(report["rows"][0]["change"], 30)
+
+    def test_registers_compare_the_same_portfolio_and_use_notice_cutoff(self):
+        anchor = date(2026, 9, 30)
+        base = dict(SECURITY_CODE="600001", SECURITY_NAME_ABBR="甲", END_DATE=anchor.isoformat(),
+                    NOTICE_DATE="2026-10-25", SHARES_TYPE="A股", HOLDER_NAME="组合一", HOLD_NUM=100)
+        latest = dict(base, END_DATE="2026-12-08", NOTICE_DATE="2026-12-10", HOLD_NUM=130)
+        records = [latest, base, dict(latest, HOLDER_NAME="组合二", HOLD_NUM=45),
+                   dict(latest, END_DATE="2026-12-10", NOTICE_DATE="2026-12-12", HOLD_NUM=120),
+                   dict(latest, END_DATE="2026-12-13", NOTICE_DATE="2026-12-15", HOLD_NUM=80)]
+        result = holder_observations(records, anchor, DAY)
+        self.assertEqual(len(result["rows"]), 3)
+        self.assertEqual(result["rows"][0]["change"], -10)
+        self.assertEqual(result["rows"][0]["previous"], "2026-12-08")
+        self.assertIsNone(result["rows"][1]["change"])
+        self.assertEqual(result["rows"][2]["change"], 30)
+        self.assertEqual(holder_observations([base], anchor, DAY)["rows"], [])
+        with self.assertRaises(ValueError):
+            holder_observations([base, latest, latest], anchor, DAY)
+
+    def test_register_delays_and_share_classes_do_not_invent_transactions(self):
+        anchor = date(2026, 9, 30)
+        base = dict(SECURITY_CODE="600001", SECURITY_NAME_ABBR="甲", END_DATE=anchor.isoformat(),
+                    NOTICE_DATE="2026-10-25", SHARES_TYPE="A股", HOLDER_NAME="甲机构", HOLD_NUM=100)
+        records = [base, dict(base, END_DATE="2026-11-28", NOTICE_DATE="2026-12-10", HOLD_NUM=15),
+                   dict(base, END_DATE="2026-12-02", NOTICE_DATE="2026-12-06", HOLD_NUM=100),
+                   dict(base, END_DATE="2026-12-11", NOTICE_DATE="2026-12-13", SHARES_TYPE="A股,H股")]
+        rows = holder_observations(records, anchor, DAY)["rows"]
+        self.assertEqual([r["change"] for r in rows], [None, None, 0])
+        with patch.object(watch, "positions", return_value=records):
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                watch.update_register({"date": anchor.isoformat(), "rows": [{"code": "600002"}]}, True, DAY)
+
+    def test_estimates_split_identified_a_shares_and_never_apply_a_price_to_h_shares(self):
+        quarter = date(2026, 9, 30)
+        row = dict(END_DATE=quarter.isoformat(), SECURITY_CODE="601939", HOLD_NUM=142857887595,
+                   NOTICE_DATE="2026-10-31", HOLDER_NAME="中央汇金投资有限责任公司", SHARES_TYPE="A股,H股")
+        other = dict(row, HOLD_NUM=100, SHARES_TYPE="A股", HOLDER_NAME="另一机构")
+        basket = daily_basket([row, other], quarter, {"601939"})
+        self.assertEqual(basket["shares"], {"601939": 267392944 + 100})
+        self.assertEqual(basket["excluded"], 0)
+        unknown = daily_basket([dict(row, HOLD_NUM=200), other], quarter, {"601939"})
+        self.assertEqual((unknown["shares"], unknown["excluded"]), ({"601939": 100}, 1))
+        with self.assertRaises(ValueError):
+            daily_basket([row], quarter, {"601939", "601328"})
+
+    def test_daily_estimates_require_all_closes_and_previously_disclosed_positions(self):
+        row = dict(END_DATE="2026-09-30", SECURITY_CODE="600001", HOLD_NUM=20,
+                   NOTICE_DATE="2026-11-03", HOLDER_NAME="甲", SHARES_TYPE="A股")
+        basket = daily_basket([row, dict(row, SECURITY_CODE="600002", HOLD_NUM=10)],
+                              date(2026, 9, 30), {"600001", "600002"})
+        for day in (date(2026, 10, 30), date(2026, 11, 3), date(2027, 5, 6)):
+            with self.assertRaises(ValueError):
+                price_basket(basket, day, {})
+        self.assertEqual(price_basket(basket, DAY, {"600001": 3.21, "600002": 1.02}),
+                         ["2026-12-14", 74.4, 2, "2026-09-30"])
+        self.assertEqual(price_basket(basket, DAY, {"600001": 3.21})[1:3], [None, 1])
+
+    def test_wrong_date_or_adjustment_is_never_used_as_the_requested_price(self):
+        rows = [{"股票代码": str(i), "收盘价_不复权[20261102]": 2, "收盘价_不复权[20261130]": 30,
+                 "收盘价_前复权[20261103]": 33} for i in range(4500)]
+        fixed = [{**r, "收盘价_不复权[20261103]": 3} for r in rows]
+        days = [date(2026, 11, 2), date(2026, 11, 3)]
+        with patch.object(watch, "query", side_effect=[rows, fixed]) as query:
+            result = dict(watch.daily_closes(days))
+        self.assertEqual(query.call_count, 2)
+        self.assertEqual([result[d]["1"] for d in days], [2, 3])
+        with patch.object(watch, "query", return_value=rows), self.assertRaises(ValueError):
+            list(watch.daily_closes(days[-1:]))
+
+    def test_new_day_shares_one_quote_query_and_preserves_quarterly_history(self):
+        original = [["2026-09-30", 500, 1]]
+        def filing(qty):
+            return {"date": "2026-09-30", "history": original, "rows": [{"code": "600001"}],
+                    "daily": {"basis": "2026-09-30", "available_after": "2026-12-11",
+                              "shares": {"600001": qty}, "excluded": 0, "history": []}}
+        snapshot = {"social": filing(100), "huijin": filing(200)}
+        with patch.object(watch, "daily_closes", return_value=[(DAY, {"600001": 5})]) as quotes:
+            watch.update_daily(snapshot, DAY)
+            watch.update_daily(snapshot, DAY)
+        quotes.assert_called_once_with([DAY])
+        for key, total in [("social", 500), ("huijin", 1000)]:
+            self.assertEqual(snapshot[key]["history"], [["2026-09-30", 500, 1]])
+            self.assertEqual(snapshot[key]["daily"]["history"], [["2026-12-14", total, 1, "2026-09-30"]])
+
     def test_vix_rechecks_after_morning_collection_without_redating_other_data(self):
         previous = {"generated_at": "2026-12-15T09:30:55+08:00", "flows": {"date": "2026-12-14"},
                     "vix": {"date": "2026-12-11", "value": 23.25, "change": -2.98}}
-        latest = {"date": "2026-12-14", "value": 24.61, "change": 1.36}
+        latest = {"date": "2026-12-14", "value": 24.61, "change": 1.36, "history": [["2026-12-14", 24.61]]}
         with patch.object(watch, "write_snapshot") as save, patch.object(watch, "vix", return_value=latest):
             self.assertTrue(watch.refresh_vix(previous, DAY))
             save.assert_called_once_with({**previous, "vix": latest})
             self.assertFalse(watch.refresh_vix({**previous, "vix": latest}, DAY))
             self.assertEqual(save.call_count, 1)
+            self.assertTrue(watch.refresh_vix({**previous, "vix": {**latest, "history": []}}, DAY))
 
     def test_vix_regression_preserves_newer_close(self):
         previous = {"generated_at": "2026-12-15T09:30:55+08:00", "vix": {"date": "2026-12-14"}}
@@ -82,16 +184,16 @@ class MarketWatchTests(unittest.TestCase):
                            dict(row, REPURCODE="d", UPDATEDATE="2026-11-14")], DAY)
         self.assertEqual([r["amount"] for r in result["rows"]], [60])
 
-    def test_curves_use_twenty_reports_and_repair_gaps_without_mixing_shares(self):
+    def test_curves_use_forty_reports_and_repair_gaps_without_mixing_shares(self):
         periods = report_periods(DAY)
-        self.assertEqual(len(periods), 20)
-        self.assertEqual(periods[0][0], date(2021, 12, 31))
-        self.assertEqual(len(report_periods(date(2026, 1, 1))), 20)
+        self.assertEqual(len(periods), 40)
+        self.assertEqual(periods[0][0], date(2016, 12, 31))
+        self.assertEqual(len(report_periods(date(2026, 1, 1))), 40)
         last = periods[-1][0].isoformat()
         old = {"date": last, "rows": [{"code": "1","shares": 999}], "history_source": "东方财富",
                "history": [[last, 999, 1]]}
         records = {("1", "A"): ("甲", 100), ("1", "B"): ("甲", 50)}
-        with patch.object(watch, "disclosures", side_effect=[records, records, TimeoutError()] + [records]*17):
+        with patch.object(watch, "disclosures", side_effect=[records, records, TimeoutError()] + [records]*37):
             partial = watch.institution(periods, False, old)
         self.assertEqual(partial["currency"], "CNY")
         self.assertEqual(partial["rows"][0]["amount"], 100)
@@ -155,10 +257,11 @@ class MarketWatchTests(unittest.TestCase):
         snap = watch.series([(DAY + timedelta(days=d), v) for d, v in ((1, 50), (-1, 10), (0, 9.5))], DAY)
         self.assertEqual((snap["value"], snap["change"]), (9.5, -0.5))
 
-    def test_history_is_not_truncated_to_twenty_points(self):
-        history = [(DAY - timedelta(days=i), 20 + i) for i in range(800)]
+    def test_history_covers_ten_years(self):
+        history = [(DAY - timedelta(days=i), 20 + i) for i in range(4000)]
         snap = watch.series(history, DAY)
-        self.assertGreater(len(snap["history"]), 730)
+        self.assertIn(["2016-12-14", 3672], snap["history"])
+        self.assertLess(len(snap["history"]), 3700)
         self.assertEqual(snap["history"][-1], [DAY.isoformat(), 20])
         self.assertEqual(snap["change"], -1)
 
@@ -169,7 +272,7 @@ class MarketWatchTests(unittest.TestCase):
             response.json.return_value = {"data":{"keys":[{}, {"unit":"吨"}, {}, {"name":"总价值","unit":"美元"}], "values":rows}}
             return response
         legacy = {"history":[[DAY.isoformat(), 990], ["2021-11-01", 980]]}
-        with patch.object(watch, "get", side_effect=[page(0, 1), page(2, 1840)]) as fetch:
+        with patch.object(watch, "get", side_effect=[page(0, 1), page(2, 3660)]) as fetch:
             result = watch.gold(DAY, legacy)
             self.assertEqual(result["currency"], "USD")
             self.assertEqual(result["value"], 1e11)
@@ -178,6 +281,12 @@ class MarketWatchTests(unittest.TestCase):
         with patch.object(watch, "get", return_value=page(0, 1)) as fetch:
             self.assertEqual(watch.gold(DAY, result), result)
             fetch.assert_called_once()
+        five_years = {**result, "history": [[(DAY - timedelta(days=1840)).isoformat(), 1e11], *result["history"][1:]]}
+        with patch.object(watch, "get", side_effect=[page(0, 1), page(1841, 3660)]) as fetch:
+            extended = watch.gold(DAY, five_years)
+            self.assertEqual(extended["history"][0], result["history"][0])
+            self.assertEqual(fetch.call_args.kwargs["params"]["max_date"], (DAY-timedelta(days=1841)).isoformat())
+            self.assertEqual(fetch.call_count, 2)
 
     def test_partial_failure_keeps_real_dates_and_does_not_refresh_domestic_data(self):
         old = {"vix": {"date": "2026-12-11", "value": 22}, "flows": {"date": "2026-12-11"}}

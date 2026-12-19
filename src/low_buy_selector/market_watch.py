@@ -76,17 +76,112 @@ def industry_valuations(rows, day):
     return {"date": day.isoformat(), "scanned": len(rows), "valid": valid, "rows": result}
 
 
+def filing_deadline(quarter: date) -> date:
+    year = quarter.year
+    return {3: date(year, 4, 30), 6: date(year, 8, 31),
+            9: date(year, 10, 31), 12: date(year + 1, 4, 30)}[quarter.month]
+
+
+HISTORY_YEARS = 10
+
+
 def report_periods(today: date):
     # Wait for the regular filing deadline, not just the quarter end.
     periods = []
-    for year in range(today.year - 6, today.year + 1):
-        for month, end, label, due in (
-            (3, 31, "一季报", date(year, 4, 30)), (6, 30, "中报", date(year, 8, 31)),
-            (9, 30, "三季报", date(year, 10, 31)), (12, 31, "年报", date(year + 1, 4, 30)),
+    for year in range(today.year - HISTORY_YEARS - 1, today.year + 1):
+        for month, end, label in (
+            (3, 31, "一季报"), (6, 30, "中报"), (9, 30, "三季报"), (12, 31, "年报"),
         ):
-            if today > due:
-                periods.append((date(year, month, end), f"{year}年{label}"))
-    return periods[-20:]
+            quarter = date(year, month, end)
+            if today > filing_deadline(quarter):
+                periods.append((quarter, f"{year}年{label}"))
+    return periods[-4 * HISTORY_YEARS:]
+
+
+# Issuer filings split the mixed A/H rows that the shareholder feed aggregates.
+# Match the quarter, entity and combined quantity; never roll the split forward.
+A_SHARE_SPLITS = {
+    # https://static.cninfo.com.cn/finalpage/2026-10-31/1225650048.PDF p.3
+    ("2026-09-30", "601328", "全国社会保障基金理事会", 11_538_488_900): 3_105_155_568,
+    # https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-31/601939_20261031_Z0MS.pdf p.4
+    ("2026-09-30", "601939", "中央汇金投资有限责任公司", 142_857_887_595): 267_392_944,
+}
+
+
+def daily_basket(rows, quarter, reported_codes):
+    shares = defaultdict(int)
+    available = filing_deadline(quarter)
+    excluded = 0
+    seen = set()
+    for row in rows:
+        code, name = row["SECURITY_CODE"], row["HOLDER_NAME"]
+        count = number(row.get("HOLD_NUM"))
+        if (row["END_DATE"][:10] != quarter.isoformat() or not count or count < 0
+                or not count.is_integer() or (code, name) in seen):
+            raise ValueError("Invalid or duplicate disclosed position")
+        seen.add((code, name))
+        available = max(available, date.fromisoformat(row["NOTICE_DATE"][:10]))
+        if row["SHARES_TYPE"] != "A股":
+            count = A_SHARE_SPLITS.get((quarter.isoformat(), code, name, int(count)))
+            if count is None:
+                excluded += 1
+                continue
+        shares[code] += int(count)
+    if not shares or {code for code, _ in seen} != reported_codes:
+        raise ValueError("Daily basket does not match the quarterly universe")
+    return {"basis": quarter.isoformat(), "available_after": available.isoformat(),
+            "shares": dict(shares), "excluded": excluded}
+
+
+def price_basket(basket, day, prices):
+    if day.isoformat() <= basket["available_after"] or report_periods(day)[-1][0].isoformat() != basket["basis"]:
+        raise ValueError("Disclosure unavailable at this close")
+    shares = basket["shares"]
+    cents = 0
+    valid = 0
+    for code, quantity in shares.items():
+        price = number(prices.get(code))
+        if price and price > 0:
+            cents += quantity * round(price * 100)
+            valid += 1
+    # A missing quote is not a sale. Leave a gap instead of summing a smaller basket.
+    return [day.isoformat(), cents / 100 if valid == len(shares) else None, valid, basket["basis"]]
+
+
+def holder_observations(records, baseline, as_of):
+    """Compare visible share counts, never prices, across successive dated registers."""
+    first = baseline.isoformat()
+    cutoff = as_of.isoformat()
+    observations = []
+    seen = set()
+    for r in records:
+        end, notice = r["END_DATE"][:10], r["NOTICE_DATE"][:10]
+        if notice > cutoff or end < first:
+            continue
+        if date.fromisoformat(end) > date.fromisoformat(notice):
+            raise ValueError("Invalid register dates")
+        key = r["SECURITY_CODE"], r["HOLDER_NAME"], end
+        qty = number(r["HOLD_NUM"])
+        if key in seen or not qty or qty < 0 or not qty.is_integer() or not r["SHARES_TYPE"]:
+            raise ValueError("Invalid share observation")
+        seen.add(key)
+        observations.append({"code": key[0], "name": r["SECURITY_NAME_ABBR"], "holder": key[1],
+                             "kind": r["SHARES_TYPE"], "end": end, "notice": notice, "shares": int(qty)})
+
+    # An older register released late must not change an earlier disclosure's comparison.
+    last, events = {}, []
+    for item in sorted(observations, key=lambda r: (r["notice"], r["end"], r["code"], r["holder"])):
+        key = item["code"], item["holder"]
+        prior = last.get(key)
+        if not prior or prior["end"] < item["end"]:
+            last[key] = item
+        if item["end"] == first:
+            continue
+        comparable = prior and prior["end"] < item["end"] and prior["kind"] == item["kind"]
+        events.append({**item, "previous": prior["end"] if comparable else None,
+                       "change": item["shares"] - prior["shares"] if comparable else None})
+    return {"checked": cutoff, "baseline": first, "source": "东方财富 · 十大流通股东",
+            "rows": events[::-1]}
 
 
 def holdings(previous, current, periods):

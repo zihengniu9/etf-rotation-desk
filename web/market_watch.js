@@ -35,7 +35,16 @@
   let data = readSnapshot(window.MARKET_WATCH || {}), news = window.NEWS_SIGNAL, asOf = "";
   let allFunds = false, tab = "alerts", filter = "", sort = "", query = "", limit = 8;
   let refreshFailed = false, renderedMarket = "", renderedNews = "";
-  const vixKey = feed => [feed.vix?.date, feed.vix?.value, feed.vix?.change, feed.vix?.error].join("|");
+  const curveKey = feed => [feed.vix,(feed.holding_values || feed).gold].map(item =>
+    [item?.date,item?.value,item?.change,item?.error,item?.history?.length,item?.history?.[0]?.[0]].join(":")
+  ).join("|");
+  const estimateKey = feed => ["social","huijin"].map(key => {
+    const {daily,register,history} = (feed.holding_values || feed)[key] || {};
+    return [history?.length,history?.filter(row=>row[1]!=null).length,daily?.date,daily?.error,
+      daily?.history?.length,daily?.history?.at(-1)?.[1],register?.checked,
+      register?.error,register?.trail_error,register?.rows?.length,register?.rows?.[0]?.notice,
+      register?.rows?.[0]?.trail?.length].join(":");
+  }).join("|");
 
   function drawFlows() {
     const snap = data.flows;
@@ -66,42 +75,55 @@
   }
 
   const timeWindows = new Map();
+  const positionView = new Map();
+  const registerMonths = new Map();
+  const registerFilters = new Map();
 
-  function curve(item, title, source, unit, color) {
+  function curve(item, title, source, unit, color, institution = "") {
     const history = item?.history || [];
     const points = history.filter(row => Number.isFinite(row[1]));
-    const quarterly = unit === "亿元", gold = unit === "亿美元";
+    const daily = !!institution && positionView.get(institution) === "daily";
+    const quarterly = !!institution && !daily, gold = unit === "亿美元";
+    const windowKey = title + (daily ? "-daily" : "");
     const display = n => fmt(unit === "点" ? n : n / 1e8, 2);
     const box = document.createElement("section");
     box.className = "mw-curve";
     box.style.setProperty("--series",color);
-    const stale = !quarterly && (Date.parse(today())-Date.parse(item?.date))/86400000 > (gold ? 7 : 4);
-    const label = `<div class="mw-row"><h3>${title}</h3><small>${source}</small></div>`;
-    if (points.length < 2 || !Number.isFinite(history.at(-1)?.[1])) {
-      box.innerHTML = label + note(warning(item?.date ? "历史样本不足" : "未接入"));
+    const stale = daily ? item?.date < asOf :
+      !quarterly && (Date.parse(today())-Date.parse(item?.date))/86400000 > (gold ? 7 : 4);
+    const label = institution ? "" : `<div class="mw-row"><h3>${title}</h3><small>${source}</small></div>`;
+    if (points.length < 2 || (!daily && !Number.isFinite(history.at(-1)?.[1]))) {
+      const only = daily && history.at(-1);
+      const price = Number.isFinite(only?.[1]) ? `<div class="mw-price"><strong>${display(only[1])} ${unit}</strong></div>` : "";
+      box.innerHTML = label + price + note(stamp(item,stale) + (item?.date ? " · 历史样本不足" : ""));
       return box;
     }
     const end = history.length - 1;
     const times = history.map(r => Date.parse(r[0]));
     const x = i => 100 * (times[i] - times[0]) / (times[end] - times[0]);
-    const options = quarterly ? [[4,"1年"],[8,"2年"],[12,"3年"],[20,"5年"]] :
-      gold ? [[6,"半年"],[12,"1年"],[24,"2年"],[36,"3年"],[60,"5年"]] :
-      [[3,"3个月"],[6,"半年"],[12,"1年"],[24,"2年"]];
-    const defaultPeriod = quarterly ? 20 : gold ? 60 : 6;
+    const options = quarterly ? [[4,"1年"],[8,"2年"],[12,"3年"],[20,"5年"],[40,"10年"]] :
+      daily ? [[5,"5日"],[10,"10日"],[20,"20日"],[0,"全部"]] :
+      gold ? [[6,"半年"],[12,"1年"],[24,"2年"],[36,"3年"],[60,"5年"],[120,"10年"]] :
+      [[3,"3个月"],[6,"半年"],[12,"1年"],[24,"2年"],[60,"5年"],[120,"10年"]];
+    const defaultPeriod = options.at(-1)[0];
     const values = points.map(row => row[1]);
     const low = Math.min(...values), high = Math.max(...values);
     const y = value => high === low ? 50 : 90 - (value-low) / (high-low) * 80;
     const latest = history.at(-1)[1], prev = history.at(-2)[1];
-    const change = Number.isFinite(prev) ? latest - prev : null;
-    const delta = change == null ? "上期缺失" : change === 0 ? "持平" :
+    const switched = daily && history.at(-1)[3] !== history.at(-2)[3];
+    const change = !switched && Number.isFinite(prev) && Number.isFinite(latest) ? latest - prev : null;
+    const delta = switched ? "持仓基准变更" : latest == null ? "收盘价不全" :
+      change == null ? "上期缺失" : change === 0 ? "持平" :
       sign(change)+display(Math.abs(change))+" "+unit;
     const path = (data, px, py) => data.map((row,i) => row[1] == null ? "" :
-      `${data[i-1]?.[1] == null ? "M" : "L"}${px(i)},${py(row[1])}`).join(" ");
+      `${data[i-1]?.[1] == null || (daily && row[3] !== data[i-1][3]) ? "M" : "L"}${px(i)},${py(row[1])}`).join(" ");
     const missing = history.length - points.length;
+    const basis = d => d.slice(0,4)+"Q"+Math.ceil(Number(d.slice(5,7))/3);
+    const caption = daily ? ` · 按 ${basis(item.basis)} 持仓估算 · 较前收盘${item.excluded ? warning(" · 剔除未拆分 "+item.excluded+" 笔") : ""}` :
+      quarterly ? " · 季末市值 · 较上季末" : unit === "点" ? " · 较前收盘" : " · 较上次公布";
     box.innerHTML = label + `
       <div class="mw-price"><strong>${display(latest)} <span>${unit}</span></strong><b class="${tone(change)}">${delta}</b></div>
-      ${note(stamp(item, stale) + (quarterly ? " · 较上季末" : unit === "点" ? " · 较前收盘" : " · 较上次公布") +
-        (missing ? warning(` · 缺 ${missing} 季`) : ""))}
+      ${note(stamp(item, stale) + caption + (missing ? warning(` · 缺 ${missing} ${daily?"日":"季"}`) : ""))}
       <div class="mw-period" role="group" aria-label="${title}时间范围">
         ${options.map(([v,t])=>`<button type="button" data-period="${v}">${t}</button>`).join("")}
       </div>
@@ -136,7 +158,7 @@
       active = i;
       const [day, value, count] = history[i];
       const amount = value == null ? "该期缺数" : display(value)+" "+unit;
-      const coverage = quarterly && count != null ? fmt(count)+" 家" : "";
+      const coverage = daily ? basis(history[i][3])+" · "+fmt(count)+" 家" : quarterly && count != null ? fmt(count)+" 家" : "";
       find(".mw-reading time").textContent = day;
       find(".mw-reading strong").textContent = amount;
       find(".mw-reading span").textContent = coverage;
@@ -156,16 +178,18 @@
       find(".mw-scale span").textContent = local.length ? display(hi) : "—";
       find(".mw-scale span:nth-child(2)").textContent = local.length && hi!==lo ? display((hi+lo)/2) : "";
       find(".mw-scale span:last-child").textContent = local.length && hi!==lo ? display(lo) : "";
+      const sameBasis = !daily || rows[0][3] === rows.at(-1)[3];
       const line = path(rows,i=>px(i+first),py);
       find(".mw-line").setAttribute("d",line);
-      find(".mw-area").setAttribute("d",local.length === rows.length ? line+" L100,100 L0,100 Z" : "");
+      find(".mw-area").setAttribute("d",sameBasis && local.length === rows.length ? line+" L100,100 L0,100 Z" : "");
+      find(".mw-dots").classList.toggle("mw-dense", quarterly && rows.length > 24);
       find(".mw-dots").innerHTML = quarterly || rows.length < 24 ? rows.map(([day,v],i) =>
         v == null ? "" : `<i style="left:${px(i+first)}%;top:${py(v)}%"></i>`).join("") : "";
       const tick = day => quarterly ? day.slice(2,4)+"Q"+Math.ceil(Number(day.slice(5,7))/3) :
         span > 300*86400000 ? day.slice(2,7).replace("-","/") : day.slice(5);
       const ticks = Math.min(rows.length, plot.clientWidth < 240 ? 3 : 4);
       find(".mw-axis").innerHTML = Array.from({length:ticks},(_,i)=>{
-        const day = quarterly ? rows[Math.round(i*(rows.length-1)/(ticks-1))][0] :
+        const day = quarterly || daily ? rows[Math.round(i*(rows.length-1)/(ticks-1))][0] :
           new Date(times[first]+span*i/(ticks-1)).toISOString().slice(0,10);
         return `<span>${tick(day)}</span>`;
       }).join("");
@@ -175,7 +199,8 @@
       const changePct = rows[0][1] && rows.at(-1)[1] != null ? (rows.at(-1)[1]/rows[0][1]-1)*100 : null;
       const stat = find(".mw-extent b");
       stat.className = tone(changePct);
-      stat.textContent = changePct == null ? "区间缺数" : "区间 "+sign(changePct)+fmt(Math.abs(changePct),2)+"%";
+      if (!sameBasis) stat.className = "";
+      stat.textContent = !sameBasis ? "跨期不比较" : changePct == null ? "区间缺数" : "区间 "+sign(changePct)+fmt(Math.abs(changePct),2)+"%";
       [first,last].forEach((idx,i)=>{
         grips[i].style.left=x(idx)+"%";
         grips[i].setAttribute("aria-valuemin",i ? first+2 : 1);
@@ -187,14 +212,18 @@
       plot.setAttribute("aria-valuemin",first+1);
       plot.setAttribute("aria-valuemax",last+1);
       selectPoint(last);
-      timeWindows.set(title,{period,first,last,date:item.date});
+      timeWindows.set(windowKey,{period,first,last,date:item.date});
     }
     function preset(value) {
       period=value;
       last=end;
       const from = new Date(times[end]);
-      from.setUTCMonth(from.getUTCMonth()-value);
-      first=quarterly ? Math.max(0,end-value+1) : Math.min(end-1,times.findIndex(t=>t>=from.getTime()));
+      const day = from.getUTCDate();
+      from.setUTCMonth(from.getUTCMonth()-value,1);
+      const endOfMonth = new Date(Date.UTC(from.getUTCFullYear(),from.getUTCMonth()+1,0));
+      from.setUTCDate(Math.min(day,endOfMonth.getUTCDate()));
+      if (daily || quarterly) first=value ? Math.max(0,end-value+1) : 0;
+      else first=Math.min(end-1,times.findIndex(t=>t>=from.getTime()));
       draw();
     }
     function nearest(event,el,start,finish) {
@@ -220,7 +249,7 @@
     function move(which,idx) {
       if(which===0) first=Math.max(0,Math.min(last-1,idx));
       else last=Math.min(end,Math.max(first+1,idx));
-      period=first===0 && last===end && quarterly ? defaultPeriod : 0;
+      period=first===0 && last===end && (daily || quarterly) ? (daily ? 0 : defaultPeriod) : null;
       draw();
     }
     grips.forEach((grip,i)=>grip.addEventListener("keydown",e=>{
@@ -244,15 +273,156 @@
       const shift=Math.max(-drag.first,Math.min(end-drag.last,idx-drag.idx));
       first=drag.first+shift;
       last=drag.last+shift;
-      period=0;
+      period=null;
       draw();
     });
     timeline.addEventListener("lostpointercapture",()=>{drag=null;});
-    const saved=timeWindows.get(title);
-    if(saved && !saved.period && saved.date===item.date && saved.last<=end) {
+    const saved=timeWindows.get(windowKey);
+    if(saved && saved.period == null && saved.date===item.date && saved.last<=end) {
+      period=null;
       first=saved.first; last=saved.last; draw();
-    } else preset(saved?.period || defaultPeriod);
+    } else preset(saved?.period ?? defaultPeriod);
     return box;
+  }
+
+  // Follow the comparison chain up to this filing, never a later register for the same stock.
+  function registerSeries(rows) {
+    const chains = new Map();
+    const result = new Map();
+    for (const row of [...rows].reverse()) {
+      const key = [row.code,row.holder,row.kind].join("|");
+      const prior = chains.get(key);
+      const points = row.change == null ? [] : prior?.at(-1).date === row.previous ?
+        prior.slice() : [{date:row.previous,shares:row.shares-row.change}];
+      points.push({date:row.end,shares:row.shares});
+      if (!prior || prior.at(-1).date < row.end) chains.set(key,points);
+      const earlier = (row.trail || []).map(([date,shares])=>({date,shares}));
+      result.set(row,earlier.concat(points));
+    }
+    return result;
+  }
+
+  function registerLine(points, change) {
+    if (points.length < 2) return '<small class="mw-single">单期记录</small>';
+    const first = Date.parse(points[0].date), span = Date.parse(points.at(-1).date)-first;
+    const values = points.map(p=>p.shares);
+    const low = Math.min(...values), high = Math.max(...values);
+    const center = (low+high)/2;
+    // Scale each series independently, with a floor so small changes stay small.
+    const range = Math.max(high-low,values[0]*0.1,1);
+    const radius = points.length > 12 ? 1.5 : points.length > 6 ? 2.4 : 3.5;
+    const coords = points.map(p=>[
+      5+110*(Date.parse(p.date)-first)/span,
+      17-22*(p.shares-center)/range
+    ]);
+    const label = points.map(p=>esc(p.date)+" · "+fmt(p.shares)+" 股").join("，");
+    return `<svg class="mw-spark ${tone(change)}" viewBox="0 0 120 34" role="img" aria-label="${label}">
+      <title>${label}</title>
+      <polyline points="${coords.map(p=>p.join(",")).join(" ")}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 3"/>
+      ${coords.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${radius}" fill="currentColor"/>`).join("")}
+    </svg>`;
+  }
+
+  function registerPanel(box, key, filing) {
+    const report = filing?.register;
+    if (!report?.rows || report.baseline !== filing.date) {
+      box.innerHTML = note(warning("持股名册未接入"));
+      return;
+    }
+    const status = report.error ? warning(" · 查询失败，保留上次记录") :
+      report.checked < asOf ? warning(" · 待更新") : "";
+    const range = report.trail_error ? warning(" · 早期记录未接入") :
+      report.rows.some(r=>r.trail?.length) ? " · 近10年名册折线" : "";
+    const checked = note(`核对至 ${esc(report.checked)} · 基准 ${esc(report.baseline)}${range}${status}`);
+    if (!report.rows.length) {
+      box.innerHTML = checked + `<div class="mw-no-register">
+        <strong>暂无新披露</strong>${note("上次季报后未查到新名册，期间买卖未知。")}
+        <dl><dt>最近报告期</dt><dd>${esc(filing.date)}</dd>
+        <dt>披露公司</dt><dd>${fmt(new Set(filing.rows.map(r=>r.code)).size)} 家</dd>
+        <dt>持股记录</dt><dd>${fmt(filing.rows.length)} 条</dd></dl>
+        <button type="button" data-tab="${key}">查看季度明细</button></div>`;
+      box.querySelector("[data-tab]").onclick = () => byId("watch-tabs").scrollIntoView({block:"center"});
+      return;
+    }
+    const months = [...new Set([report.checked.slice(0,7), ...report.rows.map(r=>r.notice.slice(0,7))])];
+    const saved = registerMonths.get(key);
+    const month = saved === "" || months.includes(saved) ? saved : months[0];
+    const rows = report.rows.filter(r=>r.notice.startsWith(month));
+    const changed = rows.filter(r=>r.change !== null && r.change !== 0);
+    const all = registerFilters.get(key) ?? !changed.length;
+    const counts = [rows.filter(r=>r.change>0).length, rows.filter(r=>r.change<0).length,
+      rows.filter(r=>r.change===0).length, rows.filter(r=>r.change==null).length];
+    const visible = all ? rows : changed;
+    const series = registerSeries(report.rows);
+    const record = r => {
+      const delta = r.change == null ? "不可比" : !r.change ? "持平" :
+        sign(r.change)+fmt(Math.abs(r.change))+" 股";
+      const holder = r.holder.replace(/^.*?社保基金/,"社保");
+      const points = series.get(r);
+      return `<details class="mw-record"><summary>
+        <span><b>${esc(r.name)}</b><small>${esc(holder)}</small></span>
+        ${registerLine(points,r.change)}
+        <span><b class="${tone(r.change)}">${delta}</b><small>${esc(r.notice.slice(5))} 公告</small></span>
+      </summary><div>${esc(r.code)} · ${esc(r.holder)} · ${esc(r.kind)}<br>
+        ${r.previous ? "" : "本期无可比名册<br>"}
+        ${points.slice().reverse().map(p=>`名册日 ${esc(p.date)} · ${fmt(p.shares)} 股`).join("<br>")}<br>
+        公告日：${esc(r.notice)} · ${link("https://data.eastmoney.com/gdfx/stock/"+encodeURIComponent(r.code)+".html","股东资料")}</div></details>`;
+    };
+    box.innerHTML = checked + `<div class="mw-row mw-register-controls">
+      <select aria-label="公告月份">${[...months,""].map(m=>`<option value="${esc(m)}"${month===m?" selected":""}>${esc(m || "全部月份")}</option>`).join("")}</select>
+      <div class="mw-options"><button type="button" data-scope-records="changes" aria-pressed="${!all}">有变化 ${changed.length}</button>
+        <button type="button" data-scope-records="all" aria-pressed="${all}">全部 ${rows.length}</button></div></div>
+      <div class="mw-breakdown">${["增加","减少","持平","不可比"].map((name,i)=>
+        `<span>${name} <b class="${["mw-up","mw-down"][i]||""}">${counts[i]}</b></span>`).join("")}</div>
+      <div class="mw-records">${visible.map(record).join("") || note(rows.length?"未见可比持股数量变化":"当月未见新披露，买卖未知。")}</div>`;
+    const refreshPanel = selector => {
+      registerPanel(box,key,filing);
+      box.querySelector(selector).focus({preventScroll:true});
+    };
+    box.querySelector("select").onchange = e => {
+      registerMonths.set(key,e.target.value);
+      registerFilters.delete(key);
+      refreshPanel("select");
+    };
+    box.querySelectorAll("[data-scope-records]").forEach(btn => btn.onclick = () => {
+      registerFilters.set(key,btn.dataset.scopeRecords==="all");
+      refreshPanel('[data-scope-records][aria-pressed="true"]');
+    });
+  }
+
+  function holdingCurve(key, title, color) {
+    const filing = data[key];
+    const estimate = filing?.daily?.currency === "CNY" ? filing.daily : null;
+    const view = positionView.get(key) || "filing";
+    const box = curve(view === "filing" ? filing : estimate, title, "", "亿元", color, key);
+    box.dataset.institution = key;
+    box.insertAdjacentHTML("afterbegin",`<div class="mw-row"><h3>${title}</h3>
+      <div class="mw-options mw-frequency" role="group" aria-label="${title}口径">
+        ${[["filing","季报"],["daily","日估值"]].map(([id,name])=>
+          `<button type="button" aria-pressed="${view===id}" data-view="${id}">${name}</button>`).join("")}
+      </div></div>`);
+    box.addEventListener("click", event => {
+      const button = event.target.closest("[data-view]");
+      if (!button || button.dataset.view === view) return;
+      positionView.set(key,button.dataset.view);
+      const next = holdingCurve(key,title,color);
+      box.replaceWith(next);
+      next.querySelector('[data-view][aria-pressed="true"]').focus({preventScroll:true});
+    });
+    return box;
+  }
+
+  function registers() {
+    const band = document.createElement("div");
+    band.className = "mw-registers";
+    for (const [key,title] of [["social","社保基金"],["huijin","中央汇金"]]) {
+      const section = document.createElement("section");
+      section.dataset.institution = key;
+      section.innerHTML = `<h3>${title}持股披露</h3><div></div>`;
+      registerPanel(section.lastElementChild,key,data[key]);
+      band.append(section);
+    }
+    return band;
   }
 
   function drawGlobal() {
@@ -267,14 +437,15 @@
       </div>`;
     byId("watch-global").prepend(curve(vix, "美股恐慌指数 VIX",
       link("https://www.cboe.com/tradable-products/vix/vix-historical-data","Cboe 收盘"),"点","#3469cc"));
-    const filingSource = link("https://data.eastmoney.com/gdfx/holdingDetail.html","东方财富 · 季度");
     byId("watch-holdings").replaceChildren(
-      curve(data.social, "社保基金持仓市值", filingSource, "亿元", "#c82835"),
-      curve(data.huijin, "中央汇金持仓市值", filingSource, "亿元", "#137a80"),
-      curve(data.gold, "SPDR 黄金持仓总值", link("https://datacenter.jin10.com/reportType/dc_etf_gold","金十 · 披露日"), "亿美元", "#a96d08")
+      holdingCurve("social", "社保基金市值", "#c82835"),
+      holdingCurve("huijin", "中央汇金市值", "#137a80"),
+      curve(data.gold, "SPDR 黄金持仓总值", link("https://datacenter.jin10.com/reportType/dc_etf_gold","金十 · 披露日"), "亿美元", "#a96d08"),
+      registers()
     );
     byId("watch-holdings").insertAdjacentHTML("beforeend",note(
-      "社保（含理事会）与汇金（投资、资管）按沪深上市公司十大流通股东披露的人民币市值汇总，含合并披露的 A/H 股。黄金按披露日美元总价值统计。价格和披露范围均会影响市值变化，不代表净买卖。"));
+      "持股披露来自"+link("https://data.eastmoney.com/gdfx/holdingDetail.html","东方财富十大流通股东")+"，按公告月归组。虚线连接同一主体的名册记录，股数差不等于当日买卖；未上榜不代表清仓。"+
+      "日估值按已披露 A 股股数和问财不复权收盘价计算，季报市值含合并披露的 A/H 股。"));
   }
 
   function alerts() {
@@ -416,14 +587,14 @@
   function render(feed, day) {
     news = feed || window.NEWS_SIGNAL;
     asOf = window.TRADING_CALENDAR?.completedDay() || day;
-    if (location.protocol === "file:" && window.MARKET_WATCH?.generated_at > (data.generated_at || "")) {
+    if (location.protocol === "file:" && window.MARKET_WATCH?.generated_at >= (data.generated_at || "")) {
       data = readSnapshot(window.MARKET_WATCH);
     }
     const failed = Object.values(data).filter(m => m?.error).length;
     byId("watch-status").textContent = refreshFailed ? "联网刷新失败 · 保留快照" :
       !data.generated_at ? "未找到资金快照" : failed ? `${failed} 项更新失败` :
         "采集 " + data.generated_at.slice(0,16).replace("T"," ");
-    const marketKey = [data.generated_at,asOf,today(),vixKey(data)].join("|");
+    const marketKey = [data.generated_at,asOf,today(),curveKey(data),estimateKey(data)].join("|");
     const newsKey = [news?.generated_at,news?.status,Date.now() - Date.parse(news?.generated_at) > 86400000].join("|");
     const marketChanged = marketKey !== renderedMarket;
     if (marketChanged) {
@@ -451,7 +622,7 @@
       const next = await res.json();
       if (!next.generated_at || next.generated_at < (data.generated_at || "")) throw new Error("Older snapshot");
       if ((next.vix?.date || "") < (data.vix?.date || "")) next.vix = data.vix;
-      if (!refreshFailed && next.generated_at === data.generated_at && vixKey(next) === vixKey(data)) return;
+      if (!refreshFailed && next.generated_at === data.generated_at && curveKey(next) === curveKey(data) && estimateKey(next) === estimateKey(data)) return;
       data = readSnapshot(next);
       refreshFailed = false;
     } catch {
