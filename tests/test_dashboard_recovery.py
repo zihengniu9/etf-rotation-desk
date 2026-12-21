@@ -110,6 +110,16 @@ class RecoveryTests(unittest.TestCase):
         self.save("market_watch", watch)
         self.assertEqual(self.due(), {"watch"})
 
+    def test_watch_retries_missing_quotes_but_not_confirmed_halts(self):
+        watch = health.load_json("market_watch.json")
+        missing = {"halted": True, "code": "600001"}
+        watch["holding_values"]["social"]["daily"] = {"date": DAY, "unpriced": [missing]}
+        self.assertEqual(health.watch_gaps(watch, DAY), [])
+        missing["halted"] = False
+        self.assertEqual(health.watch_gaps(watch, DAY), ["社保日估值"])
+        self.save("market_watch", watch)
+        self.assertEqual(self.due(), {"watch"})
+
     def test_disclosure_windows_do_not_require_daily_quarterly_data(self):
         watch = health.load_json("market_watch.json")
         watch["vix"]["date"] = "2026-12-09"

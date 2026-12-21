@@ -2,7 +2,7 @@ import sys
 import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -161,6 +161,47 @@ class MarketWatchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             industry_valuations(rows, DAY - timedelta(days=1))
 
+    def test_valuation_fallback_joins_same_day_by_code_not_position(self):
+        pool = [{"股票代码": str(i), "所属同花顺行业": ["一级", str(i % 2)]} for i in range(4500)]
+        pe = [{**row, "市盈率(pe,ttm)[20261214]": 15} for row in pool]
+        pb = [{**row, "市净率(pb)[20261214]": 2 + i % 2} for i, row in enumerate(pool)]
+        with patch.object(watch, "query", side_effect=[pe, TimeoutError(), pb[::-1]]):
+            result = watch.valuations(DAY)
+        self.assertEqual([s["pb"] for s in result["rows"]], [2, 3])
+        self.assertEqual(result["valid"], 4500)
+        with patch.object(watch, "query", side_effect=[pe, pool, pb[:-1] + [dict(pb[-1], 股票代码="other")]]):
+            with self.assertRaises(ValueError):
+                watch.valuations(DAY)
+
+    def test_valuation_rejects_undated_stale_and_filtered_universes(self):
+        rows = [{"股票代码": str(i), "所属同花顺行业": ["一级", "银行"],
+                 "最新市盈率ttm": 42, "市净率[20261211]": 88} for i in range(4500)]
+        valid = [{**r, "市盈率(pe,ttm)[20261214]": 20, "市净率[20261214]": 3} for r in rows]
+        with patch.object(watch, "query", side_effect=[rows, valid]) as fetch:
+            self.assertEqual(watch.valuations(DAY)["rows"][0]["pe"], 20)
+            self.assertEqual(fetch.call_count, 2)
+        with patch.object(watch, "query", side_effect=[rows, valid[:3561], []]):
+            with self.assertRaises(ValueError):
+                watch.valuations(DAY)
+
+    def test_halted_holding_is_a_gap_not_a_sale_and_other_basket_stays_current(self):
+        def filing(code):
+            return {"date": "2026-09-30", "rows": [{"code": code, "name": "甲"}],
+                    "daily": {"basis": "2026-09-30", "available_after": "2026-12-11",
+                              "shares": {code: 100}, "excluded": 0}}
+        snapshot = {"social": filing("600001"), "huijin": filing("600002")}
+        detail = {"股票代码": "600001.SH", "交易状态[20261214]": "连续停牌", "成交量[20261214]": "0"}
+        with patch.object(watch, "daily_closes", return_value=[(DAY, {"600002": 3})]), \
+             patch.object(watch, "query", return_value=[detail]):
+            watch.update_daily(snapshot, DAY)
+        self.assertTrue(snapshot["social"]["daily"]["unpriced"][0]["halted"])
+        self.assertIsNone(snapshot["social"]["daily"]["history"][-1][1])
+        self.assertEqual(snapshot["huijin"]["daily"]["history"][-1][1], 300)
+        detail.pop("成交量[20261214]")
+        with patch.object(watch, "query", return_value=[detail]):
+            gaps = watch.unpriced_positions(DAY, snapshot["social"]["daily"], {}, [])
+        self.assertFalse(gaps[0]["halted"])
+
     def test_only_comparable_disclosures_get_changes(self):
         periods = report_periods(DAY)[-2:]
         self.assertEqual(periods[1][0], date(2026, 9, 30))
@@ -183,6 +224,22 @@ class MarketWatchTests(unittest.TestCase):
                            dict(row, REPURCODE="c", REPURAMOUNT=None),
                            dict(row, REPURCODE="d", UPDATEDATE="2026-11-14")], DAY)
         self.assertEqual([r["amount"] for r in result["rows"]], [60])
+
+    def test_buyback_retry_and_page_integrity(self):
+        lost = watch.requests.exceptions.ChunkedEncodingError("interrupted")
+        page = Mock()
+        page.json.return_value = {"result": {"pages": 1, "count": 1, "data": [
+            {"UPDATEDATE": DAY.isoformat(), "REPURAMOUNT": 50, "REPURCODE": "a",
+             "DIM_SCODE": "000001", "SECURITYSHORTNAME": "甲", "REPURPROGRESS": "004"}]}}
+        with patch.object(watch.requests, "get", side_effect=[lost, page]) as fetch, patch.object(watch.time, "sleep"):
+            self.assertEqual(watch.repurchases(DAY)["companies"], 1)
+            self.assertEqual(fetch.call_count, 2)
+        with patch.object(watch, "get") as fetch:
+            fetch.return_value.json.side_effect = [
+                {"result": {"pages": 2, "count": 2, "data": [{"REPURCODE": "a"}]}},
+                {"result": {"pages": 2, "count": 3, "data": [{"REPURCODE": "b"}]}}]
+            with self.assertRaisesRegex(ValueError, "total changed"):
+                watch.repurchases(DAY)
 
     def test_curves_use_forty_reports_and_repair_gaps_without_mixing_shares(self):
         periods = report_periods(DAY)

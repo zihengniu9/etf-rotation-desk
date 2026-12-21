@@ -34,7 +34,7 @@ def get(url, **kwargs):
         try:
             response = requests.get(url, timeout=(8, 25), **kwargs)
             break
-        except (requests.ConnectionError, requests.Timeout):
+        except (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError):
             if attempt == 2:
                 raise
             time.sleep(1 + attempt)
@@ -56,10 +56,39 @@ def flows(day):
 
 def valuations(day):
     label = day.strftime("%Y年%m月%d日")
-    rows = query(f"沪深A股，所属同花顺行业，{label}市盈率TTM，{label}市净率")
-    if len(rows) < 4500:
-        raise ValueError("Incomplete A-share universe")
-    return industry_valuations(rows, day)
+    suffix = f"[{day:%Y%m%d}]"
+    pe = "市盈率(pe,ttm)" + suffix
+    pb = ("市净率" + suffix, "市净率(pb)" + suffix)
+    # Wencai may return both dated fields for PE alone and neither for PE + PB.
+    attempts = (("pe", f"{label}市盈率TTM"), ("both", f"{label}市盈率TTM，{label}市净率"),
+                ("pb", f"{label}市净率"))
+    merged = {}
+    for variant, fields in attempts:
+        try:
+            rows = query("沪深A股，所属同花顺行业，" + fields)
+        except Exception as exc:
+            print(f"valuation {variant}: {type(exc).__name__}", flush=True)
+            continue
+        print(f"valuation {variant}: scanned={len(rows)} pe={sum(pe in r for r in rows)} "
+              f"pb={sum(any(k in r for k in pb) for r in rows)}", flush=True)
+        codes = {r.get("股票代码") for r in rows}
+        if len(rows) < 4500 or len(codes) != len(rows) or not all(codes):
+            continue
+        # Join only identical universes, never by row order or undated "latest" fields.
+        if not merged:
+            merged = {code: {} for code in codes}
+        if codes == merged.keys():
+            for row in rows:
+                target = merged[row["股票代码"]]
+                for field in ("所属同花顺行业", pe, *pb):
+                    if row.get(field) not in (None, ""):
+                        target[field] = row[field]
+            rows = list(merged.values())
+        try:
+            return industry_valuations(rows, day)
+        except ValueError:
+            continue
+    raise ValueError("Incomplete dated valuation universe after all queries")
 
 
 COUNCIL = "全国社会保障基金理事会"
@@ -209,19 +238,45 @@ def daily_closes(days):
         yield day, prices
 
 
+def unpriced_positions(day, basket, prices, rows):
+    names = {r["code"]: r.get("name", "") for r in rows}
+    missing = [c for c in basket["shares"] if (number(prices.get(c)) or 0) <= 0]
+    if not missing:
+        return []
+    halted = set()
+    # Only label a halt when the same day's explicit status and volume agree.
+    if len(missing) <= 5 and all(re.fullmatch(r"\d{6}", c) for c in missing):
+        label = day.strftime("%Y年%m月%d日")
+        try:
+            details = query(f"{'、'.join(missing)}，{label}交易状态，{label}成交量，停牌原因")
+            for r in details:
+                status = str(r.get(f"交易状态[{day:%Y%m%d}]") or "")
+                if ("停牌" in status and not re.search("未停牌|不停牌|复牌", status)
+                        and number(r.get(f"成交量[{day:%Y%m%d}]")) == 0):
+                    halted.add(r["股票代码"].split(".")[0])
+        except Exception as exc:
+            print(f"WARN trading status: {type(exc).__name__}", flush=True)
+    return [{"code": c, "name": names.get(c, ""), "halted": c in halted} for c in missing]
+
+
 def update_daily(snapshot, day):
     quarter = report_periods(day)[-1][0]
     baskets, history, missing = {}, {}, set()
     for key in ("social", "huijin"):
         filing = snapshot[key]
-        if filing.get("date") != quarter.isoformat() or not filing.get("rows") or filing.get("error"):
-            raise ValueError(f"Missing quarterly basis for {key}")
         old = filing.get("daily") or {}
-        if old.get("basis") == filing["date"] and old.get("shares"):
-            basket = {k: old[k] for k in ("basis", "available_after", "shares", "excluded")}
-        else:
-            basket = daily_basket(positions(filing["date"], key == "social"), quarter,
-                                  {r["code"] for r in filing["rows"]})
+        try:
+            if filing.get("date") != quarter.isoformat() or not filing.get("rows") or filing.get("error"):
+                raise ValueError("Missing quarterly basis")
+            if old.get("basis") == filing["date"] and old.get("shares"):
+                basket = {k: old[k] for k in ("basis", "available_after", "shares", "excluded")}
+            else:
+                basket = daily_basket(positions(filing["date"], key == "social"), quarter,
+                                      {r["code"] for r in filing["rows"]})
+        except Exception as exc:
+            filing["daily"] = {**old, "error": type(exc).__name__}
+            print(f"WARN {key} daily basis: {type(exc).__name__}", flush=True)
+            continue
         baskets[key] = basket
         cutoff = (day - timedelta(days=HISTORY_DAYS)).isoformat()
         history[key] = {r[0]: r for r in old.get("history", []) if cutoff <= r[0] <= day.isoformat()}
@@ -234,17 +289,22 @@ def update_daily(snapshot, day):
 
     # Both institutions share a dated, unadjusted Wencai cross-section.
     days = sorted(missing)
+    unpriced = {}
     for offset in range(0, len(days), 5):
         for d, prices in daily_closes(days[offset:offset+5]):
             for key, basket in baskets.items():
                 if d.isoformat() > basket["available_after"]:
                     history[key][d.isoformat()] = price_basket(basket, d, prices)
+                    if d == day and history[key][d.isoformat()][1] is None:
+                        unpriced[key] = unpriced_positions(d, basket, prices, snapshot[key]["rows"])
             print(f"daily close: {d} source=hithink-astock-selector scanned={len(prices)}", flush=True)
     for key, basket in baskets.items():
         points = sorted(history[key].values())
         if not points or points[-1][0] != day.isoformat():
-            raise ValueError(f"No public basket for {day}")
+            snapshot[key]["daily"] = {**snapshot[key].get("daily", {}), "error": "MissingClose"}
+            continue
         snapshot[key]["daily"] = {**basket, "date": points[-1][0], "history": points,
+                                  "unpriced": unpriced.get(key, []),
                                   "source": "东方财富 · 问财", "currency": "CNY"}
         print(f"{key} daily: {day} basis={basket['basis']} valid={points[-1][2]}/{len(basket['shares'])}"
               f" excluded={basket['excluded']} closes={len(points)}", flush=True)
@@ -279,13 +339,18 @@ def institution(periods, social, old):
 
 
 def repurchases(day):
-    params = {"reportName": "RPTA_WEB_GETHGLIST_NEW", "columns": "ALL", "source": "WEB",
+    params = {"reportName": "RPTA_WEB_GETHGLIST_NEW", "source": "WEB",
+              "columns": "UPDATEDATE,REPURAMOUNT,REPURCODE,DIM_SCODE,SECURITYSHORTNAME,REPURPROGRESS",
               "sortColumns": "UPD,DIM_DATE,DIM_SCODE", "sortTypes": "-1,-1,-1", "pageSize": 500,
               "filter": f"(UPDATEDATE>='{day - timedelta(days=29)}')(UPDATEDATE<='{day}')"}
     records = []
     for page in range(1, 21):
         params["pageNumber"] = page
         result = get("https://datacenter-web.eastmoney.com/api/data/v1/get", params=params).json()["result"]
+        if page == 1:
+            pages, count = result["pages"], result["count"]
+        if (result["pages"], result["count"]) != (pages, count):
+            raise ValueError("Buyback total changed during collection")
         records.extend(result["data"])
         if page == result["pages"]:
             if len(records) != result["count"] or len({r["REPURCODE"] for r in records}) != len(records):
@@ -446,6 +511,8 @@ def refresh_vix(previous, day):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--allow-partial", action="store_true",
+                        help="Let the cloud publisher audit individual sections of a written snapshot")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--overseas", action="store_true")
     modes.add_argument("--holders-only", action="store_true")
@@ -486,6 +553,8 @@ def main():
             for key in ("social", "huijin"):
                 payload[key]["daily"] = {**payload[key].get("daily", {}), "error": type(exc).__name__}
     write_snapshot(web_snapshot(payload))
+    if args.allow_partial:
+        return 0
     targets = {"social", "huijin", "gold"} if args.holders_only else set(payload) - {"generated_at"}
     if args.overseas:
         targets = {"vix", "gold", "fed", "lpr"}

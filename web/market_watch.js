@@ -85,7 +85,7 @@
     const daily = !!institution && positionView.get(institution) === "daily";
     const quarterly = !!institution && !daily, gold = unit === "亿美元";
     const windowKey = title + (daily ? "-daily" : "");
-    const display = n => fmt(unit === "点" ? n : n / 1e8, 2);
+    const display = n => n == null ? "—" : fmt(unit === "点" ? n : n / 1e8, 2);
     const box = document.createElement("section");
     box.className = "mw-curve";
     box.style.setProperty("--series",color);
@@ -112,18 +112,24 @@
     const latest = history.at(-1)[1], prev = history.at(-2)[1];
     const switched = daily && history.at(-1)[3] !== history.at(-2)[3];
     const change = !switched && Number.isFinite(prev) && Number.isFinite(latest) ? latest - prev : null;
-    const delta = switched ? "持仓基准变更" : latest == null ? "收盘价不全" :
+    const unpriced = daily ? item.unpriced || [] : [];
+    const gap = unpriced.length === 1 ? esc(unpriced[0].name || unpriced[0].code) +
+      (unpriced[0].halted ? "停牌" : "缺收盘价") : "收盘价不全";
+    const delta = latest == null ? gap : switched ? "持仓基准变更" :
       change == null ? "上期缺失" : change === 0 ? "持平" :
       sign(change)+display(Math.abs(change))+" "+unit;
     const path = (data, px, py) => data.map((row,i) => row[1] == null ? "" :
       `${data[i-1]?.[1] == null || (daily && row[3] !== data[i-1][3]) ? "M" : "L"}${px(i)},${py(row[1])}`).join(" ");
     const missing = history.length - points.length;
     const basis = d => d.slice(0,4)+"Q"+Math.ceil(Number(d.slice(5,7))/3);
-    const caption = daily ? ` · 按 ${basis(item.basis)} 持仓估算 · 较前收盘${item.excluded ? warning(" · 剔除未拆分 "+item.excluded+" 笔") : ""}` :
+    const dailyCaption = !daily ? "" : latest == null ?
+      ` · ${basis(item.basis)} 持仓 · 有效 ${history.at(-1)[2]}/${Object.keys(item.shares || {}).length} 家` :
+      ` · 按 ${basis(item.basis)} 持仓估算${change != null ? " · 较前收盘" : ""}`;
+    const caption = daily ? dailyCaption + (item.excluded ? warning(" · 剔除未拆分 "+item.excluded+" 笔") : "") :
       quarterly ? " · 季末市值 · 较上季末" : unit === "点" ? " · 较前收盘" : " · 较上次公布";
     box.innerHTML = label + `
-      <div class="mw-price"><strong>${display(latest)} <span>${unit}</span></strong><b class="${tone(change)}">${delta}</b></div>
-      ${note(stamp(item, stale) + caption + (missing ? warning(` · 缺 ${missing} ${daily?"日":"季"}`) : ""))}
+      <div class="mw-price"><strong>${latest == null ? "暂无估值" : `${display(latest)} <span>${unit}</span>`}</strong><b class="${latest == null ? "mw-warning" : tone(change)}">${delta}</b></div>
+      ${note(stamp(item, stale) + caption + (missing && (latest != null || missing > 1) ? warning(` · 缺 ${missing} ${daily?"日":"季"}`) : ""))}
       <div class="mw-period" role="group" aria-label="${title}时间范围">
         ${options.map(([v,t])=>`<button type="button" data-period="${v}">${t}</button>`).join("")}
       </div>

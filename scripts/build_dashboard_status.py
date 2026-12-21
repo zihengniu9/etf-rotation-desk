@@ -199,6 +199,17 @@ def watch_gaps(watch: dict, reference: str, *, as_of: date | None = None) -> lis
         if (part.get("error") or age < 0 or (key == "gold" and age > 7) or (key == "vix" and age > 4)
                 or (key in ("fed", "lpr") and part["date"] < reference)):
             gaps.append(label)
+        elif key in ("social", "huijin"):
+            if any(p[1] is None for p in part.get("history", [])):
+                gaps.append(label + "季报")
+            daily = part.get("daily")
+            register = part.get("register")
+            if daily and (daily.get("error") or daily.get("date", "") < reference
+                          or any(not p.get("halted") for p in daily.get("unpriced", []))):
+                gaps.append(label + "日估值")
+            if register and (register.get("error") or register.get("trail_error")
+                             or register.get("checked", "") < reference):
+                gaps.append(label + "名册")
     return gaps
 
 
