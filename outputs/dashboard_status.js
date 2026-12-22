@@ -1,6 +1,6 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v2",
-  "updated_at": "2026-12-22T22:48:19+08:00",
+  "updated_at": "2026-12-22T23:59:45+08:00",
   "reference_date": "2026-12-22",
   "calendar_notice": "2027 年暂按国务院假期及周末排期，待交易所公告核对",
   "reference_rule": "北京时间15:30切换收盘日，竞价、行情与披露数据分别核对",
