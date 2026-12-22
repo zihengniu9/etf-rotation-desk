@@ -1,12 +1,12 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v2",
-  "updated_at": "2026-12-22T16:49:08+08:00",
+  "updated_at": "2026-12-22T20:36:34+08:00",
   "reference_date": "2026-12-22",
   "calendar_notice": "2027 年暂按国务院假期及周末排期，待交易所公告核对",
   "reference_rule": "北京时间15:30切换收盘日，竞价、行情与披露数据分别核对",
   "summary": {
-    "current": 4,
-    "stale": 1,
+    "current": 5,
+    "stale": 0,
     "missing": 0,
     "error": 1
   },
@@ -51,13 +51,13 @@ window.DASHBOARD_STATUS = {
       "key": "leader",
       "title": "短线观察",
       "href": "./shortterm_dashboard.html",
-      "state": "stale",
-      "data_as_of": "2026-12-21",
-      "updated_at": "2026-12-21 18:07:56",
+      "state": "current",
+      "data_as_of": "2026-12-22",
+      "updated_at": "2026-12-22 17:39:42",
       "expected_date": "2026-12-22",
-      "coverage": "AKShare · 3051/3054 只",
+      "coverage": "AKShare · 2977/3054 只",
       "cadence": "GitHub 收盘后独立采集",
-      "note": "尚未更新到 2026-12-22"
+      "note": "GitHub 收盘后独立采集"
     },
     {
       "key": "short",
