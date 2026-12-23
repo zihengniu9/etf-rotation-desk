@@ -67474,5 +67474,358 @@
         "调味发酵品"
       ]
     }
+  ],
+  "20261223": [
+    {
+      "name": "粤宏远A",
+      "code": "000573.SZ",
+      "boards": 5,
+      "amount": null,
+      "concepts": [
+        "房地产",
+        "住宅开发"
+      ]
+    },
+    {
+      "name": "广东鸿图",
+      "code": "002101.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车零部件",
+        "其他汽车零部件"
+      ]
+    },
+    {
+      "name": "安记食品",
+      "code": "603696.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "食品饮料",
+        "食品加工制造",
+        "调味发酵品"
+      ]
+    },
+    {
+      "name": "蒙娜丽莎",
+      "code": "002918.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "轻工制造",
+        "家居用品",
+        "瓷砖地板"
+      ]
+    },
+    {
+      "name": "英洛华",
+      "code": "000795.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "有色金属",
+        "金属新材料",
+        "磁性材料"
+      ]
+    },
+    {
+      "name": "嘉美包装",
+      "code": "002969.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "轻工制造",
+        "包装印刷",
+        "包装"
+      ]
+    },
+    {
+      "name": "德豪润达",
+      "code": "002005.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "家用电器",
+        "小家电",
+        "小家电Ⅲ"
+      ]
+    },
+    {
+      "name": "爱丽家居",
+      "code": "603221.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "轻工制造",
+        "家居用品",
+        "瓷砖地板"
+      ]
+    },
+    {
+      "name": "恒宝股份",
+      "code": "002104.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "通信",
+        "通信设备",
+        "通信终端及配件"
+      ]
+    },
+    {
+      "name": "银河电子",
+      "code": "002519.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "国防军工",
+        "军工电子",
+        "军工电子Ⅲ"
+      ]
+    },
+    {
+      "name": "好当家",
+      "code": "600467.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "农林牧渔",
+        "养殖业",
+        "水产养殖"
+      ]
+    },
+    {
+      "name": "一彬科技",
+      "code": "001278.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车零部件",
+        "车身附件及饰件"
+      ]
+    },
+    {
+      "name": "迪生力",
+      "code": "603335.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车零部件",
+        "轮胎轮毂"
+      ]
+    },
+    {
+      "name": "顺控发展",
+      "code": "003039.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "环保",
+        "环境治理",
+        "水务及水治理"
+      ]
+    },
+    {
+      "name": "同庆楼",
+      "code": "605108.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "社会服务",
+        "旅游及酒店",
+        "餐饮"
+      ]
+    },
+    {
+      "name": "扬州金泉",
+      "code": "603307.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "纺织服饰",
+        "服装家纺",
+        "鞋帽及其他"
+      ]
+    },
+    {
+      "name": "合富中国",
+      "code": "603122.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "医药生物",
+        "医药商业",
+        "医药流通"
+      ]
+    },
+    {
+      "name": "东方海洋",
+      "code": "002086.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "农林牧渔",
+        "农产品加工",
+        "其他农产品加工"
+      ]
+    },
+    {
+      "name": "长江材料",
+      "code": "001296.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "非金属材料",
+        "非金属材料Ⅲ"
+      ]
+    },
+    {
+      "name": "三星新材",
+      "code": "603578.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "家用电器",
+        "白色家电",
+        "家电零部件"
+      ]
+    },
+    {
+      "name": "劲嘉股份",
+      "code": "002191.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "轻工制造",
+        "包装印刷",
+        "包装"
+      ]
+    },
+    {
+      "name": "百洋股份",
+      "code": "002696.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "农林牧渔",
+        "农产品加工",
+        "水产饲料"
+      ]
+    },
+    {
+      "name": "华亚智能",
+      "code": "003043.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "半导体",
+        "半导体设备"
+      ]
+    },
+    {
+      "name": "南卫股份",
+      "code": "603880.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "医药生物",
+        "医疗器械",
+        "医疗耗材"
+      ]
+    },
+    {
+      "name": "中创环保",
+      "code": "300056.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "环保",
+        "环保设备",
+        "环保设备Ⅲ"
+      ]
+    },
+    {
+      "name": "西陇科学",
+      "code": "002584.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "电子化学品",
+        "电子化学品Ⅲ"
+      ]
+    },
+    {
+      "name": "九阳股份",
+      "code": "002242.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "家用电器",
+        "小家电",
+        "小家电Ⅲ"
+      ]
+    },
+    {
+      "name": "东方嘉盛",
+      "code": "002889.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "交通运输",
+        "物流",
+        "物流Ⅲ"
+      ]
+    },
+    {
+      "name": "绿控传动",
+      "code": "301655.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车零部件",
+        "汽车电子电气系统"
+      ]
+    },
+    {
+      "name": "东鹏控股",
+      "code": "003012.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "轻工制造",
+        "家居用品",
+        "瓷砖地板"
+      ]
+    },
+    {
+      "name": "证通电子",
+      "code": "002197.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ]
+    },
+    {
+      "name": "东信和平",
+      "code": "002017.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "通信",
+        "通信设备",
+        "通信终端及配件"
+      ]
+    }
   ]
 }
