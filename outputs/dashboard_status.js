@@ -1,27 +1,27 @@
 window.DASHBOARD_STATUS = {
   "version": "dashboard-status-v2",
-  "updated_at": "2026-12-30T16:06:56+08:00",
+  "updated_at": "2026-12-30T17:17:29+08:00",
   "reference_date": "2026-12-30",
   "calendar_notice": "2027 年暂按国务院假期及周末排期，待交易所公告核对",
   "reference_rule": "北京时间15:30切换收盘日，竞价、行情与披露数据分别核对",
   "summary": {
-    "current": 2,
-    "stale": 2,
+    "current": 5,
+    "stale": 1,
     "missing": 0,
-    "error": 2
+    "error": 0
   },
   "modules": [
     {
       "key": "home",
       "title": "行情模式",
       "href": "./market_mode.html",
-      "state": "error",
+      "state": "current",
       "data_as_of": "2026-12-30",
-      "updated_at": "2026-12-30 16:05:15",
+      "updated_at": "2026-12-30 17:16:50",
       "expected_date": "2026-12-30",
-      "coverage": "资金数据 2026-12-29",
+      "coverage": "资金数据 2026-12-30",
       "cadence": "早盘、盘中与盘后；持仓按披露日",
-      "note": "待更新：ETF净流入、行业估值、社保日估值、汇金日估值"
+      "note": "早盘、盘中与盘后；持仓按披露日"
     },
     {
       "key": "etf",
@@ -29,7 +29,7 @@ window.DASHBOARD_STATUS = {
       "href": "./index.html",
       "state": "current",
       "data_as_of": "2026-12-30",
-      "updated_at": "2026-12-30 16:06:56",
+      "updated_at": "2026-12-30 17:17:29",
       "expected_date": "2026-12-30",
       "coverage": "排名 36 只",
       "cadence": "盘中每半小时、收盘后",
@@ -41,7 +41,7 @@ window.DASHBOARD_STATUS = {
       "href": "./industry_mainline_dashboard.html",
       "state": "current",
       "data_as_of": "2026-12-30",
-      "updated_at": "2026-12-30 16:04:08",
+      "updated_at": "2026-12-30 17:15:19",
       "expected_date": "2026-12-30",
       "coverage": "行情 22680 行 · 热榜 100 只",
       "cadence": "盘中每半小时、收盘后",
@@ -63,25 +63,25 @@ window.DASHBOARD_STATUS = {
       "key": "short",
       "title": "短线因子",
       "href": "./shortterm_factor_preview.html",
-      "state": "error",
+      "state": "current",
       "data_as_of": "2026-12-30",
-      "updated_at": "2026-12-30 16:03:48",
+      "updated_at": "2026-12-30 17:16:12",
       "expected_date": "2026-12-30",
-      "coverage": "竞价 · 候选 8 只",
+      "coverage": "盘后 · 候选 40 只",
       "cadence": "09:28 采集竞价、收盘后重算",
-      "note": "缺少盘后因子，竞价数据不能替代"
+      "note": "09:28 采集竞价、收盘后重算"
     },
     {
       "key": "review",
       "title": "每日复盘",
       "href": "./market_mode.html#daily-review",
-      "state": "stale",
-      "data_as_of": "2026-12-29",
-      "updated_at": "2026-12-29 16:29:50",
+      "state": "current",
+      "data_as_of": "2026-12-30",
+      "updated_at": "2026-12-30 17:15:18",
       "expected_date": "2026-12-30",
       "coverage": "涨停清单 12 只",
       "cadence": "交易日 16:20 起收盘复盘",
-      "note": "尚未更新到 2026-12-30"
+      "note": "交易日 16:20 起收盘复盘"
     }
   ]
 };

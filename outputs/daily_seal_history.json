@@ -69913,5 +69913,448 @@
         "安防设备"
       ]
     }
+  ],
+  "20261230": [
+    {
+      "name": "天地源",
+      "code": "600665.SH",
+      "boards": 3,
+      "amount": null,
+      "concepts": [
+        "房地产",
+        "住宅开发"
+      ]
+    },
+    {
+      "name": "金融街",
+      "code": "000402.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "房地产",
+        "住宅开发"
+      ]
+    },
+    {
+      "name": "中新赛克",
+      "code": "002912.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "计算机设备",
+        "其他计算机设备"
+      ]
+    },
+    {
+      "name": "古汉医药",
+      "code": "000590.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "医药生物",
+        "中药",
+        "中药Ⅲ"
+      ]
+    },
+    {
+      "name": "吉大正元",
+      "code": "003029.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "横向通用软件"
+      ]
+    },
+    {
+      "name": "惠城环保",
+      "code": "300779.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "环保",
+        "环境治理",
+        "固废治理"
+      ]
+    },
+    {
+      "name": "天普股份",
+      "code": "605255.SH",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车零部件",
+        "底盘与发动机系统"
+      ]
+    },
+    {
+      "name": "启明星辰",
+      "code": "002439.SZ",
+      "boards": 2,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "软件开发",
+        "横向通用软件"
+      ]
+    },
+    {
+      "name": "亚泰集团",
+      "code": "600881.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "综合",
+        "综合Ⅲ"
+      ]
+    },
+    {
+      "name": "电科数字",
+      "code": "600850.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ]
+    },
+    {
+      "name": "宏柏新材",
+      "code": "605366.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "基础化工",
+        "化学制品",
+        "有机硅"
+      ]
+    },
+    {
+      "name": "中铝国际",
+      "code": "601068.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "建筑装饰",
+        "专业工程"
+      ]
+    },
+    {
+      "name": "中国海诚",
+      "code": "002116.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "建筑装饰",
+        "专业工程"
+      ]
+    },
+    {
+      "name": "勘设股份",
+      "code": "603458.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "建筑装饰",
+        "工程咨询服务"
+      ]
+    },
+    {
+      "name": "信隆健康",
+      "code": "002105.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "汽车",
+        "汽车服务及其他",
+        "其他运输设备"
+      ]
+    },
+    {
+      "name": "科安达",
+      "code": "002972.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "轨交设备",
+        "轨交设备Ⅲ"
+      ]
+    },
+    {
+      "name": "夏厦精密",
+      "code": "001306.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "通用设备",
+        "金属制品"
+      ]
+    },
+    {
+      "name": "龙蟠科技",
+      "code": "603906.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电池",
+        "电池化学品"
+      ]
+    },
+    {
+      "name": "丰元股份",
+      "code": "002805.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电池",
+        "电池化学品"
+      ]
+    },
+    {
+      "name": "石大胜华",
+      "code": "603026.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电池",
+        "电池化学品"
+      ]
+    },
+    {
+      "name": "法狮龙",
+      "code": "605318.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "建筑材料",
+        "其他建材"
+      ]
+    },
+    {
+      "name": "东华能源",
+      "code": "002221.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "石油石化",
+        "石油加工贸易",
+        "石油加工"
+      ]
+    },
+    {
+      "name": "盛龙股份",
+      "code": "001257.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "有色金属",
+        "小金属",
+        "钼"
+      ]
+    },
+    {
+      "name": "章源钨业",
+      "code": "002378.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "有色金属",
+        "小金属",
+        "钨"
+      ]
+    },
+    {
+      "name": "恩捷股份",
+      "code": "002812.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电池",
+        "电池化学品"
+      ]
+    },
+    {
+      "name": "深华发A",
+      "code": "000020.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电子",
+        "光学光电子",
+        "面板"
+      ]
+    },
+    {
+      "name": "万和电气",
+      "code": "002543.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "家用电器",
+        "厨卫电器",
+        "厨卫电器Ⅲ"
+      ]
+    },
+    {
+      "name": "时代万恒",
+      "code": "600241.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电池",
+        "锂电池"
+      ]
+    },
+    {
+      "name": "鼎胜新材",
+      "code": "603876.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "有色金属",
+        "工业金属",
+        "铝"
+      ]
+    },
+    {
+      "name": "中安科",
+      "code": "600654.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "社会服务",
+        "其他社会服务",
+        "专业服务"
+      ]
+    },
+    {
+      "name": "国安股份",
+      "code": "000839.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "通信",
+        "通信服务",
+        "通信应用增值服务"
+      ]
+    },
+    {
+      "name": "国城矿业",
+      "code": "000688.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "有色金属",
+        "小金属",
+        "钼"
+      ]
+    },
+    {
+      "name": "横店影视",
+      "code": "603103.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "传媒",
+        "影视院线",
+        "影视院线Ⅲ"
+      ]
+    },
+    {
+      "name": "海科新源",
+      "code": "301292.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电池",
+        "电池化学品"
+      ]
+    },
+    {
+      "name": "广田集团",
+      "code": "002482.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "建筑装饰",
+        "装饰园林"
+      ]
+    },
+    {
+      "name": "中铁装配",
+      "code": "300374.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "建筑材料",
+        "其他建材"
+      ]
+    },
+    {
+      "name": "中国一重",
+      "code": "601106.SH",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "机械设备",
+        "专用设备",
+        "能源及重型设备"
+      ]
+    },
+    {
+      "name": "榕基软件",
+      "code": "002474.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "计算机",
+        "IT服务",
+        "IT服务Ⅲ"
+      ]
+    },
+    {
+      "name": "中南股份",
+      "code": "000717.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "钢铁",
+        "普钢"
+      ]
+    },
+    {
+      "name": "滨海能源",
+      "code": "000695.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "电力设备",
+        "电池",
+        "电池化学品"
+      ]
+    },
+    {
+      "name": "中成股份",
+      "code": "000151.SZ",
+      "boards": 1,
+      "amount": null,
+      "concepts": [
+        "商贸零售",
+        "贸易",
+        "贸易Ⅲ"
+      ]
+    }
   ]
 }
