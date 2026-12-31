@@ -1,10 +1,10 @@
 {
-  "attempted_at": "2026-12-30T17:15:23+08:00",
+  "attempted_at": "2026-12-31T17:18:46+08:00",
   "status": "success",
-  "data_as_of": "2026-12-30",
+  "data_as_of": "2026-12-31",
   "industries": 12,
   "hot_rows": 100,
-  "hot_industries": 44,
+  "hot_industries": 36,
   "message": "行业主线股票角色已刷新",
   "source": "同花顺问财个股热度 + 行业成分股行情",
   "errors": []
